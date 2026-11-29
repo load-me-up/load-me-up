@@ -1422,6 +1422,15 @@ article:has(> .poem) {
     margin-top: var(--poem-stanza-gap);
   }
 
+  /*
+    Mid-poem plate pinned to the top (e.g. Breeding on
+    loaded): level with the title, sticky through the poem.
+    DOM order stays mid-poem so phones keep it inline.
+  */
+  main > article > .poem-plate.poem-plate--top {
+    grid-row: 1 / -1;
+  }
+
   main > article:has(> .poem-plate) > .poem + .poem-plate {
     margin-top: 0;
   }
