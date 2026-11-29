@@ -403,9 +403,9 @@ main,
 }
 
 /*
-  Header. Nav strip at the top (right), a hairline under it,
-  then the wordmark left. Red <hr> section bars sit outside
-  the header, between it and main / main and footer.
+  Header. Nav strip at the top (right), then the wordmark
+  left. Red <hr> section bars sit outside the header,
+  between it and main / main and footer.
 */
 .site-header {
   display: flex;
@@ -418,12 +418,11 @@ main,
 
 /*
   Top strip. Links and the theme toggle in one row, flush
-  right, with a grey hairline under the strip.
+  right. No rule under the strip — the red <hr> below the
+  logo is the section divider.
 */
 .site-nav {
   margin: 0;
-  padding-bottom: 0.35rem;
-  border-bottom: 1px solid color-mix(in srgb, var(--grey) 40%, transparent);
   font-kerning: normal;
   font-variant-ligatures: common-ligatures;
   font-variant-numeric: lining-nums proportional-nums;
@@ -483,13 +482,15 @@ main,
 
 /*
   Theme toggle. Last item in the nav row: same gap as the
-  links, vertically centred with the link text. Tap target
-  stays 44 by 44; the glyph is sized to the nav, not the logo.
+  links, vertically centred with the link text. The glyph
+  matches nav cap height (~1em / 18–20px); the 44×44 tap
+  target comes from the box, not a bigger icon.
 */
 .theme-toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  box-sizing: border-box;
   width: 44px;
   height: 44px;
   margin: 0 -10px 0 0;
@@ -498,7 +499,7 @@ main,
   background: none;
   color: var(--ink);
   font-family: var(--font-symbol);
-  font-size: 1.15rem;
+  font-size: 1.35rem;
   font-weight: 400;
   font-style: normal;
   font-variant-emoji: text;
@@ -506,6 +507,13 @@ main,
   font-feature-settings: normal;
   line-height: 1;
   cursor: pointer;
+}
+
+.theme-toggle .toggle-moon,
+.theme-toggle .toggle-sun {
+  display: block;
+  font-size: 1em;
+  line-height: 1;
 }
 
 .theme-toggle .toggle-sun {
@@ -517,15 +525,15 @@ main,
 }
 
 :root[data-theme="dark"] .theme-toggle .toggle-sun {
-  display: inline;
+  display: block;
 }
 
 /*
-  The wordmark. Below the nav hairline, left aligned.
-  Comfortable space above and below before the page content.
+  The wordmark. Close under the nav, left aligned. Space
+  below to the red bar stays as set on desktop / phone.
 */
 .masthead {
-  margin: 1.85rem 0 1.75rem;
+  margin: 0.75rem 0 1.5rem;
   font-family: var(--font-antiqua);
   font-size: clamp(2.775rem, 1.95rem + 2.4vw, 3.6rem);
   font-weight: 400;
@@ -584,7 +592,7 @@ main,
 */
 @media (min-width: 600px) {
   .masthead {
-    margin: 2rem 0 2rem;
+    margin: 1rem 0 2rem;
     line-height: 0.52;
   }
 
@@ -627,7 +635,7 @@ main,
 
 /*
   Phones. Nav + toggle stay one row; tighten the gaps rather
-  than wrapping. Wordmark stays under the hairline.
+  than wrapping. Wordmark sits 0.75rem under the nav.
 */
 @media (max-width: 599px) {
   .site-nav ul {
@@ -639,7 +647,7 @@ main,
   }
 
   .masthead {
-    margin: 1.65rem 0 1.5rem;
+    margin: 0.75rem 0 1.5rem;
   }
 
   .masthead a {
