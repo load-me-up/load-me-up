@@ -743,6 +743,7 @@ article h1:not(.masthead) {
   margin-bottom: 1.55em;
   font-size: var(--size-body);
   line-height: var(--leading);
+  font-family: var(--font-mono);
   font-variant-caps: normal;
   font-synthesis: none;
   text-transform: uppercase;
