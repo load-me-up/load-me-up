@@ -59,14 +59,14 @@
   color: var(--ink);
 
   /*
-    Four families, plus the ornaments.
+    Four families.
 
     --font-body     Jannon Text. Running text, the nav, the
                     footer, and the "Adam Quire." strapline.
     --font-antiqua  Jannon Antiqua. The wordmark, headings,
-                    and the home intro.
-    --font-sans     Jannon Sans Book. Dates under titles
-                    only. Nowhere else.
+                    and the frontispiece intro and enter link.
+    --font-sans     Jannon Sans Book. Dates under titles,
+                    and the content note. Nowhere else.
     --font-mono     Basier Square Mono. Poem text, poem
                     titles, the contents list, the end mark,
                     and the Evidence captions.
@@ -110,8 +110,7 @@
   Font files.
 
   All of these are WOFF, format("woff"). Text, Antiqua and
-  Sans use font-display: swap. Ornaments uses block, and
-  the .orn spans stay hidden until that file has loaded.
+  Sans use font-display: swap.
 
   Jannon Text, the reading face:
 
@@ -132,22 +131,15 @@
     /fonts/JannonAntiquaPro.woff
     /fonts/JannonAntiquaPro-Italic.woff
 
-  The wordmark, every heading, and the home page
-  intro use it. .smallcaps uses its real small caps
-  (smcp and c2sc).
+  The wordmark, every heading, and the frontispiece
+  intro and enter link use it. .smallcaps uses its real
+  small caps (smcp and c2sc).
 
-  Jannon Sans Book, only for dates under titles:
+  Jannon Sans Book, for dates under titles and the
+  content note:
 
     /fonts/JannonSans-Book.woff
     /fonts/JannonSans-BookItalic.woff
-
-  Jannon Ornaments. Glyphs are mapped to plain ASCII.
-  ")" is the right-pointing hand on Nobody. "S" is the
-  fleuron on the home page: the upright one, which sits
-  on the centre line. "U" and "V" are horizontal leaves
-  whose weight falls to one side.
-
-    /fonts/JannonOrnaments.woff         weight 400
 
   font-synthesis is none, so a missing weight or style is
   never faked.
@@ -231,14 +223,6 @@
   font-weight: 400;
   font-style: italic;
   font-display: swap;
-}
-
-@font-face {
-  font-family: "Jannon Ornaments";
-  src: url("/fonts/JannonOrnaments.woff") format("woff");
-  font-weight: 400;
-  font-style: normal;
-  font-display: block;
 }
 
 @font-face {
@@ -763,18 +747,12 @@ article h1:not(.masthead) {
   margin: 0 0 2rem;
 }
 
-/*
-  The home page intro sits above the poem list. Section
-  pages keep the plain intro above. Antiqua italic, a little
-  larger than the reading text, centred on a short measure
-  so the lines come out even. Slightly smaller on a phone.
-  When a content note follows, drop the bottom margin so the
-  note sits close underneath; space before the list moves to
-  the note. The fleuron stays centred underneath.
-*/
-main > .intro:has(+ .pieces),
-main > .intro:has(+ .content-note) {
-  margin: 2.75rem auto;
+.frontispiece {
+  padding-bottom: 1rem;
+}
+
+.frontispiece .intro {
+  margin: 2.75rem auto 0;
   max-width: 28em;
   font-family: var(--font-antiqua);
   font-weight: 400;
@@ -785,20 +763,44 @@ main > .intro:has(+ .content-note) {
   text-wrap: balance;
 }
 
-main > .intro:has(+ .content-note) {
-  margin-bottom: 0;
+.enter {
+  margin: 2.25rem 0 0;
+  text-align: center;
+  font-family: var(--font-antiqua);
+  font-weight: 400;
+  font-style: italic;
+  font-size: 1.1em;
+  line-height: 1.5;
+}
+
+.enter a:any-link,
+.enter a:visited {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.enter a:hover,
+.enter a:focus-visible {
+  text-decoration: underline solid var(--ink) 1px;
+  text-underline-offset: 0.25em;
+}
+
+.frontispiece .content-note {
+  margin-top: 3.5rem;
 }
 
 @media (min-width: 600px) {
-  main > .intro:has(+ .pieces),
-  main > .intro:has(+ .content-note) {
+  .frontispiece .intro {
     margin-top: 3.5rem;
-    margin-bottom: 3.5rem;
     font-size: 1.2em;
   }
 
-  main > .intro:has(+ .content-note) {
-    margin-bottom: 0;
+  .enter {
+    font-size: 1.2em;
+  }
+
+  .frontispiece .content-note {
+    margin-top: 4rem;
   }
 }
 
@@ -811,16 +813,6 @@ main > .intro:has(+ .content-note) {
   line-height: 1.45;
   color: var(--grey);
   text-wrap: balance;
-}
-
-main > .content-note + .pieces {
-  margin-top: 2.75rem;
-}
-
-@media (min-width: 600px) {
-  main > .content-note + .pieces {
-    margin-top: 3.5rem;
-  }
 }
 
 p {
@@ -1048,11 +1040,12 @@ hr::before {
 
 /*
   Red is only ever a full stop: the "Adam Quire." under the masthead,
-  page titles, the footer tagline, and the
-  current-page dot.
+  page titles, the frontispiece enter link, the footer
+  tagline, and the current-page dot.
 */
 .strapline .stop,
 .title-stop,
+.enter .stop,
 .tagline .stop,
 .here {
   color: var(--red);
@@ -1275,51 +1268,6 @@ hr::before {
   text-wrap: balance;
   font-variant-numeric: lining-nums proportional-nums;
   font-feature-settings: "kern" 1, "liga" 1, "lnum" 1, "pnum" 1;
-}
-
-/*
-  One hand, on the contact line, and one fleuron, on the
-  home page. Both are Jannon Ornaments, in the ink colour.
-  The spans stay hidden until theme.js has seen the file
-  load. font-display: block keeps the fallback letter from
-  flashing during that wait. A failed load leaves them blank.
-  Feature settings are cleared so the reading face's figures
-  and ligatures cannot swap the ASCII ornament.
-*/
-.orn {
-  font-family: "Jannon Ornaments";
-  font-weight: normal;
-  font-style: normal;
-  font-synthesis: none;
-  font-variant: normal;
-  font-feature-settings: normal;
-  color: var(--ink);
-  line-height: 1;
-  visibility: hidden;
-}
-
-html.ornaments .orn {
-  visibility: visible;
-}
-
-.contact .orn {
-  display: inline-block;
-  margin-right: 0.35em;
-  font-size: 1em;
-  vertical-align: -0.06em;
-}
-
-.fleuron {
-  margin: 3rem 0 2.5rem;
-  line-height: 1;
-  text-align: center;
-  font-family: "Jannon Ornaments";
-  font-size: 1.4em;
-  color: var(--ink);
-}
-
-.fleuron .orn {
-  font-size: 1em;
 }
 
 .footnote-ref {

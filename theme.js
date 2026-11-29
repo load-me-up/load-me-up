@@ -41,26 +41,6 @@
     button.setAttribute("title", name);
   }
 
-  /*
-    The ornament spans are hidden in CSS until this face has
-    loaded. A missing file leaves them blank, so the page
-    never shows a stray ")" or letter.
-  */
-  if (document.fonts && document.fonts.load) {
-    document.fonts.load('1em "Jannon Ornaments"', ")S").then(function (faces) {
-      var loaded = false;
-      var i;
-      for (i = 0; i < faces.length; i++) {
-        if (faces[i].status === "loaded") {
-          loaded = true;
-        }
-      }
-      if (loaded) {
-        root.classList.add("ornaments");
-      }
-    }).catch(function () {});
-  }
-
   var media = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
   if (media) {
     var followSystem = function () {

@@ -1,8 +1,8 @@
 # Fonts
 
-Five families. Jannon is WOFF; Basier Square Mono is WOFF2. Web use is allowed. `robots.txt` still disallows `/fonts/`.
+Four families. Jannon is WOFF; Basier Square Mono is WOFF2. Web use is allowed. `robots.txt` still disallows `/fonts/`.
 
-Jannon Text is the reading face. The family name is "Jannon Text". Body text, the nav, the footer, and the "Anon." strapline.
+Jannon Text is the reading face. The family name is "Jannon Text". Body text, the nav, the footer, and the "Adam Quire." strapline.
 
 - `JannonText.woff`, regular, weight 400
 - `JannonText-Italic.woff`, italic, weight 400
@@ -20,16 +20,10 @@ Jannon Antiqua is the display face. The family name is "Jannon Antiqua". The wor
 
 `.smallcaps` uses this face, with real small caps (`smcp` and `c2sc`).
 
-Jannon Sans Book is the quiet face. The family name is "Jannon Sans". Dates under titles only, in the secondary grey, slightly smaller than the body. Nowhere else.
+Jannon Sans Book is the quiet face. The family name is "Jannon Sans". Dates under titles, and the content note, in the secondary grey, slightly smaller than the body. Nowhere else.
 
 - `JannonSans-Book.woff`, book, weight 400
 - `JannonSans-BookItalic.woff`, book italic, weight 400
-
-Jannon Ornaments. The family name is "Jannon Ornaments". Glyphs are mapped to plain ASCII.
-
-- `JannonOrnaments.woff`, weight 400
-
-`)` is the right-pointing hand on Nobody. `S` is the fleuron on the home page. `U` and `V` were tried: they are horizontal leaves with the weight to one side, so `S`, the upright one, is the one that sits on the centre. The rule uses `font-display: block`. The `.orn` spans stay hidden until the file has loaded.
 
 Basier Square Mono (Atipo) is the poem face. The family name is "Basier Square Mono". Poem text, poem titles, the contents list, the end mark, and the Evidence captions.
 
