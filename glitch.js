@@ -254,30 +254,30 @@
     }
   }
 
-  /* Frontispiece host line — same aq-glitch jolt as Encounters titles. */
-  var host = document.querySelector(".frontispiece .intro.host");
-  if (host) {
+  /* Footer tagline — same aq-glitch jolt as Encounters titles. */
+  var tagline = document.querySelector(".site-footer .tagline");
+  if (tagline) {
     if (matchMedia("(hover: hover)").matches) {
-      host.addEventListener("pointerenter", function (e) {
+      tagline.addEventListener("pointerenter", function (e) {
         jolt(e.currentTarget);
       });
     }
     if ("IntersectionObserver" in window) {
-      var hostSeen = false;
-      var hostIo = new IntersectionObserver(
+      var tagSeen = false;
+      var tagIo = new IntersectionObserver(
         function (entries) {
           for (var e = 0; e < entries.length; e++) {
-            if (!entries[e].isIntersecting || hostSeen) {
+            if (!entries[e].isIntersecting || tagSeen) {
               continue;
             }
-            hostSeen = true;
-            hostIo.disconnect();
-            jolt(host);
+            tagSeen = true;
+            tagIo.disconnect();
+            jolt(tagline);
           }
         },
         { threshold: 0.2 }
       );
-      hostIo.observe(host);
+      tagIo.observe(tagline);
     }
   }
 
