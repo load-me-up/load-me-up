@@ -779,6 +779,10 @@ article h1:not(.masthead) {
   text-wrap: pretty;
 }
 
+.frontispiece .intro + .intro {
+  margin-top: 1em;
+}
+
 .enter {
   margin: 2.25rem 0 0;
   text-align: center;
