@@ -20,7 +20,7 @@ Jannon Antiqua is the display face. The family name is "Jannon Antiqua". The wor
 
 `.smallcaps` uses this face, with real small caps (`smcp` and `c2sc`).
 
-Jannon Sans Book is the quiet face. The family name is "Jannon Sans". Dates under titles, and the Evidence captions, in the secondary grey, slightly smaller than the body. Nowhere else.
+Jannon Sans Book is the quiet face. The family name is "Jannon Sans". Dates under titles only, in the secondary grey, slightly smaller than the body. Nowhere else.
 
 - `JannonSans-Book.woff`, book, weight 400
 - `JannonSans-BookItalic.woff`, book italic, weight 400
@@ -31,7 +31,7 @@ Jannon Ornaments. The family name is "Jannon Ornaments". Glyphs are mapped to pl
 
 `)` is the right-pointing hand on Nobody. `S` is the fleuron on the home page. `U` and `V` were tried: they are horizontal leaves with the weight to one side, so `S`, the upright one, is the one that sits on the centre. The rule uses `font-display: block`. The `.orn` spans stay hidden until the file has loaded.
 
-Basier Square Mono (Atipo) is the poem face. The family name is "Basier Square Mono". Poem text only.
+Basier Square Mono (Atipo) is the poem face. The family name is "Basier Square Mono". Poem text, poem titles, the contents list, the end mark, and the Evidence captions.
 
 - `basiersquaremono-regular-webfont.woff2`, regular, weight 400
 - `basiersquaremono-regularitalic-webfont.woff2`, italic, weight 400

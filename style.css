@@ -64,10 +64,12 @@
     --font-body     Jannon Text. Running text, the nav, the
                     footer, and the "Adam Quire." strapline.
     --font-antiqua  Jannon Antiqua. The wordmark, headings,
-                    essay and poem titles, and the home intro.
-    --font-sans     Jannon Sans Book. Dates under titles,
-                    and the Evidence captions. Nowhere else.
-    --font-mono     Basier Square Mono. Poem text only.
+                    and the home intro.
+    --font-sans     Jannon Sans Book. Dates under titles
+                    only. Nowhere else.
+    --font-mono     Basier Square Mono. Poem text, poem
+                    titles, the contents list, the end mark,
+                    and the Evidence captions.
     --font-symbol   The moon and the sun, drawn as text.
 
     Charter, Iowan Old Style and Georgia stand in for the
@@ -130,12 +132,11 @@
     /fonts/JannonAntiquaPro.woff
     /fonts/JannonAntiquaPro-Italic.woff
 
-  The wordmark, every heading, the essay and poem
-  titles, and the home page intro use it. .smallcaps
-  uses its real small caps (smcp and c2sc).
+  The wordmark, every heading, and the home page
+  intro use it. .smallcaps uses its real small caps
+  (smcp and c2sc).
 
-  Jannon Sans Book, only for dates under titles and the
-  Evidence captions:
+  Jannon Sans Book, only for dates under titles:
 
     /fonts/JannonSans-Book.woff
     /fonts/JannonSans-BookItalic.woff
@@ -1157,14 +1158,14 @@ hr::before {
   gap: 1rem;
   margin: 0.75rem 0 0;
   padding: 0;
-  font-family: var(--font-sans);
+  font-family: var(--font-mono);
   font-weight: 400;
   font-style: normal;
-  font-size: 0.95rem;
+  font-size: 0.85rem;
   line-height: 1.45;
   color: #E8E3D5;
-  font-variant-numeric: lining-nums proportional-nums;
-  font-feature-settings: "kern" 1, "liga" 1, "lnum" 1, "pnum" 1;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "kern" 1, "lnum" 1, "tnum" 1;
 }
 
 .plate-caption {
