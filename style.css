@@ -62,15 +62,15 @@
     --font-body     Jannon Text. Running text, the nav, the
                     footer, the "Adam Quire" strapline, and
                     the frontispiece intro.
-    --font-antiqua  Jannon Antiqua. The wordmark, headings,
-                    and the frontispiece enter link.
+    --font-antiqua  Jannon Antiqua. The wordmark and headings.
     --font-sans     Jannon Sans Book. Kept loaded; unused
                     after the content note was folded in.
                     Nowhere else.
     --font-mono     Basier Square Mono. Poem text, poem
                     titles, the contents list, the end mark,
                     Evidence captions, dates and numbers
-                    (.tag and time).
+                    (.tag and time), and the frontispiece
+                    enter link.
     --font-symbol   The moon and the sun, drawn as text.
 
     Charter, Iowan Old Style and Georgia stand in for the
@@ -131,9 +131,8 @@
     /fonts/JannonAntiquaPro.woff
     /fonts/JannonAntiquaPro-Italic.woff
 
-  The wordmark, every heading, and the frontispiece
-  enter link use it. .smallcaps uses its real small caps
-  (smcp and c2sc).
+  The wordmark and every heading use it. .smallcaps uses
+  its real small caps (smcp and c2sc).
 
   Jannon Sans Book (kept loaded; unused):
 
@@ -743,25 +742,18 @@ article h1:not(.masthead) {
   margin-top: 1em;
 }
 
+/*
+  Frontispiece enter. Same mono + glitch as Encounters
+  title links; left with the intro, not centred. Class
+  toggle only — no duplicated text for screen readers.
+*/
 .enter {
-  margin: 2.25rem 0 0;
-  text-align: center;
-  font-family: var(--font-antiqua);
+  margin: 2.25rem auto 0;
+  max-width: 32em;
+  text-align: left;
   font-weight: 400;
-  font-style: italic;
+  font-style: normal;
   line-height: var(--leading);
-}
-
-.enter a:any-link,
-.enter a:visited {
-  color: var(--ink);
-  text-decoration: none;
-}
-
-.enter a:hover,
-.enter a:focus-visible {
-  text-decoration: underline solid var(--ink) 1px;
-  text-underline-offset: 0.25em;
 }
 
 @media (min-width: 600px) {
@@ -978,22 +970,30 @@ hr {
   max-width: max-content;
 }
 
-.pieces.poems a {
+.pieces.poems a,
+.frontispiece .enter a,
+.frontispiece .enter a:visited {
   font-family: var(--font-mono);
   font-size: 1em;
+  font-weight: 400;
+  font-style: normal;
   text-transform: none;
   letter-spacing: 0.04em;
+  color: var(--ink);
   text-decoration: none;
 }
 
 .pieces.poems a:hover,
-.pieces.poems a:focus-visible {
+.pieces.poems a:focus-visible,
+.frontispiece .enter a:hover,
+.frontispiece .enter a:focus-visible {
   text-decoration: underline;
   text-decoration-color: currentColor;
   text-underline-offset: 0.2em;
 }
 
-.pieces.poems a:focus-visible {
+.pieces.poems a:focus-visible,
+.frontispiece .enter a:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
@@ -1536,8 +1536,9 @@ hr {
 /*
   Glitch (aq-). Driven by /glitch.js: a short class toggle,
   never continuous. Poem stanzas are wrapped at runtime;
-  Encounters title links reuse .aq-glitch. Prefer-reduced-
-  motion is handled in the script.
+  Encounters title links and the frontispiece enter link
+  reuse .aq-glitch. Prefer-reduced-motion is handled in
+  the script.
 */
 .poem:has(.aq-stanza) {
   white-space: normal;
