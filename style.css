@@ -59,7 +59,7 @@
   color: var(--ink);
 
   /*
-    Three families, plus the ornaments.
+    Four families, plus the ornaments.
 
     --font-body     Jannon Text. Running text, the nav, the
                     footer, and the "Adam Quire." strapline.
@@ -67,16 +67,19 @@
                     essay and poem titles, and the home intro.
     --font-sans     Jannon Sans Book. Dates under titles,
                     and the Evidence captions. Nowhere else.
+    --font-mono     Basier Square Mono. Poem text only.
     --font-symbol   The moon and the sun, drawn as text.
 
     Charter, Iowan Old Style and Georgia stand in for the
-    serifs. system-ui stands in for the sans. The spelling
+    serifs. system-ui stands in for the sans. ui-monospace,
+    Menlo and Consolas stand in for the mono. The spelling
     of each family name matches the @font-face rules,
     including the space and the capitals.
   */
   --font-body: "Jannon Text", Charter, "Iowan Old Style", Georgia, serif;
   --font-antiqua: "Jannon Antiqua", Charter, "Iowan Old Style", Georgia, serif;
   --font-sans: "Jannon Sans", system-ui, sans-serif;
+  --font-mono: "Basier Square Mono", ui-monospace, Menlo, Consolas, monospace;
   --font-symbol: "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols 2", "Noto Sans Symbols2", "DejaVu Sans", serif;
 
   font-synthesis: none;
@@ -235,6 +238,22 @@
   font-weight: 400;
   font-style: normal;
   font-display: block;
+}
+
+@font-face {
+  font-family: "Basier Square Mono";
+  src: url("/fonts/basiersquaremono-regular-webfont.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Basier Square Mono";
+  src: url("/fonts/basiersquaremono-regularitalic-webfont.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
 }
 
 /*
@@ -823,11 +842,19 @@ hr::before {
 */
 .poem {
   margin: 0 0 var(--space-paragraph);
+  font-family: var(--font-mono);
+  font-size: 0.9em;
   line-height: 1.55;
   white-space: pre-line;
   hyphens: manual;
   text-wrap: wrap;
-  font-variant-numeric: oldstyle-nums proportional-nums;
+  font-variant-numeric: normal;
+}
+
+.poem em,
+.poem i {
+  font-family: inherit;
+  font-style: italic;
 }
 
 .poem-media { margin: 2.5rem 0 0; padding: 0; } .poem-media video, .poem-media img { display: block; width: 50%; max-width: 50%; height: auto; margin: 0 auto; }

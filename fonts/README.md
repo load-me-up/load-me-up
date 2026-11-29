@@ -1,6 +1,6 @@
 # Fonts
 
-Four families, all WOFF. Web use is allowed. `robots.txt` still disallows `/fonts/`.
+Five families. Jannon is WOFF; Basier Square Mono is WOFF2. Web use is allowed. `robots.txt` still disallows `/fonts/`.
 
 Jannon Text is the reading face. The family name is "Jannon Text". Body text, the nav, the footer, and the "Anon." strapline.
 
@@ -31,4 +31,9 @@ Jannon Ornaments. The family name is "Jannon Ornaments". Glyphs are mapped to pl
 
 `)` is the right-pointing hand on Nobody. `S` is the fleuron on the home page. `U` and `V` were tried: they are horizontal leaves with the weight to one side, so `S`, the upright one, is the one that sits on the centre. The rule uses `font-display: block`. The `.orn` spans stay hidden until the file has loaded.
 
-Text, Antiqua and Sans use `format("woff")` and `font-display: swap`. `font-synthesis` is none, so a missing weight or style is never faked.
+Basier Square Mono (Atipo) is the poem face. The family name is "Basier Square Mono". Poem text only.
+
+- `basiersquaremono-regular-webfont.woff2`, regular, weight 400
+- `basiersquaremono-regularitalic-webfont.woff2`, italic, weight 400
+
+Text, Antiqua and Sans use `format("woff")` and `font-display: swap`. Basier uses `format("woff2")` and `font-display: swap`. `font-synthesis` is none, so a missing weight or style is never faked.
