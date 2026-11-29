@@ -967,9 +967,9 @@ hr::before {
 }
 
 /*
-  Nocturnes. Title on the left, date on the right, one
-  baseline, a dotted leader between them. On a phone the
-  date drops under the title and the leader goes.
+  Encounters list. Title on the left, date on the right,
+  one baseline, a dotted leader between them. On a phone
+  the date drops under the title and the leader goes.
 */
 .poems li {
   display: flex;
@@ -1428,9 +1428,10 @@ hr::before {
 }
 
 /*
-  Poem-page glitch (aq-). Driven by /glitch.js: a short
-  class toggle, never continuous. Stanzas are wrapped at
-  runtime. Prefer-reduced-motion is handled in the script.
+  Glitch (aq-). Driven by /glitch.js: a short class toggle,
+  never continuous. Poem stanzas are wrapped at runtime;
+  Encounters title links reuse .aq-glitch. Prefer-reduced-
+  motion is handled in the script.
 */
 .poem:has(.aq-stanza) {
   white-space: normal;

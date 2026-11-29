@@ -81,7 +81,9 @@
       }
     }
   }
-  window.addEventListener("scroll", onScroll, { passive: true });
+  if (title || stanzas.length) {
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
 
   if (stanzas.length && "IntersectionObserver" in window) {
     var seen = new WeakMap();
@@ -105,5 +107,55 @@
     for (var n = 0; n < stanzas.length; n++) {
       io.observe(stanzas[n]);
     }
+  }
+
+  var list = document.querySelector("ul.pieces.poems");
+  if (!list) {
+    return;
+  }
+
+  var titles = list.querySelectorAll(":scope > li > a");
+  if (!titles.length) {
+    return;
+  }
+
+  function onFocus(e) {
+    jolt(e.currentTarget);
+  }
+  for (var t = 0; t < titles.length; t++) {
+    titles[t].addEventListener("focus", onFocus);
+  }
+
+  if (matchMedia("(hover: hover)").matches) {
+    function onTitleOver(e) {
+      jolt(e.currentTarget);
+    }
+    for (var h = 0; h < titles.length; h++) {
+      titles[h].addEventListener("pointerenter", onTitleOver);
+    }
+  }
+
+  if ("IntersectionObserver" in window) {
+    var listSeen = false;
+    var listIo = new IntersectionObserver(
+      function (entries) {
+        for (var e = 0; e < entries.length; e++) {
+          if (!entries[e].isIntersecting || listSeen) {
+            continue;
+          }
+          listSeen = true;
+          listIo.disconnect();
+          for (var i = 0; i < titles.length; i++) {
+            (function (el, delay) {
+              setTimeout(function () {
+                jolt(el);
+              }, delay);
+            })(titles[i], i * 120);
+          }
+        }
+      },
+      { threshold: 0.2 }
+    );
+    listIo.observe(list);
   }
 })();

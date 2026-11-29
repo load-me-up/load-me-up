@@ -2,6 +2,10 @@
 
 The source of loadmeup.now.
 
+## Conventions
+
+Never create redirect pages when renaming or moving something: rename the file or folder and update the links instead.
+
 ## Licence
 
 - Code (HTML, CSS and JavaScript): MIT – see LICENSE.
