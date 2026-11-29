@@ -773,8 +773,7 @@ article h1:not(.masthead) {
   font-family: var(--font-body);
   font-weight: 400;
   font-style: normal;
-  font-size: 1.1em;
-  line-height: 1.55;
+  line-height: var(--leading);
   text-align: left;
   text-wrap: pretty;
 }
@@ -789,8 +788,7 @@ article h1:not(.masthead) {
   font-family: var(--font-antiqua);
   font-weight: 400;
   font-style: italic;
-  font-size: 1.1em;
-  line-height: 1.5;
+  line-height: var(--leading);
 }
 
 .enter a:any-link,
@@ -808,11 +806,6 @@ article h1:not(.masthead) {
 @media (min-width: 600px) {
   .frontispiece .intro {
     margin-top: 3.5rem;
-    font-size: 1.2em;
-  }
-
-  .enter {
-    font-size: 1.2em;
   }
 }
 
