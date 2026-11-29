@@ -958,16 +958,49 @@ hr::before {
 
 /*
   Encounters list. Linked titles only — no dates, no leaders.
+  Hand-set --x / --y on each <li>; margin-left and margin-top
+  (not absolute) so the list keeps its natural height. Capitals
+  are CSS only; HTML stays sentence case.
 */
+.poems {
+  padding-bottom: 2rem;
+}
+
 .poems li {
-  margin: 0 0 1.05rem;
+  margin: 0;
+  margin-top: var(--y, 3.5rem);
+  margin-left: var(--x, 0);
+  max-width: max-content;
 }
 
 .pieces.poems a {
-  font-family: var(--font-mono);
-  font-size: 0.9em;
+  font-family: var(--font-body);
+  font-size: 1em;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.04em;
+}
+
+.pieces.poems a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+@media (max-width: 599px) {
+  .poems li {
+    margin-left: 0;
+  }
+
+  .poems li:nth-child(2) {
+    margin-left: 1.5rem;
+  }
+
+  .poems li:nth-child(3) {
+    margin-left: 3rem;
+  }
+
+  .poems li:nth-child(4) {
+    margin-left: 0;
+  }
 }
 
 /*
