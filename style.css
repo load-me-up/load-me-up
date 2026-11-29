@@ -1211,12 +1211,86 @@ hr {
   z-index: 1;
 }
 
-.contact:has(+ .contact) {
-  margin-bottom: 0;
+/*
+  Cleanup contact card. Inverted against the theme: paper text
+  on an ink ground (and the reverse in dark). Labels are mono;
+  links match the nav (no underline until hover/focus).
+*/
+.contact-card {
+  display: block;
+  max-width: 22rem;
+  margin: 1.5rem 0;
+  padding: 1.25rem 1.5rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-style: normal;
+  font-weight: 400;
+  line-height: var(--leading);
 }
 
-.contact + .contact {
-  margin-top: 0;
+.contact-card dl {
+  margin: 0;
+  padding: 0;
+}
+
+.contact-card dl > div + div {
+  margin-top: 0.9rem;
+}
+
+.contact-card dt {
+  margin: 0 0 0.2em;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 400;
+  font-style: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  opacity: 0.65;
+}
+
+.contact-card dd {
+  margin: 0;
+}
+
+.contact-card a,
+.contact-card a:visited {
+  color: var(--paper);
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.contact-card a:hover,
+.contact-card a:focus-visible {
+  text-decoration: underline;
+  text-decoration-style: solid;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--paper);
+  text-underline-offset: 0.22em;
+}
+
+.contact-card a:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 3px;
+}
+
+.contact-card-note {
+  margin: 0.2em 0 0;
+  font-family: var(--font-body);
+  font-size: inherit;
+  font-style: normal;
+  line-height: 1.45;
+  opacity: 0.7;
+}
+
+@media (max-width: 599px) {
+  .contact-card {
+    max-width: none;
+    width: 100%;
+  }
 }
 
 /*
