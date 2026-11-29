@@ -671,6 +671,7 @@ main {
 }
 
 article {
+  --poem-stanza-gap: 1.55em;
   hyphens: auto;
   hyphenate-limit-chars: 6 3 3;
   text-wrap: pretty;
@@ -692,15 +693,24 @@ h1:not(.masthead) {
   text-wrap: balance;
 }
 
+/*
+  Poem page titles. Same face and size as .poem body text
+  (quiet lowercase, no uppercase transform). Space below
+  the title is twice the stanza gap.
+*/
 article h1:not(.masthead) {
-  margin-bottom: 1.55em;
-  font-size: var(--size-body);
-  line-height: var(--leading);
+  margin: 0 0 calc(2 * var(--poem-stanza-gap, 1.55em));
   font-family: var(--font-mono);
+  font-size: 0.9em;
+  font-weight: 400;
+  font-style: normal;
   font-variant-caps: normal;
   font-synthesis: none;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  line-height: 1.55;
+  letter-spacing: 0;
+  text-transform: none;
+  text-wrap: wrap;
+  color: inherit;
 }
 
 .intro {
@@ -844,7 +854,8 @@ hr {
 }
 
 @media (max-width: 599px) {
-  .poem {
+  .poem,
+  article h1:not(.masthead) {
     letter-spacing: -0.03em;
     font-size: clamp(0.76em, 3.3vw, 0.84em);
   }
@@ -953,8 +964,8 @@ hr {
 /*
   Encounters list. Linked titles only — no dates, no leaders.
   Hand-set --x / --y on each <li>; margin-left and margin-top
-  (not absolute) so the list keeps its natural height. Capitals
-  are CSS only; HTML stays sentence case.
+  (not absolute) so the list keeps its natural height. Titles
+  stay lowercase as written in the HTML.
 */
 .poems {
   padding-bottom: 2rem;
@@ -970,7 +981,7 @@ hr {
 .pieces.poems a {
   font-family: var(--font-mono);
   font-size: 1em;
-  text-transform: uppercase;
+  text-transform: none;
   letter-spacing: 0.04em;
   text-decoration: none;
 }
@@ -989,9 +1000,9 @@ hr {
 
 @media (max-width: 599px) {
   /*
-    Equal vertical gaps on phone — match the Loaded / No names /
-    Glory spacing (~4rem). Zigzag via margin-left only; desktop
-    keeps the hand-set --x / --y on each <li>.
+    Equal vertical gaps on phone (~4rem). Zigzag via
+    margin-left only; desktop keeps the hand-set --x / --y
+    on each <li>.
   */
   .poems li {
     margin-left: 0;
@@ -1541,7 +1552,7 @@ hr {
 }
 
 .aq-stanza + .aq-stanza {
-  margin-top: 1.55em;
+  margin-top: var(--poem-stanza-gap, 1.55em);
 }
 
 .aq-glitch {
