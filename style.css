@@ -1515,10 +1515,11 @@ hr::before {
 }
 
 /*
-  Poem-plate wave (aq-). Horizontal ripple via SVG
+  Poem-plate wave (aq-). Fine horizontal tear via SVG
   feTurbulence + feDisplacementMap (filter url(#aq-wave)),
   toggled by .aq-waving from /glitch.js. Caption RGB-splits
-  for the wave only. Safari uses skewX/translateX fallback.
+  for the wave only. Safari uses 3–4 clip-path inset slices
+  offset 2–5px (no whole-plate skew).
 */
 .poem-plate.aq-waving {
   filter: url(#aq-wave);
@@ -1526,28 +1527,38 @@ hr::before {
 
 html.aq-wave-fallback .poem-plate.aq-waving {
   filter: none;
-  animation: aq-wave-skew var(--aq-wave-ms, 500ms) ease-in-out both;
+  animation: aq-wave-slices var(--aq-wave-ms, 500ms) steps(1, end) both;
 }
 
-@keyframes aq-wave-skew {
+@keyframes aq-wave-slices {
   0% {
-    transform: translateX(0) skewX(0deg);
+    transform: translateX(0);
+    clip-path: none;
   }
 
-  18% {
-    transform: translateX(5px) skewX(-2.2deg);
+  20% {
+    transform: translateX(3px);
+    clip-path: inset(12% -5px 62% -5px);
   }
 
-  42% {
-    transform: translateX(-7px) skewX(2.8deg);
+  45% {
+    transform: translateX(-5px);
+    clip-path: inset(40% -5px 28% -5px);
   }
 
-  68% {
-    transform: translateX(4px) skewX(-1.4deg);
+  70% {
+    transform: translateX(4px);
+    clip-path: inset(58% -5px 10% -5px);
+  }
+
+  88% {
+    transform: translateX(-2px);
+    clip-path: inset(22% -5px 48% -5px);
   }
 
   100% {
-    transform: translateX(0) skewX(0deg);
+    transform: translateX(0);
+    clip-path: none;
   }
 }
 

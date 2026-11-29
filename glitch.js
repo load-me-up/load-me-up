@@ -143,8 +143,9 @@
       filter.setAttribute("height", "116%");
       filter.setAttribute("color-interpolation-filters", "sRGB");
       var turb = document.createElementNS(ns, "feTurbulence");
+      turb.setAttribute("id", "aq-wave-turb");
       turb.setAttribute("type", "turbulence");
-      turb.setAttribute("baseFrequency", "0.018 0.35");
+      turb.setAttribute("baseFrequency", "0.0001 0.12");
       turb.setAttribute("numOctaves", "2");
       turb.setAttribute("seed", "3");
       turb.setAttribute("result", "aqNoise");
@@ -174,13 +175,44 @@
       document.documentElement.classList.add("aq-wave-fallback");
     }
 
+    var seedTimers = new WeakMap();
+
+    function stopSeedJitter(plate) {
+      var sid = seedTimers.get(plate);
+      if (sid) {
+        clearInterval(sid);
+        seedTimers.delete(plate);
+      }
+      var turb = document.getElementById("aq-wave-turb");
+      if (turb) {
+        turb.setAttribute("seed", "3");
+      }
+    }
+
+    function startSeedJitter(plate) {
+      if (!useFilter) {
+        return;
+      }
+      stopSeedJitter(plate);
+      var turb = document.getElementById("aq-wave-turb");
+      if (!turb) {
+        return;
+      }
+      function tick() {
+        turb.setAttribute("seed", String(1 + Math.floor(Math.random() * 9999)));
+      }
+      tick();
+      var gap = 60 + Math.floor(Math.random() * 21);
+      seedTimers.set(plate, setInterval(tick, gap));
+    }
+
     function rampDisp(ms) {
       var disp = document.getElementById("aq-wave-disp");
       if (!disp || !useFilter) {
         return;
       }
       var start = performance.now();
-      var peak = 16 + Math.floor(Math.random() * 10);
+      var peak = 6;
       function frame(now) {
         var p = Math.min(1, (now - start) / ms);
         disp.setAttribute("scale", String(Math.sin(p * Math.PI) * peak));
@@ -208,6 +240,7 @@
       var ms = 400 + Math.floor(Math.random() * 201);
       plate.style.setProperty("--aq-wave-ms", ms + "ms");
       plate.classList.add("aq-waving");
+      startSeedJitter(plate);
       rampDisp(ms);
       var prev = waveTimers.get(plate);
       if (prev) {
@@ -216,6 +249,7 @@
       waveTimers.set(
         plate,
         setTimeout(function () {
+          stopSeedJitter(plate);
           plate.classList.remove("aq-waving");
           plate.style.removeProperty("--aq-wave-ms");
           waveTimers.delete(plate);
