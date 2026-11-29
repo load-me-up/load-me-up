@@ -18,8 +18,8 @@
   --ink    body text and links
   --grey   quiet secondary text: dates and the footer
 
-  Red is only for .aq-load (#D0403A, hardcoded). Full stops inherit
-  ink. Nothing else is a colour.
+  Red is #D0403A for .aq-load and the section <hr> bars.
+  Full stops inherit ink. Nothing else is a colour.
 
   --font-body         the reading face, then the fallbacks
   --measure           the text column, about 60 characters
@@ -36,8 +36,8 @@
   visit. The light values below are the fallback when that
   script does not run.
 
-  .aq-load is #D0403A in both themes. Plate fields stay pure
-  black #000 in both themes.
+  .aq-load and the section <hr> bars are #D0403A in both
+  themes. Plate fields stay pure black #000 in both themes.
 */
 
 :root {
@@ -403,8 +403,8 @@ main,
 }
 
 /*
-  The rule under the nav matches the footer's rule above it,
-  so the page reads: top rule, body, bottom rule.
+  Header and footer sit in the column; the short red <hr>
+  bars between them are the section dividers.
 */
 .site-header {
   display: grid;
@@ -413,8 +413,7 @@ main,
   column-gap: 1rem;
   padding-top: clamp(2.75rem, 8vw, 5.5rem);
   padding-bottom: 1.75rem;
-  margin-bottom: 3rem;
-  border-bottom: 1px solid color-mix(in srgb, var(--grey) 40%, transparent);
+  margin-bottom: 0;
 }
 
 /*
@@ -822,24 +821,26 @@ blockquote p {
 }
 
 /*
-  Section break. In the HTML this is a plain <hr>.
-  The asterisks are drawn here, centred.
+  Section dividers. Two plain <hr>s: after the header and
+  before the footer. Short thick red bar, left with the
+  text column, square ends. Poem stanza gaps use .dinkus,
+  not hr — so this rule can stay on hr itself.
 */
 hr {
-  display: block;
-  height: auto;
-  margin: var(--space-section) 0;
-  padding: 0;
   border: 0;
-  background: transparent;
-  color: var(--grey);
-  font-style: normal;
-  letter-spacing: 0.2em;
-  text-align: center;
+  width: 2.5rem;
+  height: 6px;
+  background: #D0403A;
+  margin: 3rem 0;
+  margin-left: calc((100% - min(var(--measure), calc(100% - 2 * var(--space-page)))) / 2);
+  border-radius: 0;
 }
 
-hr::before {
-  content: "* * *";
+@media (max-width: 599px) {
+  hr {
+    margin: 2.5rem 0;
+    margin-left: calc((100% - min(var(--measure), calc(100% - 2 * var(--space-page)))) / 2);
+  }
 }
 
 /*
@@ -1069,7 +1070,7 @@ hr::before {
 
 /*
   Full stops and page-title stops inherit ink.
-  Red is only .aq-load (#D0403A).
+  Red (#D0403A) is .aq-load and the section <hr> bars.
 */
 .stop,
 .title-stop {
@@ -1345,10 +1346,9 @@ hr::before {
 }
 
 .site-footer {
-  margin-top: var(--space-section);
+  margin-top: 0;
   padding-top: 1.25rem;
   padding-bottom: var(--space-page);
-  border-top: 1px solid color-mix(in srgb, var(--grey) 40%, transparent);
   color: var(--grey);
   font-kerning: normal;
   font-variant-ligatures: common-ligatures;
