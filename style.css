@@ -766,10 +766,10 @@ article h1:not(.masthead) {
 }
 
 /*
-  Home and cleanup prose. Larger Jannon so lines run about
-  10–12 words in the 60ch column on a wide screen. ch scales
-  with the type, so the column grows a little with it.
-  Poems, encounters and evidence keep --size-body.
+  Home, cleanup and the encounters intro. Larger Jannon so
+  lines run about 10–12 words in the 60ch column on a wide
+  screen. ch scales with the type, so the column grows a
+  little with it. Poem pages and evidence keep --size-body.
 */
 .frontispiece .intro,
 main.prose > p {
@@ -1020,16 +1020,45 @@ hr {
   stay lowercase as written in the HTML. Carries .wide so
   --x is measured against the full frame, not the 60ch
   column; phones keep the zigzag margins below.
+
+  Title size is larger than body; --y is scaled by
+  title/body so the scatter does not crowd. margin-left is
+  capped so a title never runs past the frame's right edge.
 */
 .poems {
+  --poems-title: clamp(1.1rem, 0.9rem + 0.8vw, 1.6rem);
+  --poems-y-scale: calc(var(--poems-title) / var(--size-body));
   padding-bottom: 2rem;
 }
 
 .poems li {
+  /*
+    Each row is a full-width flex line: a flexible spacer
+    sized to --x, then the title. flex-shrink on the spacer
+    caps --x so the title never runs past the frame edge.
+  */
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: baseline;
+  justify-content: flex-start;
+  width: 100%;
+  max-width: 100%;
   margin: 0;
-  margin-top: var(--y, 3.5rem);
-  margin-left: var(--x, 0);
-  max-width: max-content;
+  margin-top: calc(var(--y, 3.5rem) * var(--poems-y-scale));
+  margin-left: 0;
+}
+
+.poems li::before {
+  content: "";
+  flex: 0 1 auto; /* shrinks first when --x + title would overflow */
+  width: var(--x, 0%);
+  min-width: 0;
+  height: 0;
+}
+
+.poems li a {
+  flex: 0 0 auto; /* keep the title's natural width */
 }
 
 .pieces.poems a,
@@ -1043,6 +1072,10 @@ hr {
   letter-spacing: 0.04em;
   color: var(--ink);
   text-decoration: none;
+}
+
+.pieces.poems a {
+  font-size: var(--poems-title);
 }
 
 .frontispiece .enter a,
@@ -1067,43 +1100,28 @@ hr {
 
 @media (max-width: 599px) {
   /*
-    Equal vertical gaps on phone (~4rem). Zigzag via
-    margin-left only; desktop keeps the hand-set --x / --y
-    on each <li>.
+    Equal vertical gaps on phone, scaled with the title size.
+    Zigzag via the ::before spacer width; desktop keeps the
+    hand-set --x / --y on each <li>.
   */
   .poems li {
-    margin-left: 0;
-    margin-top: 4rem;
+    margin-top: calc(4rem * var(--poems-y-scale));
   }
 
   .poems li:first-child {
     margin-top: 0;
   }
 
-  .poems li:nth-child(2) {
-    margin-left: 1.5rem;
-  }
-
-  .poems li:nth-child(3) {
-    margin-left: 3rem;
-  }
-
-  .poems li:nth-child(4) {
-    margin-left: 0;
-  }
-
-  .poems li:nth-child(5) {
-    margin-left: 1.5rem;
-  }
+  .poems li:nth-child(1)::before { width: 0; }
+  .poems li:nth-child(2)::before { width: 1.5rem; }
+  .poems li:nth-child(3)::before { width: 3rem; }
+  .poems li:nth-child(4)::before { width: 0; }
+  .poems li:nth-child(5)::before { width: 1.5rem; }
 
   /*
-    Polish title is the longest; keep one line and clear of the
-    edge. Tighten tracking only — size and case stay as on desktop.
+    Polish title is the longest; keep one line and clear of
+    the edge. Tighten tracking; spacer flex-shrink caps it.
   */
-  .poems li:first-child {
-    max-width: 100%;
-  }
-
   .poems li:first-child a {
     letter-spacing: -0.03em;
     white-space: nowrap;
