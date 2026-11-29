@@ -26,9 +26,12 @@
   --leading           line height for prose
   --size-body         body size, fluid
   --size-title        title size, fluid
-  --space-page        outer margin
+  --frame-max         the centred site frame
+  --frame-pad         frame side padding
+  --space-page        outer margin (phones; vertical footer pad)
   --space-paragraph   gap between paragraphs
   --space-section     gap before a sign-off or a room
+  --poem-stanza-gap   poem stanza gap; plate grid gaps derive from it
 
   An inline script in the head sets the theme before this
   file is applied. It follows the visitor's system: light,
@@ -91,9 +94,12 @@
   --leading: 1.7;
   --size-body: clamp(1.125rem, 1.02rem + 0.4vw, 1.3125rem);
   --size-title: clamp(2rem, 1.35rem + 2vw, 2.75rem);
+  --frame-max: 1200px;
+  --frame-pad: clamp(1.25rem, 5vw, 3rem);
   --space-page: clamp(2rem, 7vw, 4.5rem);
   --space-paragraph: 1.15em;
   --space-section: 2.75rem;
+  --poem-stanza-gap: 1.55em;
 }
 
 :root[data-theme="dark"] {
@@ -295,6 +301,7 @@
 
 body {
   margin: 0;
+  overflow-x: clip;
   background: transparent;
   color: inherit;
   font-family: var(--font-body);
@@ -330,7 +337,7 @@ time {
 
 .skip-link {
   position: absolute;
-  left: var(--space-page);
+  left: var(--frame-pad);
   top: 0;
   padding: 0.4rem 0.6rem;
   background: var(--paper);
@@ -393,18 +400,56 @@ a[href^="mailto:"]::after {
   background: none !important;
 }
 
-/* The column. Header, text and footer share one measure. */
-.site-header,
-main,
-.site-footer {
-  width: min(var(--measure), calc(100% - 2 * var(--space-page)));
+/*
+  Site frame. Header, main and footer share one centred
+  shell: max 1200px, fluid side padding. Below ~760px the
+  frame fills the viewport (padding only; no max-width bind).
+*/
+.site-frame {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--frame-max);
   margin-inline: auto;
+  padding-inline: var(--frame-pad);
+}
+
+@media (max-width: 759px) {
+  .site-frame {
+    max-width: none;
+  }
+}
+
+/* Header and footer span the frame edge to edge. */
+.site-header,
+.site-footer {
+  width: 100%;
+  margin-inline: 0;
+}
+
+/*
+  Main spans the frame. Direct children sit in the 60ch
+  text column, flush left with the logo. .wide breaks out
+  to the full frame width.
+*/
+main {
+  width: 100%;
+  margin-inline: 0;
+}
+
+main > :not(.wide) {
+  max-width: var(--measure);
+}
+
+.wide {
+  width: 100%;
+  max-width: none;
 }
 
 /*
   Header. Nav strip at the top (right), then the wordmark
-  left. Red <hr> section bars sit outside the header,
-  between it and main / main and footer.
+  left — both on the frame edges. Red <hr> section bars
+  sit outside the header, between it and main / main and
+  footer.
 */
 .site-header {
   display: flex;
@@ -492,7 +537,7 @@ main,
   box-sizing: border-box;
   width: 44px;
   height: 44px;
-  margin: 0 -10px 0 0;
+  margin: 0;
   padding: 0;
   border: 0;
   background: none;
@@ -641,10 +686,6 @@ main,
     column-gap: 0.9em;
   }
 
-  .theme-toggle {
-    margin-right: -8px;
-  }
-
   .masthead {
     margin: 1.25rem 0 1.5rem;
   }
@@ -670,7 +711,6 @@ main {
 }
 
 article {
-  --poem-stanza-gap: 1.55em;
   hyphens: auto;
   hyphenate-limit-chars: 6 3 3;
   text-wrap: pretty;
@@ -726,10 +766,9 @@ article h1:not(.masthead) {
 
 .frontispiece .intro {
   margin-top: 2.75rem;
-  margin-left: auto;
-  margin-right: auto;
+  margin-left: 0;
+  margin-right: 0;
   margin-bottom: 0;
-  max-width: 32em;
   font-family: var(--font-body);
   font-weight: 400;
   font-style: normal;
@@ -772,12 +811,11 @@ article h1:not(.masthead) {
 
 /*
   Frontispiece enter. Same mono + glitch as Encounters
-  title links; right with the intro column, not centred.
+  title links; right with the text column, not the frame.
   Class toggle only — no duplicated text for screen readers.
 */
 .enter {
-  margin: 2.25rem auto 0;
-  max-width: 32em;
+  margin: 2.25rem 0 0;
   text-align: right;
   font-weight: 400;
   font-style: normal;
@@ -816,9 +854,9 @@ blockquote p {
 
 /*
   Section dividers. Two plain <hr>s: after the header and
-  before the footer. Short thick red bar, left with the
-  text column, square ends. Poem stanza gaps use .dinkus,
-  not hr — so this rule can stay on hr itself.
+  before the footer. Short thick red bar, flush with the
+  text column / logo left edge, square ends. Poem stanza
+  gaps use .dinkus, not hr — so this rule can stay on hr.
 */
 hr {
   border: 0;
@@ -826,14 +864,14 @@ hr {
   height: 6px;
   background: #D0403A;
   margin: 3rem 0;
-  margin-left: calc((100% - min(var(--measure), calc(100% - 2 * var(--space-page)))) / 2);
+  margin-left: 0;
   border-radius: 0;
 }
 
 @media (max-width: 599px) {
   hr {
     margin: 2.5rem 0;
-    margin-left: calc((100% - min(var(--measure), calc(100% - 2 * var(--space-page)))) / 2);
+    margin-left: 0;
   }
 }
 
@@ -1112,18 +1150,19 @@ hr {
 /*
   Evidence plates. Each one is its own piece: the title
   on the page, then a black field that does not follow
-  the theme. Six true squares, three by two, and two by
-  three on a phone. The field has a margin around the
-  grid, and the gutters are a visible share of the plate.
-  The caption strip follows the grid in the flow: a gap,
-  then the words, then the field's own padding. It grows
-  with the caption. The number starts the line, flush
-  with the grid. Poem and Evidence plates put a white
-  mono date tag (time.plate-sign.tag) at the right.
-  Placeholders are a grey gradient. Nothing on the field
-  switches with the theme. Numbers run across both rooms.
-  Plates in a room are stacked with a clear gap; the
-  newest one is last.
+  the theme. Six true squares: three across on desktop,
+  two on tablet, one on a phone. Gutters derive from the
+  poem stanza gap. The caption strip follows the grid in
+  the flow: a gap, then the words, then the field's own
+  padding. It grows with the caption. The number starts
+  the line, flush with the grid. Poem and Evidence plates
+  put a white mono date tag (time.plate-sign.tag) at the
+  right. Placeholders are a grey gradient. Nothing on the
+  field switches with the theme. Numbers run across both
+  rooms. Plates in a room are stacked with a clear gap;
+  the newest one is last. On /evidence/, rooms carry
+  .wide so the grid fills the frame; poem plates stay in
+  the text column.
 */
 .plate-entry + .plate-entry {
   margin-top: 3rem;
@@ -1162,13 +1201,8 @@ hr {
 
 .plate-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  /*
-    Gap percentages are of the grid, which is already
-    inside the side padding. Dividing by 0.95 makes the
-    gutter 1.5% of the plate.
-  */
-  gap: calc(1.5% / 0.95);
+  grid-template-columns: 1fr;
+  gap: var(--poem-stanza-gap);
 }
 
 .plate-square {
@@ -1225,6 +1259,12 @@ hr {
 
 @media (min-width: 600px) {
   .plate-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1024px) {
+  .plate-grid {
     grid-template-columns: 1fr 1fr 1fr;
   }
 }
@@ -1276,7 +1316,7 @@ hr {
   Cleanup contact card. Landscape business-card shape,
   inverted against the theme. Wordmark top-right (scaled
   header masthead); contact rows bottom-left. Right with
-  the text column, tilted a little clockwise.
+  the text column (not the frame), tilted a little clockwise.
 */
 .contact-card {
   position: relative;
@@ -1288,7 +1328,12 @@ hr {
   max-width: 100%;
   aspect-ratio: 85 / 55;
   min-height: min-content;
-  margin: 2.25rem 0 2.25rem auto;
+  /*
+    Main is frame-wide; text sits in --measure from the left.
+    Push the card so its right edge meets the text column,
+    not the frame.
+  */
+  margin: 2.25rem 0 2.25rem max(0px, calc(min(var(--measure), 100%) - min(24rem, 100%)));
   padding: 1.5rem;
   border: 0;
   border-radius: 0;
@@ -1408,8 +1453,8 @@ hr {
   .contact-card {
     width: 100%;
     max-width: none;
-    margin-left: auto;
-    margin-right: auto;
+    margin-left: 0;
+    margin-right: 0;
     transform: rotate(1deg);
   }
 
@@ -1514,7 +1559,7 @@ hr {
 
 /*
   The smaller size sits on the paragraphs, not the footer, so the
-  footer's 65ch column (and its rule) matches the header's.
+  footer's frame width matches the header's.
 */
 .site-footer p {
   margin: 0.2em 0;
@@ -1522,8 +1567,8 @@ hr {
 }
 
 /*
-  Wide screens. The footer spans the same column as the text.
-  The site name on the left, RSS on the right, one baseline.
+  Wide screens. The footer spans the frame. The site name
+  on the left edge, RSS on the right edge, one baseline.
 */
 @media (min-width: 600px) {
   .site-footer {
