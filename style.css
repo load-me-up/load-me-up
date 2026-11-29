@@ -1204,7 +1204,7 @@ hr {
 .poem-plate {
   position: relative;
   width: 70%;
-  margin: var(--space-section) auto 0;
+  margin: 0 auto;
   overflow: hidden;
   outline: none;
 }
@@ -1214,13 +1214,17 @@ hr {
   }
 }
 
-/* Mid-poem plate: 1.5× stanza gap above and below, no dinkus. */
+/* Space instead of a plate dinkus: 1.5× stanza gap above the plate,
+   and below when more poem follows. */
 .poem:has(+ .poem-plate) {
   margin-bottom: 0;
 }
 
 .poem + .poem-plate {
   margin-top: calc(1.5 * var(--poem-stanza-gap, 1.55em));
+}
+
+.poem-plate:has(+ .poem) {
   margin-bottom: calc(1.5 * var(--poem-stanza-gap, 1.55em));
 }
 
