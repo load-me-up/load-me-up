@@ -313,9 +313,7 @@ body {
 /*
   Mono tags. Quiet labels for dates and numbers: every
   <time>, Evidence № counts in .tag, and any other count
-  that needs the same look. Grey, not italic. Contents-list
-  dates keep the tag size and mono face but drop the
-  uppercase and tighten the tracking (see .poems time).
+  that needs the same look. Grey, not italic.
 */
 .tag,
 time {
@@ -959,44 +957,10 @@ hr::before {
 }
 
 /*
-  Encounters list. Title on the left, date on the right,
-  one baseline, a dotted leader between them. On a phone
-  the date drops under the title and the leader goes.
+  Encounters list. Linked titles only — no dates, no leaders.
 */
 .poems li {
-  display: flex;
-  align-items: baseline;
-  gap: 0.75em;
   margin: 0 0 1.05rem;
-}
-
-.poems a {
-  flex: 0 0 auto;
-  white-space: nowrap;
-}
-
-.poems .leader {
-  flex: 1 1 0;
-  min-width: 1.25em;
-  overflow: hidden;
-  white-space: nowrap;
-  color: var(--grey);
-  font-family: var(--font-body);
-  font-weight: 400;
-  font-style: normal;
-  font-size: 0.85em;
-  letter-spacing: 0.42em;
-  line-height: 1;
-}
-
-.poems .leader::before {
-  content: "····························································";
-}
-
-.poems time {
-  flex: 0 0 auto;
-  margin-top: 0;
-  white-space: nowrap;
 }
 
 .pieces.poems a {
@@ -1004,31 +968,6 @@ hr::before {
   font-size: 0.9em;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-}
-
-/* Contents-list dates: mono tag, no uppercase, tighter track. */
-.pieces.poems time {
-  text-transform: none;
-  letter-spacing: 0.04em;
-}
-
-@media (max-width: 599px) {
-  .poems li {
-    display: block;
-  }
-
-  .poems a {
-    white-space: normal;
-  }
-
-  .poems .leader {
-    display: none;
-  }
-
-  .poems time {
-    margin-top: 0.15rem;
-    white-space: normal;
-  }
 }
 
 /*
