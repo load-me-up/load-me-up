@@ -1187,7 +1187,13 @@ hr::before {
 }
 
 .poem-plate {
-  margin: 2.5rem 0 0;
+  width: 70%;
+  margin: var(--space-section) auto 0;
+}
+@media (max-width: 599px) {
+  .poem-plate {
+    width: 100%;
+  }
 }
 
 .poem-plate video {
