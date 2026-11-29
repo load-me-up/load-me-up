@@ -867,6 +867,7 @@ hr::before {
   display: block;
   padding-left: 1.5em;
   text-indent: -1.5em;
+  text-wrap: balance;
 }
 
 .poem:has(.line) {
@@ -875,7 +876,8 @@ hr::before {
 
 @media (max-width: 599px) {
   .poem {
-    font-size: 0.84em;
+    letter-spacing: -0.03em;
+    font-size: clamp(0.76em, 3.3vw, 0.84em);
   }
 }
 
