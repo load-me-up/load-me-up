@@ -1226,6 +1226,7 @@ hr::before {
 }
 
 .poem-plate {
+  position: relative;
   width: 70%;
   margin: var(--space-section) auto 0;
   overflow: hidden;
@@ -1243,9 +1244,14 @@ hr::before {
   height: auto;
 }
 
-.poem-plate:focus-visible {
-  outline: 1px solid color-mix(in srgb, #E9E7E1 55%, transparent);
-  outline-offset: 3px;
+.poem-plate .aq-wave-canvas {
+  position: absolute;
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  pointer-events: none;
+  z-index: 1;
 }
 
 .contact:has(+ .contact) {
@@ -1519,87 +1525,7 @@ hr::before {
 }
 
 /*
-  Poem-plate wave (aq-). Fine horizontal tear via SVG
-  feTurbulence + feDisplacementMap (filter url(#aq-wave)),
-  toggled by .aq-waving from /glitch.js. Caption RGB-splits
-  for the wave only. Safari uses 3–4 clip-path inset slices
-  offset 2–5px (no whole-plate skew).
+  Poem-plate wave (aq-). Canvas strip overlay on the video
+  only — see /glitch.js. Caption is untouched. Reduced-motion
+  is handled by the script early-return.
 */
-.poem-plate.aq-waving {
-  filter: url(#aq-wave);
-}
-
-html.aq-wave-fallback .poem-plate.aq-waving {
-  filter: none;
-  animation: aq-wave-slices var(--aq-wave-ms, 500ms) steps(1, end) both;
-}
-
-@keyframes aq-wave-slices {
-  0% {
-    transform: translateX(0);
-    clip-path: none;
-  }
-
-  20% {
-    transform: translateX(3px);
-    clip-path: inset(12% -5px 62% -5px);
-  }
-
-  45% {
-    transform: translateX(-5px);
-    clip-path: inset(40% -5px 28% -5px);
-  }
-
-  70% {
-    transform: translateX(4px);
-    clip-path: inset(58% -5px 10% -5px);
-  }
-
-  88% {
-    transform: translateX(-2px);
-    clip-path: inset(22% -5px 48% -5px);
-  }
-
-  100% {
-    transform: translateX(0);
-    clip-path: none;
-  }
-}
-
-.poem-plate.aq-waving figcaption {
-  animation: aq-wave-caption var(--aq-wave-ms, 500ms) steps(3, end) both;
-}
-
-@keyframes aq-wave-caption {
-  0% {
-    text-shadow: none;
-  }
-
-  20% {
-    text-shadow: -2px 0 #e03333, 2px 0 #00b8b8;
-  }
-
-  45% {
-    text-shadow: 3px 0 #e03333, -2px 0 #00b8b8;
-  }
-
-  70% {
-    text-shadow: -1px 0 #e03333, 3px 0 #00b8b8;
-  }
-
-  100% {
-    text-shadow: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .poem-plate.aq-waving {
-    filter: none;
-    animation: none;
-  }
-
-  .poem-plate.aq-waving figcaption {
-    animation: none;
-    text-shadow: none;
-  }
-}

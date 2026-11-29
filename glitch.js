@@ -109,164 +109,117 @@
     }
   }
 
-  /* Poem-plate wave: whole figure (field + video + caption). */
+  /* Poem-plate wave: canvas strip overlay on video only. */
   var WAVE_COOL = 3000;
+  var STRIP = 2;
+  var PEAK_AMP = 8;
   var waveLast = new WeakMap();
-  var waveTimers = new WeakMap();
+  var waveBusy = new WeakMap();
   var plates = document.querySelectorAll("figure.poem-plate");
 
   if (plates.length) {
-    var useFilter = true;
-    var ua = navigator.userAgent || "";
-    if (/Safari/i.test(ua) && !/Chrome|Chromium|CriOS|Edg|Android/i.test(ua)) {
-      useFilter = false;
-    }
-
-    function ensureWaveSvg() {
-      if (document.getElementById("aq-wave")) {
-        return;
-      }
-      var ns = "http://www.w3.org/2000/svg";
-      var svg = document.createElementNS(ns, "svg");
-      svg.setAttribute("aria-hidden", "true");
-      svg.setAttribute("focusable", "false");
-      svg.setAttribute("width", "0");
-      svg.setAttribute("height", "0");
-      svg.style.cssText =
-        "position:absolute;width:0;height:0;overflow:hidden;pointer-events:none";
-      var defs = document.createElementNS(ns, "defs");
-      var filter = document.createElementNS(ns, "filter");
-      filter.setAttribute("id", "aq-wave");
-      filter.setAttribute("x", "-8%");
-      filter.setAttribute("y", "-8%");
-      filter.setAttribute("width", "116%");
-      filter.setAttribute("height", "116%");
-      filter.setAttribute("color-interpolation-filters", "sRGB");
-      var turb = document.createElementNS(ns, "feTurbulence");
-      turb.setAttribute("id", "aq-wave-turb");
-      turb.setAttribute("type", "turbulence");
-      turb.setAttribute("baseFrequency", "0.0001 0.12");
-      turb.setAttribute("numOctaves", "2");
-      turb.setAttribute("seed", "3");
-      turb.setAttribute("result", "aqNoise");
-      var disp = document.createElementNS(ns, "feDisplacementMap");
-      disp.setAttribute("id", "aq-wave-disp");
-      disp.setAttribute("in", "SourceGraphic");
-      disp.setAttribute("in2", "aqNoise");
-      disp.setAttribute("scale", "0");
-      disp.setAttribute("xChannelSelector", "R");
-      disp.setAttribute("yChannelSelector", "G");
-      filter.appendChild(turb);
-      filter.appendChild(disp);
-      defs.appendChild(filter);
-      svg.appendChild(defs);
-      document.body.appendChild(svg);
-    }
-
-    if (useFilter) {
-      ensureWaveSvg();
-      var probe = document.createElement("div");
-      probe.style.filter = "url(#aq-wave)";
-      if (!probe.style.filter || probe.style.filter.indexOf("url") === -1) {
-        useFilter = false;
-      }
-    }
-    if (!useFilter) {
-      document.documentElement.classList.add("aq-wave-fallback");
-    }
-
-    var seedTimers = new WeakMap();
-
-    function stopSeedJitter(plate) {
-      var sid = seedTimers.get(plate);
-      if (sid) {
-        clearInterval(sid);
-        seedTimers.delete(plate);
-      }
-      var turb = document.getElementById("aq-wave-turb");
-      if (turb) {
-        turb.setAttribute("seed", "3");
-      }
-    }
-
-    function startSeedJitter(plate) {
-      if (!useFilter) {
-        return;
-      }
-      stopSeedJitter(plate);
-      var turb = document.getElementById("aq-wave-turb");
-      if (!turb) {
-        return;
-      }
-      function tick() {
-        turb.setAttribute("seed", String(1 + Math.floor(Math.random() * 9999)));
-      }
-      tick();
-      var gap = 60 + Math.floor(Math.random() * 21);
-      seedTimers.set(plate, setInterval(tick, gap));
-    }
-
-    function rampDisp(ms) {
-      var disp = document.getElementById("aq-wave-disp");
-      if (!disp || !useFilter) {
-        return;
-      }
-      var start = performance.now();
-      var peak = 6;
-      function frame(now) {
-        var p = Math.min(1, (now - start) / ms);
-        disp.setAttribute("scale", String(Math.sin(p * Math.PI) * peak));
-        if (p < 1) {
-          requestAnimationFrame(frame);
-        } else {
-          disp.setAttribute("scale", "0");
-        }
-      }
-      requestAnimationFrame(frame);
-    }
-
     function wave(plate) {
-      if (!plate) {
+      if (!plate || waveBusy.get(plate)) {
         return;
       }
       var now = Date.now();
       if ((waveLast.get(plate) || 0) + WAVE_COOL > now) {
         return;
       }
-      if (plate.classList.contains("aq-waving")) {
+      var video = plate.querySelector("video");
+      if (!video || !video.videoWidth || video.readyState < 2) {
         return;
       }
-      waveLast.set(plate, now);
-      var ms = 400 + Math.floor(Math.random() * 201);
-      plate.style.setProperty("--aq-wave-ms", ms + "ms");
-      plate.classList.add("aq-waving");
-      startSeedJitter(plate);
-      rampDisp(ms);
-      var prev = waveTimers.get(plate);
-      if (prev) {
-        clearTimeout(prev);
+      var w = video.clientWidth;
+      var h = video.clientHeight;
+      if (!w || !h) {
+        return;
       }
-      waveTimers.set(
-        plate,
-        setTimeout(function () {
-          stopSeedJitter(plate);
-          plate.classList.remove("aq-waving");
-          plate.style.removeProperty("--aq-wave-ms");
-          waveTimers.delete(plate);
-        }, ms)
-      );
+
+      waveLast.set(plate, now);
+      waveBusy.set(plate, true);
+
+      var dpr = window.devicePixelRatio || 1;
+      var canvas = document.createElement("canvas");
+      canvas.className = "aq-wave-canvas";
+      canvas.setAttribute("aria-hidden", "true");
+      canvas.width = Math.max(1, Math.round(w * dpr));
+      canvas.height = Math.max(1, Math.round(h * dpr));
+      canvas.style.width = w + "px";
+      canvas.style.height = h + "px";
+
+      var host = video.parentNode;
+      if (getComputedStyle(host).position === "static") {
+        host.style.position = "relative";
+      }
+      var vLeft = video.offsetLeft;
+      var vTop = video.offsetTop;
+      canvas.style.left = vLeft + "px";
+      canvas.style.top = vTop + "px";
+      host.insertBefore(canvas, video.nextSibling);
+      video.style.visibility = "hidden";
+
+      var ctx = canvas.getContext("2d");
+      if (!ctx) {
+        video.style.visibility = "";
+        if (canvas.parentNode) {
+          canvas.parentNode.removeChild(canvas);
+        }
+        waveBusy.set(plate, false);
+        return;
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      var vw = video.videoWidth;
+      var vh = video.videoHeight;
+      var scaleY = vh / h;
+      var ms = 600 + Math.floor(Math.random() * 201);
+      var start = performance.now();
+
+      function cleanup() {
+        video.style.visibility = "";
+        if (canvas.parentNode) {
+          canvas.parentNode.removeChild(canvas);
+        }
+        waveBusy.set(plate, false);
+      }
+
+      function frame(t) {
+        if (!video.videoWidth || video.readyState < 2) {
+          cleanup();
+          return;
+        }
+        var p = Math.min(1, (t - start) / ms);
+        var amplitude = Math.sin(p * Math.PI) * PEAK_AMP;
+        ctx.clearRect(0, 0, w, h);
+        for (var y = 0; y < h; y += STRIP) {
+          var sh = Math.min(STRIP, h - y);
+          var offset = amplitude * Math.sin(y * 0.06 + t * 0.012);
+          ctx.drawImage(
+            video,
+            0,
+            y * scaleY,
+            vw,
+            sh * scaleY,
+            offset,
+            y,
+            w,
+            sh
+          );
+        }
+        if (p < 1) {
+          requestAnimationFrame(frame);
+        } else {
+          cleanup();
+        }
+      }
+      requestAnimationFrame(frame);
     }
 
     var canHover = matchMedia("(hover: hover)").matches;
 
     for (var p = 0; p < plates.length; p++) {
       (function (plate) {
-        if (!plate.hasAttribute("tabindex")) {
-          plate.setAttribute("tabindex", "0");
-        }
-        plate.addEventListener("focusin", function () {
-          wave(plate);
-        });
         if (canHover) {
           plate.addEventListener("pointerenter", function () {
             wave(plate);
