@@ -256,6 +256,33 @@
     }
   }
 
+  /* Frontispiece host line — same aq-glitch jolt as Encounters titles. */
+  var hostLine = document.querySelector(".frontispiece .intro.host");
+  if (hostLine) {
+    if (matchMedia("(hover: hover)").matches) {
+      hostLine.addEventListener("pointerenter", function (e) {
+        jolt(e.currentTarget);
+      });
+    }
+    if ("IntersectionObserver" in window) {
+      var hostSeen = false;
+      var hostIo = new IntersectionObserver(
+        function (entries) {
+          for (var e = 0; e < entries.length; e++) {
+            if (!entries[e].isIntersecting || hostSeen) {
+              continue;
+            }
+            hostSeen = true;
+            hostIo.disconnect();
+            jolt(hostLine);
+          }
+        },
+        { threshold: 0.2 }
+      );
+      hostIo.observe(hostLine);
+    }
+  }
+
   /* Frontispiece enter — same aq-glitch jolt as Encounters titles. */
   var enter = document.querySelector(".frontispiece .enter a");
   if (enter) {
