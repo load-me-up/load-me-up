@@ -1247,7 +1247,8 @@ hr {
 /*
   Cleanup contact card. Landscape business-card shape,
   inverted against the theme. Wordmark top-right (scaled
-  header masthead); contact rows bottom-left.
+  header masthead); contact rows bottom-left. Right with
+  the text column, tilted a little clockwise.
 */
 .contact-card {
   position: relative;
@@ -1259,7 +1260,7 @@ hr {
   max-width: 100%;
   aspect-ratio: 85 / 55;
   min-height: min-content;
-  margin: 1.5rem 0;
+  margin: 2.25rem 0 2.25rem auto;
   padding: 1.5rem;
   border: 0;
   border-radius: 0;
@@ -1269,6 +1270,8 @@ hr {
   font-style: normal;
   font-weight: 400;
   line-height: var(--leading);
+  transform: rotate(2deg);
+  transform-origin: center;
 }
 
 /*
@@ -1377,6 +1380,9 @@ hr {
   .contact-card {
     width: 100%;
     max-width: none;
+    margin-left: auto;
+    margin-right: auto;
+    transform: rotate(1deg);
   }
 
   .contact-card a,
