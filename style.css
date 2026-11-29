@@ -18,8 +18,8 @@
   --ink    body text and links
   --grey   quiet secondary text: dates and the footer
 
-  Red is only for .aq-load (#D0403A, hardcoded). Full stops and the
-  current-page nav dot inherit ink. Nothing else is a colour.
+  Red is only for .aq-load (#D0403A, hardcoded). Full stops inherit
+  ink. Nothing else is a colour.
 
   --font-body         the reading face, then the fallbacks
   --measure           the text column, about 60 characters
@@ -580,20 +580,11 @@ main,
 }
 
 /*
-  Every item carries a dot, so the menu keeps its width on every
-  page. Only the current page's dot is shown. The current word stays
-  at normal weight: bold would widen it and push the others along.
+  The current word stays at normal weight: bold would widen it
+  and push the others along.
 */
 .site-nav a[aria-current="page"] {
   text-decoration: none;
-}
-
-.site-nav .here {
-  visibility: hidden;
-}
-
-.site-nav a[aria-current="page"] + .here {
-  visibility: visible;
 }
 
 @media (min-width: 600px) {
@@ -657,8 +648,7 @@ main,
 
 /*
   Phones. The doors sit in one row. The gap
-  is the same as on a wide screen. The hidden dots stay, so
-  the current page's red dot does not shift anything.
+  is the same as on a wide screen.
 */
 @media (max-width: 599px) {
   .site-header {
@@ -1042,11 +1032,11 @@ hr::before {
 }
 
 /*
-  Full stops and the current-page nav dot inherit ink.
+  Full stops and page-title stops inherit ink.
   Red is only .aq-load (#D0403A).
 */
 .stop,
-.here {
+.title-stop {
   color: inherit;
 }
 
