@@ -1087,16 +1087,15 @@ hr::before {
 
 /*
   Evidence plates. Each one is its own piece: the title
-  on the page, the date at the right, then a black field
-  that does not follow the theme. Six true squares, three
-  by two, and two by three on a phone. The field has a
-  margin around the grid, and the gutters are a visible
-  share of the plate. The caption strip follows the grid
-  in the flow: a gap, then the words, then the field's
-  own padding. It grows with the caption. The number
-  starts the line, flush with the grid. Poem plates put a
-  muted cream mono date tag (time.plate-sign.tag) at the
-  right; Evidence captions have no byline.
+  on the page, then a black field that does not follow
+  the theme. Six true squares, three by two, and two by
+  three on a phone. The field has a margin around the
+  grid, and the gutters are a visible share of the plate.
+  The caption strip follows the grid in the flow: a gap,
+  then the words, then the field's own padding. It grows
+  with the caption. The number starts the line, flush
+  with the grid. Poem and Evidence plates put a white
+  mono date tag (time.plate-sign.tag) at the right.
   Placeholders are a grey gradient. Nothing on the field
   switches with the theme. Numbers run across both rooms.
   Plates in a room are stacked with a clear gap; the
@@ -1128,24 +1127,6 @@ hr::before {
   font-size: 1.3em;
   line-height: 1.25;
   text-wrap: balance;
-}
-
-.plate-title time {
-  flex: 0 0 auto;
-  margin: 0;
-  white-space: nowrap;
-}
-
-@media (max-width: 599px) {
-  .plate-title {
-    display: block;
-  }
-
-  .plate-title time {
-    display: block;
-    margin-top: 0.2rem;
-    white-space: normal;
-  }
 }
 
 .plate {
@@ -1205,14 +1186,13 @@ hr::before {
 }
 
 /*
-  Poem-plate date at the right of the caption strip.
-  Mono tag, muted cream on the black field — quieter
-  than the left caption. Evidence plates omit it.
+  Plate date at the right of the caption strip.
+  Mono tag, white on the black field — poem and Evidence.
 */
 .plate-sign {
   flex: 0 0 auto;
   white-space: nowrap;
-  color: color-mix(in srgb, #E9E7E1 55%, transparent);
+  color: #FFFFFF;
 }
 
 .plate .stop {
