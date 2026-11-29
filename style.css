@@ -768,9 +768,12 @@ article h1:not(.masthead) {
   pages keep the plain intro above. Antiqua italic, a little
   larger than the reading text, centred on a short measure
   so the lines come out even. Slightly smaller on a phone.
-  The fleuron stays centred underneath.
+  When a content note follows, drop the bottom margin so the
+  note sits close underneath; space before the list moves to
+  the note. The fleuron stays centred underneath.
 */
-main > .intro:has(+ .pieces) {
+main > .intro:has(+ .pieces),
+main > .intro:has(+ .content-note) {
   margin: 2.75rem auto;
   max-width: 28em;
   font-family: var(--font-antiqua);
@@ -782,11 +785,41 @@ main > .intro:has(+ .pieces) {
   text-wrap: balance;
 }
 
+main > .intro:has(+ .content-note) {
+  margin-bottom: 0;
+}
+
 @media (min-width: 600px) {
-  main > .intro:has(+ .pieces) {
+  main > .intro:has(+ .pieces),
+  main > .intro:has(+ .content-note) {
     margin-top: 3.5rem;
     margin-bottom: 3.5rem;
     font-size: 1.2em;
+  }
+
+  main > .intro:has(+ .content-note) {
+    margin-bottom: 0;
+  }
+}
+
+.content-note {
+  margin: 1.25rem auto 0;
+  max-width: 32em;
+  text-align: center;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--grey);
+  text-wrap: balance;
+}
+
+main > .content-note + .pieces {
+  margin-top: 2.75rem;
+}
+
+@media (min-width: 600px) {
+  main > .content-note + .pieces {
+    margin-top: 3.5rem;
   }
 }
 
