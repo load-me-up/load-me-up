@@ -724,9 +724,10 @@ article h1:not(.masthead) {
   margin-bottom: 1.55em;
   font-size: var(--size-body);
   line-height: var(--leading);
-  font-variant-caps: small-caps;
+  font-variant-caps: normal;
   font-synthesis: none;
-  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
 
 .pieces time {
