@@ -467,6 +467,7 @@ main > :not(.wide) {
 */
 .site-nav {
   margin: 0;
+  font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.25rem);
   font-kerning: normal;
   font-variant-ligatures: common-ligatures;
   font-variant-numeric: lining-nums proportional-nums;
@@ -527,8 +528,8 @@ main > :not(.wide) {
 /*
   Theme toggle. Last item in the nav row: same gap as the
   links, vertically centred with the link text. The glyph
-  matches nav cap height (~1em / 18–20px); the 44×44 tap
-  target comes from the box, not a bigger icon.
+  scales with the nav (~1.8×); the 44×44 tap target comes
+  from the box, not a bigger icon.
 */
 .theme-toggle {
   display: inline-flex;
@@ -543,7 +544,7 @@ main > :not(.wide) {
   background: none;
   color: var(--ink);
   font-family: var(--font-symbol);
-  font-size: 2.025rem;
+  font-size: 1.8em;
   font-weight: 400;
   font-style: normal;
   font-variant-emoji: text;
@@ -764,6 +765,18 @@ article h1:not(.masthead) {
   padding-bottom: 1rem;
 }
 
+/*
+  Home and cleanup prose. Larger Jannon so lines run about
+  10–12 words in the 60ch column on a wide screen. ch scales
+  with the type, so the column grows a little with it.
+  Poems, encounters and evidence keep --size-body.
+*/
+.frontispiece .intro,
+main.prose > p {
+  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.4rem);
+  line-height: 1.5;
+}
+
 .frontispiece .intro {
   margin-top: 2.75rem;
   margin-left: 0;
@@ -772,7 +785,6 @@ article h1:not(.masthead) {
   font-family: var(--font-body);
   font-weight: 400;
   font-style: normal;
-  line-height: var(--leading);
   text-align: left;
   text-wrap: pretty;
 }
@@ -791,6 +803,8 @@ article h1:not(.masthead) {
 /*
   Frontispiece enter. Same mono + glitch as Encounters
   title links; right with the text column, not the frame.
+  The enter block shares the prose font-size so its 60ch
+  matches the intros; the link itself stays at --size-body.
   Class toggle only — no duplicated text for screen readers.
 */
 .enter {
@@ -798,7 +812,8 @@ article h1:not(.masthead) {
   text-align: right;
   font-weight: 400;
   font-style: normal;
-  line-height: var(--leading);
+  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.4rem);
+  line-height: 1.5;
 }
 
 @media (min-width: 600px) {
@@ -1028,6 +1043,11 @@ hr {
   letter-spacing: 0.04em;
   color: var(--ink);
   text-decoration: none;
+}
+
+.frontispiece .enter a,
+.frontispiece .enter a:visited {
+  font-size: var(--size-body);
 }
 
 .pieces.poems a:hover,
