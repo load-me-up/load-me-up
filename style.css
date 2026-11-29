@@ -747,6 +747,10 @@ article h1:not(.masthead) {
   margin: 0 0 2rem;
 }
 
+.intro .stop {
+  color: #D0403A;
+}
+
 .frontispiece {
   padding-bottom: 1rem;
 }
