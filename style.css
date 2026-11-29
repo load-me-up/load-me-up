@@ -1090,8 +1090,9 @@ hr::before {
   share of the plate. The caption strip follows the grid
   in the flow: a gap, then the words, then the field's
   own padding. It grows with the caption. The number
-  starts the line, flush with the grid, and "Adam Quire." sits
-  at the right with the dark red on its full stop.
+  starts the line, flush with the grid. Poem plates put a
+  muted cream mono date tag (time.plate-sign.tag) at the
+  right; Evidence captions have no byline.
   Placeholders are a grey gradient. Nothing on the field
   switches with the theme. Numbers run across both rooms.
   Plates in a room are stacked with a clear gap; the
@@ -1199,9 +1200,15 @@ hr::before {
   min-width: 0;
 }
 
+/*
+  Poem-plate date at the right of the caption strip.
+  Mono tag, muted cream on the black field — quieter
+  than the left caption. Evidence plates omit it.
+*/
 .plate-sign {
   flex: 0 0 auto;
   white-space: nowrap;
+  color: color-mix(in srgb, #E9E7E1 55%, transparent);
 }
 
 .plate .stop {
