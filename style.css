@@ -976,6 +976,16 @@ hr::before {
   white-space: nowrap;
 }
 
+.pieces.poems a,
+.pieces.poems time {
+  font-family: var(--font-mono);
+}
+.pieces.poems a {
+  font-size: 0.9em;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
 @media (max-width: 599px) {
   .poems li {
     display: block;
