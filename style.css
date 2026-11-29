@@ -858,6 +858,15 @@ hr::before {
   font-style: italic;
 }
 
+.dinkus {
+  margin: var(--space-section) 0;
+  text-align: center;
+  font-family: var(--font-mono);
+  letter-spacing: 0.25em;
+  padding-left: 0.25em;
+  color: var(--grey);
+}
+
 .poem-media { margin: 2.5rem 0 0; padding: 0; } .poem-media video, .poem-media img { display: block; width: 50%; max-width: 50%; height: auto; margin: 0 auto; }
 
 .pieces {
