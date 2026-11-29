@@ -978,6 +978,14 @@ hr::before {
   font-size: 1em;
   text-transform: uppercase;
   letter-spacing: 0.04em;
+  text-decoration: none;
+}
+
+.pieces.poems a:hover,
+.pieces.poems a:focus-visible {
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-underline-offset: 0.2em;
 }
 
 .pieces.poems a:focus-visible {
