@@ -1217,6 +1217,8 @@ hr::before {
 .poem-plate {
   width: 70%;
   margin: var(--space-section) auto 0;
+  overflow: hidden;
+  outline: none;
 }
 @media (max-width: 599px) {
   .poem-plate {
@@ -1228,6 +1230,11 @@ hr::before {
   display: block;
   width: 100%;
   height: auto;
+}
+
+.poem-plate:focus-visible {
+  outline: 1px solid color-mix(in srgb, #E9E7E1 55%, transparent);
+  outline-offset: 3px;
 }
 
 .contact:has(+ .contact) {
@@ -1497,5 +1504,80 @@ hr::before {
 @media (prefers-reduced-motion: reduce) {
   .aq-glitch {
     animation: none;
+  }
+}
+
+/*
+  Poem-plate wave (aq-). Horizontal ripple via SVG
+  feTurbulence + feDisplacementMap (filter url(#aq-wave)),
+  toggled by .aq-waving from /glitch.js. Caption RGB-splits
+  for the wave only. Safari uses skewX/translateX fallback.
+*/
+.poem-plate.aq-waving {
+  filter: url(#aq-wave);
+}
+
+html.aq-wave-fallback .poem-plate.aq-waving {
+  filter: none;
+  animation: aq-wave-skew var(--aq-wave-ms, 500ms) ease-in-out both;
+}
+
+@keyframes aq-wave-skew {
+  0% {
+    transform: translateX(0) skewX(0deg);
+  }
+
+  18% {
+    transform: translateX(5px) skewX(-2.2deg);
+  }
+
+  42% {
+    transform: translateX(-7px) skewX(2.8deg);
+  }
+
+  68% {
+    transform: translateX(4px) skewX(-1.4deg);
+  }
+
+  100% {
+    transform: translateX(0) skewX(0deg);
+  }
+}
+
+.poem-plate.aq-waving figcaption {
+  animation: aq-wave-caption var(--aq-wave-ms, 500ms) steps(3, end) both;
+}
+
+@keyframes aq-wave-caption {
+  0% {
+    text-shadow: none;
+  }
+
+  20% {
+    text-shadow: -2px 0 #e03333, 2px 0 #00b8b8;
+  }
+
+  45% {
+    text-shadow: 3px 0 #e03333, -2px 0 #00b8b8;
+  }
+
+  70% {
+    text-shadow: -1px 0 #e03333, 3px 0 #00b8b8;
+  }
+
+  100% {
+    text-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poem-plate.aq-waving {
+    filter: none;
+    animation: none;
+  }
+
+  .poem-plate.aq-waving figcaption {
+    animation: none;
+    text-shadow: none;
   }
 }
