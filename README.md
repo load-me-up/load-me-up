@@ -6,6 +6,8 @@ The source of loadmeup.now.
 
 Never create redirect pages when renaming or moving something: rename the file or folder and update the links instead.
 
+In each poem, at most one word marking the moment the author takes a load is set in dark red with span.aq-load.
+
 ## Licence
 
 - Code (HTML, CSS and JavaScript): MIT – see LICENSE.

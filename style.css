@@ -878,6 +878,15 @@ hr::before {
   font-style: italic;
 }
 
+.aq-load {
+  color: #D0403A;
+  font-style: normal;
+}
+
+.aq-glitch .aq-load {
+  color: #D0403A;
+}
+
 .dinkus {
   margin: var(--space-section) 0;
   text-align: center;

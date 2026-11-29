@@ -38,7 +38,8 @@
   var stanzas = [];
 
   if (poem) {
-    var raw = poem.textContent.replace(/^\n+/, "").replace(/\n+$/, "");
+    /* Prefer innerHTML so inline markup (span.aq-load) survives the wrap. */
+    var raw = poem.innerHTML.replace(/^\n+/, "").replace(/\n+$/, "");
     var parts = raw.split(/\n\n+/);
     poem.textContent = "";
     for (var i = 0; i < parts.length; i++) {
@@ -48,7 +49,7 @@
       }
       var block = document.createElement("div");
       block.className = "aq-stanza";
-      block.textContent = chunk;
+      block.innerHTML = chunk;
       poem.appendChild(block);
       stanzas.push(block);
     }
