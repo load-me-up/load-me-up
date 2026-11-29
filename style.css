@@ -1220,15 +1220,22 @@ hr {
 }
 
 /*
-  Cleanup contact card. Inverted against the theme: paper text
-  on an ink ground (and the reverse in dark). Labels are mono;
-  links match the nav (no underline until hover/focus).
+  Cleanup contact card. Landscape business-card shape,
+  inverted against the theme. Wordmark top-right (scaled
+  header masthead); contact rows bottom-left.
 */
 .contact-card {
-  display: block;
-  max-width: 22rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  box-sizing: border-box;
+  width: 24rem;
+  max-width: 100%;
+  aspect-ratio: 85 / 55;
+  min-height: min-content;
   margin: 1.5rem 0;
-  padding: 1.25rem 1.5rem;
+  padding: 1.5rem;
   border: 0;
   border-radius: 0;
   background: var(--ink);
@@ -1239,25 +1246,78 @@ hr {
   line-height: var(--leading);
 }
 
+/*
+  Card wordmark. Same stack as the header masthead, at 40%
+  size, top-right, in the card's text colour. Decorative only.
+*/
+.contact-card .masthead {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  display: inline-grid;
+  grid-template-columns: max-content;
+  width: max-content;
+  margin: 0;
+  font-size: clamp(2.775rem, 1.95rem + 2.4vw, 3.6rem);
+  line-height: 0.52;
+  color: inherit;
+  align-items: baseline;
+  transform: scale(0.4);
+  transform-origin: top right;
+  pointer-events: none;
+}
+
+.contact-card .masthead .load,
+.contact-card .masthead .meup {
+  letter-spacing: 0;
+  margin: 0;
+  line-height: 0.52;
+  text-align: left;
+}
+
+.contact-card .masthead .load {
+  grid-area: 1 / 1;
+  justify-self: start;
+  align-self: baseline;
+}
+
+.contact-card .masthead .meup {
+  grid-area: 2 / 1;
+  justify-self: start;
+}
+
+.contact-card .masthead .strapline {
+  grid-area: 3 / 1;
+  justify-self: start;
+  align-self: start;
+  margin: 0.15rem 0 0;
+  line-height: 1;
+  min-width: 0;
+  color: inherit;
+}
+
 .contact-card dl {
+  position: relative;
+  z-index: 1;
   margin: 0;
   padding: 0;
+  max-width: calc(100% - 0.5rem);
 }
 
 .contact-card dl > div + div {
-  margin-top: 0.9rem;
+  margin-top: 0.75rem;
 }
 
 .contact-card dt {
-  margin: 0 0 0.2em;
+  margin: 0 0 0.15rem;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.6rem;
   font-weight: 400;
   font-style: normal;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  line-height: 1.4;
-  opacity: 0.65;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  opacity: 0.55;
 }
 
 .contact-card dd {
@@ -1267,7 +1327,10 @@ hr {
 .contact-card a,
 .contact-card a:visited {
   color: var(--paper);
+  font-family: var(--font-body);
+  font-size: 1.25rem;
   font-weight: 400;
+  line-height: 1.2;
   text-decoration: none;
 }
 
@@ -1285,19 +1348,15 @@ hr {
   outline-offset: 3px;
 }
 
-.contact-card-note {
-  margin: 0.2em 0 0;
-  font-family: var(--font-body);
-  font-size: inherit;
-  font-style: normal;
-  line-height: 1.45;
-  opacity: 0.7;
-}
-
 @media (max-width: 599px) {
   .contact-card {
-    max-width: none;
     width: 100%;
+    max-width: none;
+  }
+
+  .contact-card a,
+  .contact-card a:visited {
+    font-size: 1.1rem;
   }
 }
 
