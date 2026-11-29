@@ -856,6 +856,29 @@ hr::before {
   font-variant-numeric: normal;
 }
 
+/*
+  Poem lines are marked up as block spans so wrap can take a
+  hanging indent. Blank newlines between groups stay stanza
+  gaps (glitch.js splits on them; .aq-stanza margins keep the
+  space). white-space goes normal once lines are present so
+  the newlines between spans don’t add extra blank rows.
+*/
+.poem .line {
+  display: block;
+  padding-left: 1.5em;
+  text-indent: -1.5em;
+}
+
+.poem:has(.line) {
+  white-space: normal;
+}
+
+@media (max-width: 599px) {
+  .poem {
+    font-size: 0.84em;
+  }
+}
+
 .poem em,
 .poem i {
   font-family: inherit;
@@ -994,8 +1017,18 @@ hr::before {
 }
 
 @media (max-width: 599px) {
+  /*
+    Equal vertical gaps on phone — match the Loaded / No names /
+    Glory spacing (~4rem). Zigzag via margin-left only; desktop
+    keeps the hand-set --x / --y on each <li>.
+  */
   .poems li {
     margin-left: 0;
+    margin-top: 4rem;
+  }
+
+  .poems li:first-child {
+    margin-top: 0;
   }
 
   .poems li:nth-child(2) {
@@ -1008,6 +1041,23 @@ hr::before {
 
   .poems li:nth-child(4) {
     margin-left: 0;
+  }
+
+  .poems li:nth-child(5) {
+    margin-left: 1.5rem;
+  }
+
+  /*
+    Polish title is the longest; keep one line and clear of the
+    edge. Tighten tracking only — size and case stay as on desktop.
+  */
+  .poems li:first-child {
+    max-width: 100%;
+  }
+
+  .poems li:first-child a {
+    letter-spacing: -0.03em;
+    white-space: nowrap;
   }
 }
 
@@ -1406,6 +1456,10 @@ hr::before {
 
 .aq-stanza {
   white-space: pre-line;
+}
+
+.aq-stanza:has(.line) {
+  white-space: normal;
 }
 
 .aq-stanza + .aq-stanza {

@@ -1,4 +1,28 @@
 (function () {
+  var poem = document.querySelector("article .poem");
+  var title = document.querySelector("article header h1");
+  var stanzas = [];
+
+  if (poem) {
+    /* Prefer innerHTML so inline markup (span.aq-load / span.line) survives the wrap.
+       Run even under reduced motion so blank-line stanza gaps stay visible once
+       lines are display:block (pre-line blank rows no longer apply). */
+    var raw = poem.innerHTML.replace(/^\n+/, "").replace(/\n+$/, "");
+    var parts = raw.split(/\n\n+/);
+    poem.textContent = "";
+    for (var i = 0; i < parts.length; i++) {
+      var chunk = parts[i];
+      if (!chunk) {
+        continue;
+      }
+      var block = document.createElement("div");
+      block.className = "aq-stanza";
+      block.innerHTML = chunk;
+      poem.appendChild(block);
+      stanzas.push(block);
+    }
+  }
+
   if (!window.matchMedia || matchMedia("(prefers-reduced-motion: reduce)").matches) {
     return;
   }
@@ -31,28 +55,6 @@
         timers.delete(el);
       }, ms)
     );
-  }
-
-  var poem = document.querySelector("article .poem");
-  var title = document.querySelector("article header h1");
-  var stanzas = [];
-
-  if (poem) {
-    /* Prefer innerHTML so inline markup (span.aq-load) survives the wrap. */
-    var raw = poem.innerHTML.replace(/^\n+/, "").replace(/\n+$/, "");
-    var parts = raw.split(/\n\n+/);
-    poem.textContent = "";
-    for (var i = 0; i < parts.length; i++) {
-      var chunk = parts[i];
-      if (!chunk) {
-        continue;
-      }
-      var block = document.createElement("div");
-      block.className = "aq-stanza";
-      block.innerHTML = chunk;
-      poem.appendChild(block);
-      stanzas.push(block);
-    }
   }
 
   if (matchMedia("(hover: hover)").matches) {
