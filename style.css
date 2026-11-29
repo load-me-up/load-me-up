@@ -64,7 +64,7 @@
 
     --font-body     Jannon Text. Running text, the nav, the
                     footer, the "Adam Quire" strapline, and
-                    the frontispiece intro (except .host).
+                    the frontispiece intro.
     --font-antiqua  Jannon Antiqua. The wordmark and headings.
     --font-sans     Jannon Sans Book. Kept loaded; unused
                     after the content note was folded in.
@@ -72,8 +72,8 @@
     --font-mono     Basier Square Mono. Poem text, poem
                     titles, the contents list, the end mark,
                     Evidence captions, dates and numbers
-                    (.tag and time), the frontispiece enter
-                    link, and the host line (.intro.host).
+                    (.tag and time), and the frontispiece
+                    enter link.
     --font-symbol   The moon and the sun, drawn as text.
 
     Charter, Iowan Old Style and Georgia stand in for the
@@ -781,31 +781,10 @@ article h1:not(.masthead) {
   margin-top: 1em;
 }
 
-/*
-  Host line. Same Basier Square Mono as Encounters titles,
-  sentence case (no uppercase). Reuses .aq-glitch from
-  /glitch.js — class toggle only, no ::before/::after copy,
-  so the line is not read twice. Wrap on narrow screens;
-  clip x-overflow so the jolt translate cannot scroll the page.
-*/
-.frontispiece .intro.host {
-  font-family: var(--font-mono);
-  font-variant-numeric: normal;
-  font-feature-settings: "kern" 1, "liga" 1;
-  text-transform: none;
-  letter-spacing: 0.04em;
-  overflow-wrap: break-word;
-  max-width: 100%;
-}
-
+/* Clip x-overflow so the enter-link jolt cannot scroll the page. */
 @media (max-width: 599px) {
   .frontispiece {
     overflow-x: clip;
-  }
-
-  .frontispiece .intro.host {
-    letter-spacing: -0.02em;
-    font-size: 0.92em;
   }
 }
 
@@ -1023,7 +1002,9 @@ hr {
   Encounters list. Linked titles only — no dates, no leaders.
   Hand-set --x / --y on each <li>; margin-left and margin-top
   (not absolute) so the list keeps its natural height. Titles
-  stay lowercase as written in the HTML.
+  stay lowercase as written in the HTML. Carries .wide so
+  --x is measured against the full frame, not the 60ch
+  column; phones keep the zigzag margins below.
 */
 .poems {
   padding-bottom: 2rem;
@@ -1315,8 +1296,8 @@ hr {
 /*
   Cleanup contact card. Landscape business-card shape,
   inverted against the theme. Wordmark top-right (scaled
-  header masthead); contact rows bottom-left. Right with
-  the text column (not the frame), tilted a little clockwise.
+  header masthead); contact rows bottom-left. Flush with
+  the text column's left edge, tilted a little clockwise.
 */
 .contact-card {
   position: relative;
@@ -1328,12 +1309,7 @@ hr {
   max-width: 100%;
   aspect-ratio: 85 / 55;
   min-height: min-content;
-  /*
-    Main is frame-wide; text sits in --measure from the left.
-    Push the card so its right edge meets the text column,
-    not the frame.
-  */
-  margin: 2.25rem 0 2.25rem max(0px, calc(min(var(--measure), 100%) - min(24rem, 100%)));
+  margin: 2.25rem 0;
   padding: 1.5rem;
   border: 0;
   border-radius: 0;
@@ -1629,11 +1605,9 @@ hr {
 /*
   Glitch (aq-). Driven by /glitch.js: a short class toggle,
   never continuous. Poem stanzas are wrapped at runtime;
-  Encounters title links, the frontispiece enter link,
-  and the host line reuse .aq-glitch. Prefer-reduced-
-  motion is handled in the script. No duplicated text
-  nodes or attr()-fed pseudo-elements — screen readers
-  hear the host line once.
+  Encounters title links and the frontispiece enter link
+  reuse .aq-glitch. Prefer-reduced-motion is handled in
+  the script.
 */
 .poem:has(.aq-stanza) {
   white-space: normal;
