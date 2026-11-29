@@ -61,7 +61,7 @@
 
     --font-body     Jannon Text. Running text, the nav, the
                     footer, the "Adam Quire" strapline, and
-                    the frontispiece intro.
+                    the frontispiece intro (except .host).
     --font-antiqua  Jannon Antiqua. The wordmark, headings,
                     and the frontispiece enter link.
     --font-sans     Jannon Sans Book. Kept loaded; unused
@@ -70,7 +70,8 @@
     --font-mono     Basier Square Mono. Poem text, poem
                     titles, the contents list, the end mark,
                     Evidence captions, dates and numbers
-                    (.tag and time).
+                    (.tag and time), and the frontispiece
+                    host line (.intro.host).
     --font-symbol   The moon and the sun, drawn as text.
 
     Charter, Iowan Old Style and Georgia stand in for the
@@ -766,6 +767,29 @@ article h1:not(.masthead) {
   margin-top: 1em;
 }
 
+/*
+  Host line. Same Basier Square Mono as Encounters titles,
+  but sentence case (no uppercase). Reuses .aq-glitch from
+  /glitch.js — class toggle only, no ::before/::after copy,
+  so the line is not read twice. Wrap on narrow screens;
+  clip x-overflow so the jolt translate cannot scroll the page.
+*/
+.frontispiece .intro.host {
+  font-family: var(--font-mono);
+  font-variant-numeric: normal;
+  font-feature-settings: "kern" 1, "liga" 1;
+  text-transform: none;
+  letter-spacing: 0.04em;
+  overflow-wrap: break-word;
+  max-width: 100%;
+}
+
+@media (max-width: 599px) {
+  .frontispiece {
+    overflow-x: clip;
+  }
+}
+
 .enter {
   margin: 2.25rem 0 0;
   text-align: center;
@@ -1449,8 +1473,10 @@ hr::before {
 /*
   Glitch (aq-). Driven by /glitch.js: a short class toggle,
   never continuous. Poem stanzas are wrapped at runtime;
-  Encounters title links reuse .aq-glitch. Prefer-reduced-
-  motion is handled in the script.
+  Encounters title links and the frontispiece host line
+  reuse .aq-glitch. Prefer-reduced-motion is handled in
+  the script. No duplicated text nodes or attr()-fed
+  pseudo-elements — screen readers hear the line once.
 */
 .poem:has(.aq-stanza) {
   white-space: normal;

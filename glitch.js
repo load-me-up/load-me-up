@@ -254,6 +254,33 @@
     }
   }
 
+  /* Frontispiece host line — same aq-glitch jolt as Encounters titles. */
+  var host = document.querySelector(".frontispiece .intro.host");
+  if (host) {
+    if (matchMedia("(hover: hover)").matches) {
+      host.addEventListener("pointerenter", function (e) {
+        jolt(e.currentTarget);
+      });
+    }
+    if ("IntersectionObserver" in window) {
+      var hostSeen = false;
+      var hostIo = new IntersectionObserver(
+        function (entries) {
+          for (var e = 0; e < entries.length; e++) {
+            if (!entries[e].isIntersecting || hostSeen) {
+              continue;
+            }
+            hostSeen = true;
+            hostIo.disconnect();
+            jolt(host);
+          }
+        },
+        { threshold: 0.2 }
+      );
+      hostIo.observe(host);
+    }
+  }
+
   /* Encounters list-title jolt (Cleanup). Early-return only after plate wave. */
   var list = document.querySelector("ul.pieces.poems");
   if (!list) {
