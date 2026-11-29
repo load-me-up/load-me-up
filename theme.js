@@ -1,8 +1,8 @@
 (function () {
   var root = document.documentElement;
   var key = "theme";
-  var lightBar = "#F7F3E8";
-  var darkBar = "#1C1B18";
+  var lightBar = "#F2F1EC";
+  var darkBar = "#0B0B0B";
 
   function saved() {
     try {

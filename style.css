@@ -5,11 +5,11 @@
   Restyle the site from the custom properties below.
   The warm neutrals are declared once, in :root, as six values:
 
-  --cream      #F7F3E8  light paper
-  --soot       #1F1D1A  light ink, a warm near-black
+  --cream      #F2F1EC  light paper
+  --soot       #141414  light ink, a near-black
   --stone      #6E6A60  light secondary text
-  --charcoal   #1C1B18  dark paper, warm, not black
-  --bone       #E8E3D5  dark ink, a dimmed cream
+  --charcoal   #0B0B0B  dark paper
+  --bone       #E9E7E1  dark ink, a dimmed cream
   --ash        #9A958A  dark secondary text
 
   The page uses these through four roles, which switch with the theme:
@@ -38,15 +38,16 @@
   script does not run.
 
   Red is #A8201A on cream. In the dark it is #D0403A, still a
-  deep red, lighter so the dot shows on charcoal.
+  deep red, lighter so the dot shows on charcoal. Plate fields
+  stay pure black #000 in both themes.
 */
 
 :root {
-  --cream: #F7F3E8;
-  --soot: #1F1D1A;
+  --cream: #F2F1EC;
+  --soot: #141414;
   --stone: #6E6A60;
-  --charcoal: #1C1B18;
-  --bone: #E8E3D5;
+  --charcoal: #0B0B0B;
+  --bone: #E9E7E1;
   --ash: #9A958A;
 
   --paper: var(--cream);
@@ -65,11 +66,12 @@
                     footer, and the "Adam Quire." strapline.
     --font-antiqua  Jannon Antiqua. The wordmark, headings,
                     and the frontispiece intro and enter link.
-    --font-sans     Jannon Sans Book. Dates under titles,
-                    and the content note. Nowhere else.
+    --font-sans     Jannon Sans Book. The content note only.
+                    Nowhere else.
     --font-mono     Basier Square Mono. Poem text, poem
                     titles, the contents list, the end mark,
-                    and the Evidence captions.
+                    Evidence captions, dates and numbers
+                    (.tag and time).
     --font-symbol   The moon and the sun, drawn as text.
 
     Charter, Iowan Old Style and Georgia stand in for the
@@ -135,8 +137,7 @@
   intro and enter link use it. .smallcaps uses its real
   small caps (smcp and c2sc).
 
-  Jannon Sans Book, for dates under titles and the
-  content note:
+  Jannon Sans Book, for the content note only:
 
     /fonts/JannonSans-Book.woff
     /fonts/JannonSans-BookItalic.woff
@@ -311,11 +312,25 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* Dates: lining, tabular. */
+/*
+  Mono tags. Quiet labels for dates and numbers: every
+  <time>, Evidence № counts in .tag, and any other count
+  that needs the same look. Grey, not italic. Contents-list
+  dates keep the tag size and mono face but drop the
+  uppercase and tighten the tracking (see .poems time).
+*/
+.tag,
 time {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-style: normal;
+  font-size: 0.78rem;
+  line-height: 1.4;
   color: var(--grey);
-  font-variant-numeric: lining-nums tabular-nums;
-  font-feature-settings: "kern" 1, "liga" 1, "lnum" 1, "tnum" 1;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "kern" 1, "tnum" 1;
 }
 
 .skip-link {
@@ -735,14 +750,6 @@ article h1:not(.masthead) {
   letter-spacing: 0.08em;
 }
 
-.pieces time {
-  font-family: var(--font-sans);
-  font-weight: 400;
-  font-style: normal;
-  color: var(--grey);
-  font-size: 0.95rem;
-}
-
 .intro {
   margin: 0 0 2rem;
 }
@@ -919,10 +926,10 @@ hr::before {
 }
 
 /*
-  Encounters. A year in small grey Sans, then each essay:
-  the title, one italic line, the date. A hairline between
-  entries. The pieces above stay as they are for a list
-  that has not been grouped.
+  Encounters. A year in a small grey mono tag, then each
+  essay: the title, one italic line, the date. A hairline
+  between entries. The pieces above stay as they are for a
+  list that has not been grouped.
 */
 .year {
   margin: 2.75rem 0 0;
@@ -934,15 +941,16 @@ hr::before {
 
 .year h2 {
   margin: 0 0 0.35rem;
-  font-family: var(--font-sans);
+  font-family: var(--font-mono);
   font-weight: 400;
   font-style: normal;
-  font-size: 0.85rem;
-  letter-spacing: 0.16em;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
   line-height: 1.4;
   color: var(--grey);
-  font-variant-numeric: lining-nums proportional-nums;
-  font-feature-settings: "kern" 1, "liga" 1, "lnum" 1, "pnum" 1;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "kern" 1, "tnum" 1;
 }
 
 .year .pieces li {
@@ -1013,14 +1021,17 @@ hr::before {
   white-space: nowrap;
 }
 
-.pieces.poems a,
-.pieces.poems time {
-  font-family: var(--font-mono);
-}
 .pieces.poems a {
+  font-family: var(--font-mono);
   font-size: 0.9em;
   text-transform: uppercase;
   letter-spacing: 0.08em;
+}
+
+/* Contents-list dates: mono tag, no uppercase, tighter track. */
+.pieces.poems time {
+  text-transform: none;
+  letter-spacing: 0.04em;
 }
 
 @media (max-width: 599px) {
@@ -1131,10 +1142,6 @@ hr::before {
 .plate-title time {
   flex: 0 0 auto;
   margin: 0;
-  font-family: var(--font-sans);
-  font-weight: 400;
-  font-style: normal;
-  font-size: 0.95rem;
   white-space: nowrap;
 }
 
@@ -1154,7 +1161,7 @@ hr::before {
   margin: 0;
   padding: 2.5%;
   background: #000;
-  color: #E8E3D5;
+  color: #E9E7E1;
 }
 
 .plate-grid {
@@ -1191,9 +1198,14 @@ hr::before {
   font-style: normal;
   font-size: 0.85rem;
   line-height: 1.45;
-  color: #E8E3D5;
+  color: #E9E7E1;
   font-variant-numeric: lining-nums tabular-nums;
   font-feature-settings: "kern" 1, "lnum" 1, "tnum" 1;
+}
+
+.plate-caption .tag {
+  color: inherit;
+  font-size: 0.78rem;
 }
 
 .plate-caption {
@@ -1241,9 +1253,9 @@ hr::before {
 }
 
 /*
-  The note under the email. Sans, smaller than the reading
-  text, centred on a short measure like a colophon. The
-  hairline above it is centred on the same column.
+  The note under the email. Smaller than the reading text,
+  centred on a short measure like a colophon. The hairline
+  above it is centred on the same column.
 */
 .smallprint {
   margin-top: 1.75rem;
@@ -1262,7 +1274,7 @@ hr::before {
   display: block;
   max-width: 30em;
   margin-inline: auto;
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   font-weight: 400;
   font-style: normal;
   font-size: 0.8em;
@@ -1426,5 +1438,77 @@ hr::before {
 
   a {
     text-decoration: none;
+  }
+}
+
+/*
+  Poem-page glitch (aq-). Driven by /glitch.js: a short
+  class toggle, never continuous. Stanzas are wrapped at
+  runtime. Prefer-reduced-motion is handled in the script.
+*/
+.poem:has(.aq-stanza) {
+  white-space: normal;
+}
+
+.aq-stanza {
+  white-space: pre-line;
+}
+
+.aq-stanza + .aq-stanza {
+  margin-top: 1.55em;
+}
+
+.aq-glitch {
+  position: relative;
+  animation: aq-jolt var(--aq-ms, 320ms) steps(2, end) both;
+}
+
+@keyframes aq-jolt {
+  0% {
+    opacity: 1;
+    text-shadow: none;
+    transform: translate(0, 0);
+    clip-path: none;
+  }
+
+  14% {
+    opacity: 0.72;
+    text-shadow: -2px 0 #e03333, 2px 0 #00b8b8;
+    transform: translate(3px, 0);
+    clip-path: inset(8% -6px 58% -6px);
+  }
+
+  32% {
+    opacity: 1;
+    text-shadow: 2px 0 #e03333, -3px 0 #00b8b8;
+    transform: translate(-4px, 0);
+    clip-path: inset(38% -6px 22% -6px);
+  }
+
+  48% {
+    opacity: 0.8;
+    text-shadow: -1px 0 #e03333, 3px 0 #00b8b8;
+    transform: translate(5px, 0);
+    clip-path: inset(55% -6px 8% -6px);
+  }
+
+  66% {
+    opacity: 1;
+    text-shadow: 2px 0 #e03333, -2px 0 #00b8b8;
+    transform: translate(-2px, 0);
+    clip-path: inset(18% -6px 48% -6px);
+  }
+
+  100% {
+    opacity: 1;
+    text-shadow: none;
+    transform: translate(0, 0);
+    clip-path: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aq-glitch {
+    animation: none;
   }
 }
