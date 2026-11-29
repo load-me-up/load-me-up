@@ -741,7 +741,7 @@ h1:not(.masthead) {
 article h1:not(.masthead) {
   margin: 0 0 calc(2 * var(--poem-stanza-gap, 1.55em));
   font-family: var(--font-mono);
-  font-size: 0.9em;
+  font-size: var(--poem-size, 0.9em);
   font-weight: 400;
   font-style: normal;
   font-variant-caps: normal;
@@ -870,6 +870,17 @@ hr {
 }
 
 /*
+  Poem pages. Basier Square Mono at a slightly larger size;
+  title matches the body. --poem-stanza-gap is redeclared so
+  its em tracks the poem face (title gap = 2×, stanza gaps
+  scale with the type). Evidence plates keep the root gap.
+*/
+article:has(> .poem) {
+  --poem-size: clamp(1rem, 0.92rem + 0.35vw, 1.2rem);
+  --poem-stanza-gap: 1.55em;
+}
+
+/*
   Poem. One line per line in the file. A blank line between
   stanzas is the stanza gap, because white-space: pre-line
   keeps line breaks and still wraps a long line on a phone.
@@ -879,7 +890,7 @@ hr {
 .poem {
   margin: 0 0 var(--space-paragraph);
   font-family: var(--font-mono);
-  font-size: 0.9em;
+  font-size: var(--poem-size, 0.9em);
   line-height: 1.55;
   white-space: pre-line;
   hyphens: manual;
@@ -893,12 +904,14 @@ hr {
   gaps (glitch.js splits on them; .aq-stanza margins keep the
   space). white-space goes normal once lines are present so
   the newlines between spans don’t add extra blank rows.
+  Hanging indent shows on phones when a long line wraps;
+  on wide screens lines stay on one row.
 */
 .poem .line {
   display: block;
   padding-left: 1.5em;
   text-indent: -1.5em;
-  text-wrap: balance;
+  text-wrap: wrap;
 }
 
 .poem:has(.line) {
@@ -909,7 +922,17 @@ hr {
   .poem,
   article h1:not(.masthead) {
     letter-spacing: -0.03em;
-    font-size: clamp(0.76em, 3.3vw, 0.84em);
+  }
+}
+
+/*
+  Desktop / tablet: no poem-line wrap. Widen the poem column
+  just enough past the reading measure so the longest lines
+  fit, flush left in the frame.
+*/
+@media (min-width: 600px) {
+  main > article:has(> .poem) {
+    max-width: min(100%, max(var(--measure), 42rem));
   }
 }
 
@@ -1343,7 +1366,7 @@ hr {
 @media (min-width: 1100px) {
   main > article:has(> .poem-plate) {
     display: grid;
-    grid-template-columns: minmax(0, var(--measure)) minmax(0, 1fr);
+    grid-template-columns: minmax(0, max(var(--measure), 42rem)) minmax(0, 1fr);
     column-gap: calc(2 * var(--poem-stanza-gap));
     width: 100%;
     max-width: none;
