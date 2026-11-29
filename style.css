@@ -974,7 +974,7 @@ hr::before {
 }
 
 .pieces.poems a {
-  font-family: var(--font-body);
+  font-family: var(--font-mono);
   font-size: 1em;
   text-transform: uppercase;
   letter-spacing: 0.04em;
