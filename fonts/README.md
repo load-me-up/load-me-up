@@ -2,7 +2,7 @@
 
 Four families. Jannon is WOFF; Basier Square Mono is WOFF2. Web use is allowed. `robots.txt` still disallows `/fonts/`.
 
-Jannon Text is the reading face. The family name is "Jannon Text". Body text, the nav, the footer, and the "Adam Quire." strapline.
+Jannon Text is the reading face. The family name is "Jannon Text". Body text, the nav, the footer, the "Adam Quire." strapline, and the frontispiece intro.
 
 - `JannonText.woff`, regular, weight 400
 - `JannonText-Italic.woff`, italic, weight 400
@@ -20,7 +20,7 @@ Jannon Antiqua is the display face. The family name is "Jannon Antiqua". The wor
 
 `.smallcaps` uses this face, with real small caps (`smcp` and `c2sc`).
 
-Jannon Sans Book is the quiet face. The family name is "Jannon Sans". The content note only, in the secondary grey, slightly smaller than the body. Nowhere else.
+Jannon Sans Book is the quiet face. The family name is "Jannon Sans". Kept loaded; unused after the content note was folded into the intro. Nowhere else.
 
 - `JannonSans-Book.woff`, book, weight 400
 - `JannonSans-BookItalic.woff`, book italic, weight 400

@@ -63,10 +63,12 @@
     Four families.
 
     --font-body     Jannon Text. Running text, the nav, the
-                    footer, and the "Adam Quire." strapline.
+                    footer, the "Adam Quire." strapline, and
+                    the frontispiece intro.
     --font-antiqua  Jannon Antiqua. The wordmark, headings,
-                    and the frontispiece intro and enter link.
-    --font-sans     Jannon Sans Book. The content note only.
+                    and the frontispiece enter link.
+    --font-sans     Jannon Sans Book. Kept loaded; unused
+                    after the content note was folded in.
                     Nowhere else.
     --font-mono     Basier Square Mono. Poem text, poem
                     titles, the contents list, the end mark,
@@ -134,10 +136,10 @@
     /fonts/JannonAntiquaPro-Italic.woff
 
   The wordmark, every heading, and the frontispiece
-  intro and enter link use it. .smallcaps uses its real
-  small caps (smcp and c2sc).
+  enter link use it. .smallcaps uses its real small caps
+  (smcp and c2sc).
 
-  Jannon Sans Book, for the content note only:
+  Jannon Sans Book (kept loaded; unused):
 
     /fonts/JannonSans-Book.woff
     /fonts/JannonSans-BookItalic.woff
@@ -763,15 +765,18 @@ article h1:not(.masthead) {
 }
 
 .frontispiece .intro {
-  margin: 2.75rem auto 0;
-  max-width: 28em;
-  font-family: var(--font-antiqua);
+  margin-top: 2.75rem;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: 0;
+  max-width: 32em;
+  font-family: var(--font-body);
   font-weight: 400;
-  font-style: italic;
+  font-style: normal;
   font-size: 1.1em;
-  line-height: 1.5;
-  text-align: center;
-  text-wrap: balance;
+  line-height: 1.55;
+  text-align: left;
+  text-wrap: pretty;
 }
 
 .enter {
@@ -796,10 +801,6 @@ article h1:not(.masthead) {
   text-underline-offset: 0.25em;
 }
 
-.frontispiece .content-note {
-  margin-top: 3.5rem;
-}
-
 @media (min-width: 600px) {
   .frontispiece .intro {
     margin-top: 3.5rem;
@@ -809,21 +810,6 @@ article h1:not(.masthead) {
   .enter {
     font-size: 1.2em;
   }
-
-  .frontispiece .content-note {
-    margin-top: 4rem;
-  }
-}
-
-.content-note {
-  margin: 1.25rem auto 0;
-  max-width: 32em;
-  text-align: center;
-  font-family: var(--font-sans);
-  font-size: 0.85rem;
-  line-height: 1.45;
-  color: var(--grey);
-  text-wrap: balance;
 }
 
 p {
