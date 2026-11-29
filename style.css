@@ -365,7 +365,7 @@ time {
 /*
   Body links. Ink text, a hairline dotted grey underline
   at reduced opacity. Hover makes it solid and ink.
-  Footer links use this too; the nav and masthead override it.
+  The nav, masthead and footer override it.
 */
 a:any-link {
   color: var(--ink);
@@ -562,14 +562,18 @@ main,
 }
 
 .site-nav a,
-.site-nav a:visited {
+.site-nav a:visited,
+.site-footer a,
+.site-footer a:visited {
   color: var(--ink);
   font-weight: 400;
   text-decoration: none;
 }
 
 .site-nav a:hover,
-.site-nav a:focus-visible {
+.site-nav a:focus-visible,
+.site-footer a:hover,
+.site-footer a:focus-visible {
   text-decoration: underline;
   text-decoration-style: solid;
   text-decoration-thickness: 1px;
