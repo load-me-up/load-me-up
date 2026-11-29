@@ -744,13 +744,13 @@ article h1:not(.masthead) {
 
 /*
   Frontispiece enter. Same mono + glitch as Encounters
-  title links; left with the intro, not centred. Class
-  toggle only — no duplicated text for screen readers.
+  title links; right with the intro column, not centred.
+  Class toggle only — no duplicated text for screen readers.
 */
 .enter {
   margin: 2.25rem auto 0;
   max-width: 32em;
-  text-align: left;
+  text-align: right;
   font-weight: 400;
   font-style: normal;
   line-height: var(--leading);
