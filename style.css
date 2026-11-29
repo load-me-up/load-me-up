@@ -1561,44 +1561,71 @@ hr {
   animation: aq-jolt var(--aq-ms, 320ms) steps(2, end) both;
 }
 
+/*
+  Red channel is site #D0403A at ~0.9 opacity, offset ~2px
+  further than the old #e03333 shadows. Two brief full-text
+  flashes (~5% of the jolt each) — not a constant red tint.
+*/
 @keyframes aq-jolt {
   0% {
     opacity: 1;
+    color: var(--ink);
     text-shadow: none;
     transform: translate(0, 0);
     clip-path: none;
   }
 
   14% {
-    opacity: 0.72;
-    text-shadow: -2px 0 #e03333, 2px 0 #00b8b8;
+    opacity: 0.9;
+    color: var(--ink);
+    text-shadow: -4px 0 rgba(208, 64, 58, 0.9), 4px 0 #00b8b8;
     transform: translate(3px, 0);
     clip-path: inset(8% -6px 58% -6px);
   }
 
-  32% {
+  19% {
     opacity: 1;
-    text-shadow: 2px 0 #e03333, -3px 0 #00b8b8;
+    color: #D0403A;
+    text-shadow: none;
+    transform: translate(0, 0);
+    clip-path: none;
+  }
+
+  24% {
+    opacity: 1;
+    color: var(--ink);
+    text-shadow: 4px 0 rgba(208, 64, 58, 0.9), -5px 0 #00b8b8;
     transform: translate(-4px, 0);
     clip-path: inset(38% -6px 22% -6px);
   }
 
-  48% {
-    opacity: 0.8;
-    text-shadow: -1px 0 #e03333, 3px 0 #00b8b8;
+  40% {
+    opacity: 0.9;
+    color: var(--ink);
+    text-shadow: -3px 0 rgba(208, 64, 58, 0.9), 5px 0 #00b8b8;
     transform: translate(5px, 0);
     clip-path: inset(55% -6px 8% -6px);
   }
 
-  66% {
+  52% {
     opacity: 1;
-    text-shadow: 2px 0 #e03333, -2px 0 #00b8b8;
+    color: #D0403A;
+    text-shadow: none;
+    transform: translate(0, 0);
+    clip-path: none;
+  }
+
+  57% {
+    opacity: 1;
+    color: var(--ink);
+    text-shadow: 4px 0 rgba(208, 64, 58, 0.9), -4px 0 #00b8b8;
     transform: translate(-2px, 0);
     clip-path: inset(18% -6px 48% -6px);
   }
 
   100% {
     opacity: 1;
+    color: var(--ink);
     text-shadow: none;
     transform: translate(0, 0);
     clip-path: none;
