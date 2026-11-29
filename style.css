@@ -12,15 +12,14 @@
   --bone       #E9E7E1  dark ink, a dimmed cream
   --ash        #9A958A  dark secondary text
 
-  The page uses these through four roles, which switch with the theme:
+  The page uses these through three roles, which switch with the theme:
 
   --paper  the page background
   --ink    body text and links
   --grey   quiet secondary text: dates and the footer
-  --red    full stops only: the strapline, page titles, the sign-off,
-           the footer tagline, the current page
 
-  Nothing else is a colour.
+  Red is only for .aq-load (#D0403A, hardcoded). Full stops and the
+  current-page nav dot inherit ink. Nothing else is a colour.
 
   --font-body         the reading face, then the fallbacks
   --measure           the text column, about 60 characters
@@ -37,9 +36,8 @@
   visit. The light values below are the fallback when that
   script does not run.
 
-  Red is #A8201A on cream. In the dark it is #D0403A, still a
-  deep red, lighter so the dot shows on charcoal. Plate fields
-  stay pure black #000 in both themes.
+  .aq-load is #D0403A in both themes. Plate fields stay pure
+  black #000 in both themes.
 */
 
 :root {
@@ -53,7 +51,6 @@
   --paper: var(--cream);
   --ink: var(--soot);
   --grey: var(--stone);
-  --red: #A8201A;
 
   color-scheme: light;
   background: var(--paper);
@@ -63,7 +60,7 @@
     Four families.
 
     --font-body     Jannon Text. Running text, the nav, the
-                    footer, the "Adam Quire." strapline, and
+                    footer, the "Adam Quire" strapline, and
                     the frontispiece intro.
     --font-antiqua  Jannon Antiqua. The wordmark, headings,
                     and the frontispiece enter link.
@@ -103,7 +100,6 @@
   --paper: var(--charcoal);
   --ink: var(--bone);
   --grey: var(--ash);
-  --red: #D0403A;
 
   color-scheme: dark;
   background: var(--paper);
@@ -472,14 +468,14 @@ main,
 /*
   Wide screens. "load" over "meup", left aligned, at the
   face's own letter-spacing. The lines sit about as close
-  as two letters in the word. "Adam Quire." is the third line,
+  as two letters in the word. "Adam Quire" is the third line,
   under "me", with a small gap below the baseline and
   clear of the "p".
 */
 @media (min-width: 600px) {
   .masthead {
     /*
-      1.85rem is the gap under the two-line block. "Adam Quire."
+      1.85rem is the gap under the two-line block. "Adam Quire"
       and the small gap above it sit inside that, so both
       are taken back off and the nav stays the same
       distance below the "p".
@@ -685,7 +681,7 @@ main,
   }
 
   /*
-    "Adam Quire." tucks up under "loa" with the same small gap
+    "Adam Quire" tucks up under "loa" with the same small gap
     used under "meup" on a wide screen. The space below
     the masthead keeps the nav where it was.
   */
@@ -757,7 +753,7 @@ article h1:not(.masthead) {
 }
 
 .intro .stop {
-  color: #D0403A;
+  color: inherit;
 }
 
 .frontispiece {
@@ -1046,16 +1042,12 @@ hr::before {
 }
 
 /*
-  Red is only ever a full stop: the "Adam Quire." under the masthead,
-  page titles, the frontispiece enter link, the footer
-  tagline, and the current-page dot.
+  Full stops and the current-page nav dot inherit ink.
+  Red is only .aq-load (#D0403A).
 */
-.strapline .stop,
-.title-stop,
-.enter .stop,
-.tagline .stop,
+.stop,
 .here {
-  color: var(--red);
+  color: inherit;
 }
 
 /*
@@ -1198,7 +1190,7 @@ hr::before {
 }
 
 .plate .stop {
-  color: #D0403A;
+  color: inherit;
 }
 
 @media (min-width: 600px) {
@@ -1414,7 +1406,6 @@ hr::before {
     --paper: var(--cream);
     --ink: var(--soot);
     --grey: var(--soot);
-    --red: #A8201A;
     background: var(--paper);
     color: var(--ink);
   }
