@@ -70,7 +70,7 @@
     --font-mono     Basier Square Mono. Poem text, poem
                     titles, the contents list, the end mark,
                     Evidence captions, dates and numbers
-                    (.tag and time), and the footer tagline.
+                    (.tag and time).
     --font-symbol   The moon and the sun, drawn as text.
 
     Charter, Iowan Old Style and Georgia stand in for the
@@ -1362,27 +1362,8 @@ hr::before {
 }
 
 /*
-  Footer tagline. Same Basier Square Mono as Encounters
-  titles, sentence case (no uppercase). Colour and place
-  unchanged. Reuses .aq-glitch from /glitch.js — class
-  toggle only, no ::before/::after copy, so screen readers
-  hear "Door’s open." once.
-*/
-.site-footer .tagline {
-  font-family: var(--font-mono);
-  font-variant-numeric: normal;
-  font-feature-settings: "kern" 1, "liga" 1;
-  text-transform: none;
-  letter-spacing: 0.04em;
-  color: var(--ink);
-  text-decoration: none;
-}
-
-/*
   Wide screens. The footer spans the same column as the text.
-  The name and the tagline sit on the left. The section links
-  and RSS sit on the right, flush to that edge. Each pair shares
-  a baseline, so the tagline lines up with RSS.
+  The site name on the left, RSS on the right, one baseline.
 */
 @media (min-width: 600px) {
   .site-footer {
@@ -1390,7 +1371,6 @@ hr::before {
     grid-template-columns: minmax(0, 1fr) minmax(0, max-content);
     align-items: baseline;
     column-gap: 2rem;
-    row-gap: 0.35em;
   }
 
   .site-footer > p:first-of-type {
@@ -1398,31 +1378,14 @@ hr::before {
     grid-row: 1;
   }
 
-  .site-footer > nav {
+  .site-footer > p:nth-of-type(2) {
     grid-column: 2;
     grid-row: 1;
-    min-width: 0;
     text-align: right;
   }
 
-  .site-footer > p:nth-of-type(2) {
-    grid-column: 1;
-    grid-row: 2;
-  }
-
-  .site-footer > p:nth-of-type(3) {
-    grid-column: 2;
-    grid-row: 2;
-    text-align: right;
-  }
-
-  .site-footer > p,
-  .site-footer nav p {
+  .site-footer > p {
     margin: 0;
-  }
-
-  .site-footer nav p {
-    white-space: normal;
   }
 }
 
@@ -1461,10 +1424,8 @@ hr::before {
 /*
   Glitch (aq-). Driven by /glitch.js: a short class toggle,
   never continuous. Poem stanzas are wrapped at runtime;
-  Encounters title links and the footer tagline reuse
-  .aq-glitch. Prefer-reduced-motion is handled in the
-  script. No duplicated text nodes or attr()-fed
-  pseudo-elements — screen readers hear the line once.
+  Encounters title links reuse .aq-glitch. Prefer-reduced-
+  motion is handled in the script.
 */
 .poem:has(.aq-stanza) {
   white-space: normal;

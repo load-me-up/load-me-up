@@ -254,33 +254,6 @@
     }
   }
 
-  /* Footer tagline — same aq-glitch jolt as Encounters titles. */
-  var tagline = document.querySelector(".site-footer .tagline");
-  if (tagline) {
-    if (matchMedia("(hover: hover)").matches) {
-      tagline.addEventListener("pointerenter", function (e) {
-        jolt(e.currentTarget);
-      });
-    }
-    if ("IntersectionObserver" in window) {
-      var tagSeen = false;
-      var tagIo = new IntersectionObserver(
-        function (entries) {
-          for (var e = 0; e < entries.length; e++) {
-            if (!entries[e].isIntersecting || tagSeen) {
-              continue;
-            }
-            tagSeen = true;
-            tagIo.disconnect();
-            jolt(tagline);
-          }
-        },
-        { threshold: 0.2 }
-      );
-      tagIo.observe(tagline);
-    }
-  }
-
   /* Encounters list-title jolt (Cleanup). Early-return only after plate wave. */
   var list = document.querySelector("ul.pieces.poems");
   if (!list) {
