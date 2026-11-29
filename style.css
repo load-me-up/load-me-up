@@ -1214,6 +1214,16 @@ hr {
   }
 }
 
+/* Mid-poem plate: 1.5× stanza gap above and below, no dinkus. */
+.poem:has(+ .poem-plate) {
+  margin-bottom: 0;
+}
+
+.poem + .poem-plate {
+  margin-top: calc(1.5 * var(--poem-stanza-gap, 1.55em));
+  margin-bottom: calc(1.5 * var(--poem-stanza-gap, 1.55em));
+}
+
 .poem-plate video {
   display: block;
   width: 100%;

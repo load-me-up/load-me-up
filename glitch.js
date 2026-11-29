@@ -1,12 +1,14 @@
 (function () {
-  var poem = document.querySelector("article .poem");
+  var poems = document.querySelectorAll("article .poem");
   var title = document.querySelector("article header h1");
   var stanzas = [];
 
-  if (poem) {
-    /* Prefer innerHTML so inline markup (span.aq-load / span.line) survives the wrap.
-       Run even under reduced motion so blank-line stanza gaps stay visible once
-       lines are display:block (pre-line blank rows no longer apply). */
+  /* Prefer innerHTML so inline markup (span.aq-load / span.line) survives the wrap.
+     Run even under reduced motion so blank-line stanza gaps stay visible once
+     lines are display:block (pre-line blank rows no longer apply).
+     A page may split the poem around a mid-poem plate into more than one .poem. */
+  for (var p = 0; p < poems.length; p++) {
+    var poem = poems[p];
     var raw = poem.innerHTML.replace(/^\n+/, "").replace(/\n+$/, "");
     var parts = raw.split(/\n\n+/);
     poem.textContent = "";
