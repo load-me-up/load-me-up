@@ -1520,8 +1520,9 @@ main.prose > p.dedication {
   box-sizing: border-box;
   width: 24rem;
   max-width: 100%;
-  aspect-ratio: 85 / 55;
-  min-height: min-content;
+  /* Credit-card proportion as a floor; grow when four rows need it. */
+  min-height: calc(min(24rem, 100%) * 55 / 85);
+  height: auto;
   margin: 2.25rem 0;
   padding: 1.5rem;
   border: 0;
@@ -1534,6 +1535,15 @@ main.prose > p.dedication {
   line-height: var(--leading);
   transform: rotate(2deg);
   transform-origin: center;
+}
+
+/*
+  In-flow clearance below the absolute red bar / wordmark so
+  contact rows never collide with the chrome.
+*/
+.contact-card::before {
+  content: "";
+  flex: 1 0 1.75rem;
 }
 
 /*
@@ -1632,15 +1642,17 @@ main.prose > p.dedication {
 
 .contact-card dd {
   margin: 0;
-}
-
-.contact-card a,
-.contact-card a:visited {
   color: var(--paper);
   font-family: var(--font-body);
   font-size: 1.25rem;
   font-weight: 400;
   line-height: 1.2;
+}
+
+.contact-card a,
+.contact-card a:visited {
+  color: inherit;
+  font: inherit;
   text-decoration: none;
 }
 
@@ -1667,8 +1679,7 @@ main.prose > p.dedication {
     transform: rotate(1deg);
   }
 
-  .contact-card a,
-  .contact-card a:visited {
+  .contact-card dd {
     font-size: 1.1rem;
   }
 }
