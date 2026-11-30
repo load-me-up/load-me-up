@@ -1314,12 +1314,12 @@ article:has(> .poem) {
 /*
   Poem plates. Inline in the text column by default (phones
   and tablets), with 1.5× stanza gap above / below. From
-  1100px up, the article becomes a two-column grid: 60ch
-  text, a 2× stanza-gap gutter, then the plate column to
-  the frame's right edge. Mid-poem plates share a row with
-  the following poem block (level with the stanza they
-  follow); end plates share a row with the poem (top).
-  Sticky keeps the plate in view while that part scrolls.
+  1100px up, the article becomes a two-column grid: poem
+  column, a 2× stanza-gap gutter, then the plate column to
+  the frame's right edge. Every plate sits at the top of
+  the margin, level with the title, sticky (top: 2rem).
+  Several plates stack in source order. DOM order is
+  unchanged so phones keep each plate inline where it is.
 */
 .poem-plate {
   position: relative;
@@ -1378,65 +1378,45 @@ article:has(> .poem) {
     grid-column: 1;
   }
 
+  /*
+    Every plate shares the margin rail from the title row
+    down so sticky can travel with the poem. align-self
+    start keeps each plate at the top of that rail.
+  */
   main > article:has(> .poem-plate) > .poem-plate {
     grid-column: 2;
+    grid-row: 1 / -1;
     align-self: start;
     position: sticky;
     top: 2rem;
     width: 100%;
+    height: max-content;
     margin: 0;
   }
 
-  main > article:has(> .poem-plate) > header {
-    grid-row: 1;
+  /*
+    Later plates stack under earlier ones in the same rail.
+    margin-top % is of the plate-column width — close to a
+    square video's height — plus caption room and a gap.
+  */
+  main > article:has(> .poem-plate) > .poem-plate ~ .poem-plate {
+    margin-top: calc(100% + 3.5rem + var(--poem-stanza-gap));
   }
 
   /*
-    End plate: same row as the poem, top-aligned.
-    (No nested :has() — browsers drop those rules.)
+    Mid-poem splits: no plate-shaped hole in the text;
+    one stanza gap between the surrounding poem blocks.
   */
-  main > article > .poem:has(+ .poem-plate:last-child) {
-    grid-row: 2;
-  }
-
-  main > article > .poem-plate:last-child {
-    grid-row: 2;
-  }
-
-  /*
-    Mid-poem plate: first block on its own row, then plate
-    and the following poem share the next row so the plate
-    sits level with the stanza it follows. Text flows with
-    a normal stanza gap — no plate-shaped hole.
-  */
-  main > article > .poem:has(+ .poem-plate + .poem) {
-    grid-row: 2;
-  }
-
-  main > article > .poem-plate:has(+ .poem) {
-    grid-row: 3;
-  }
-
-  main > article > .poem-plate + .poem {
-    grid-row: 3;
-    margin-top: var(--poem-stanza-gap);
-  }
-
-  /*
-    Mid-poem plate pinned to the top (e.g. Breeding on
-    loaded): level with the title, sticky through the poem.
-    DOM order stays mid-poem so phones keep it inline.
-  */
-  main > article > .poem-plate.poem-plate--top {
-    grid-row: 1 / -1;
-  }
-
   main > article:has(> .poem-plate) > .poem + .poem-plate {
     margin-top: 0;
   }
 
   main > article:has(> .poem-plate) > .poem-plate:has(+ .poem) {
     margin-bottom: 0;
+  }
+
+  main > article > .poem-plate + .poem {
+    margin-top: var(--poem-stanza-gap);
   }
 }
 
