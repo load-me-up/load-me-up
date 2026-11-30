@@ -40,9 +40,10 @@
   script does not run.
 
   .aq-load and the section <hr> bars are #D0403A in both
-  themes. Plate fields are pure black #000 in light mode;
-  in dark mode they invert to cream (--cream) with near-black
-  caption and date text (--charcoal), like the business card.
+  themes. Plate fields: light mode is a charcoal field
+  (--charcoal) with bone caption and date (--bone); dark
+  mode inverts to cream (--cream) with soot text (--soot),
+  like the business card.
 */
 
 :root {
@@ -1233,21 +1234,21 @@ main.prose > h2 {
 
 /*
   Evidence plates. Each one is its own piece: the title
-  on the page, then a black field that does not follow
-  the theme. Six true squares: three across on desktop,
-  two on tablet, one on a phone. Gutters derive from the
-  poem stanza gap. The caption strip follows the grid in
-  the flow: a gap, then the words, then the field's own
-  padding. It grows with the caption. The number starts
-  the line, flush with the grid. Poem and Evidence plates
-  put a mono date tag (time.plate-sign.tag) at the right:
-  white on black in light mode; near-black on cream in dark
-  mode. Placeholders are a grey gradient (unchanged by theme).
-  Numbers run across both
-  rooms. Plates in a room are stacked with a clear gap;
-  the newest one is last. On /evidence/, rooms carry
-  .wide so the grid fills the frame; poem plates stay in
-  the text column.
+  on the page, then a plate field. Light mode is a charcoal
+  field (--charcoal) with bone caption and date (--bone);
+  dark mode inverts to cream (--cream) with soot text
+  (--soot), like the business card. Six true squares: three
+  across on desktop, two on tablet, one on a phone. Gutters
+  derive from the poem stanza gap. The caption strip follows
+  the grid in the flow: a gap, then the words, then the
+  field's own padding. It grows with the caption. The number
+  starts the line, flush with the grid. Poem and Evidence
+  plates put a mono date tag (time.plate-sign.tag) at the
+  right. Placeholders are a grey gradient (unchanged by
+  theme). Numbers run across both rooms. Plates in a room
+  are stacked with a clear gap; the newest one is last. On
+  /evidence/, rooms carry .wide so the grid fills the frame;
+  poem plates stay in the text column.
 */
 .plate-entry + .plate-entry {
   margin-top: 3rem;
@@ -1280,24 +1281,24 @@ main.prose > h2 {
 .plate {
   margin: 0;
   padding: 2.5%;
-  background: #000;
-  color: #E9E7E1;
+  background: var(--charcoal);
+  color: var(--bone);
 }
 
 /*
   Dark mode: invert the plate field (poem and Evidence).
-  Cream paper, charcoal caption and date. Video, glitch
+  Cream paper, soot caption and date. Video, glitch
   canvas and the grey placeholder gradient stay as they are.
 */
 :root[data-theme="dark"] .plate,
 :root[data-theme="dark"] .poem-plate .plate-field {
   background: var(--cream);
-  color: var(--charcoal);
+  color: var(--soot);
 }
 
 :root[data-theme="dark"] .plate figcaption,
 :root[data-theme="dark"] .plate-sign {
-  color: var(--charcoal);
+  color: var(--soot);
 }
 
 .plate-grid {
@@ -1330,7 +1331,7 @@ main.prose > h2 {
   font-style: normal;
   font-size: 0.85rem;
   line-height: 1.45;
-  color: #E9E7E1;
+  color: var(--bone);
   font-variant-numeric: lining-nums tabular-nums;
   font-feature-settings: "kern" 1, "lnum" 1, "tnum" 1;
 }
@@ -1347,13 +1348,13 @@ main.prose > h2 {
 
 /*
   Plate date at the right of the caption strip.
-  Mono tag: white on black in light mode; near-black on
-  cream in dark mode — poem and Evidence.
+  Mono tag: bone on charcoal in light mode; soot on cream
+  in dark mode — poem and Evidence.
 */
 .plate-sign {
   flex: 0 0 auto;
   white-space: nowrap;
-  color: #FFFFFF;
+  color: var(--bone);
 }
 
 .plate .stop {
@@ -1397,13 +1398,15 @@ main.prose > h2 {
   Field for poem plates. Carries padding and the themed
   field colours so video and caption sit on the field —
   including when the outer figure is height: 0 in the rail.
-  Light: #000 / #E9E7E1. Dark: cream / charcoal (above).
+  Light mode is a charcoal field (--charcoal) with bone
+  caption and date (--bone); dark mode inverts to cream
+  (--cream) with soot text (--soot), like the business card.
 */
 .poem-plate .plate-field {
   position: relative;
   padding: 2.5%;
-  background: #000;
-  color: #E9E7E1;
+  background: var(--charcoal);
+  color: var(--bone);
 }
 
 @media (max-width: 599px) {
