@@ -1449,6 +1449,23 @@ article:has(> .poem) {
 }
 
 /*
+  Cleanup dedication. Jannon italic, a little under the
+  prose size, indented on the text column.
+*/
+main.prose > p.dedication {
+  margin-top: 4rem;
+  margin-bottom: 2rem;
+  margin-left: 2em;
+  max-width: 40ch;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.9em;
+  line-height: 1.5;
+  text-transform: none;
+}
+
+/*
   Cleanup contact card. Landscape business-card shape,
   inverted against the theme. Wordmark top-right (scaled
   header masthead); contact rows bottom-left. Flush with
