@@ -1449,9 +1449,9 @@ article:has(> .poem) {
 }
 
 /*
-  Quiet imprint / rights line on cleanup.
+  Quiet imprint / rights line in the site footer.
 */
-main.prose > p.imprint {
+.site-footer p.imprint {
   font-size: 0.8em;
   opacity: 0.6;
 }
