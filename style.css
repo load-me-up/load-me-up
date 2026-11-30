@@ -88,6 +88,16 @@
   --font-mono: "Basier Square Mono", ui-monospace, Menlo, Consolas, monospace;
   --font-symbol: "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols 2", "Noto Sans Symbols2", "DejaVu Sans", serif;
 
+  /*
+    x-height ratio for font-size-adjust: Jannon Text
+    sxHeight / unitsPerEm = 458 / 1000. Applied to Jannon
+    prose and every Basier Square Mono face so both share
+    the same x-height at the same font-size. (Basier's
+    OS/2 sxHeight was corrected to its glyph x-height,
+    1047 / 2048 ≈ 0.511, so the adjust can scale it.)
+  */
+  --font-x-height: 0.458;
+
   font-synthesis: none;
 
   --measure: 60ch;
@@ -306,6 +316,7 @@ body {
   color: inherit;
   font-family: var(--font-body);
   font-size: var(--size-body);
+  font-size-adjust: var(--font-x-height);
   font-weight: 400;
   font-style: normal;
   line-height: var(--leading);
@@ -324,6 +335,7 @@ body {
 .tag,
 time {
   font-family: var(--font-mono);
+  font-size-adjust: var(--font-x-height);
   font-weight: 400;
   font-style: normal;
   font-size: 0.78rem;
@@ -581,6 +593,7 @@ main > :not(.wide) {
   margin: 1.25rem 0 1.5rem;
   font-family: var(--font-antiqua);
   font-size: clamp(2.775rem, 1.95rem + 2.4vw, 3.6rem);
+  font-size-adjust: none;
   font-weight: 400;
   font-style: normal;
   letter-spacing: -0.02em;
@@ -723,6 +736,7 @@ h3 {
   font-family: var(--font-antiqua);
   font-weight: 400;
   font-style: normal;
+  font-size-adjust: none;
 }
 
 h1:not(.masthead) {
@@ -734,14 +748,16 @@ h1:not(.masthead) {
 }
 
 /*
-  Poem page titles. Same face and size as .poem body text
+  Poem page titles. Same mono face and body size as .poem
   (quiet lowercase, no uppercase transform). Space below
-  the title is twice the stanza gap.
+  the title is twice the stanza gap. font-size-adjust
+  inherits from body so Basier matches Jannon's x-height.
 */
 article h1:not(.masthead) {
   margin: 0 0 calc(2 * var(--poem-stanza-gap, 1.55em));
   font-family: var(--font-mono);
-  font-size: var(--poem-size, 0.9em);
+  font-size: var(--size-body);
+  font-size-adjust: var(--font-x-height);
   font-weight: 400;
   font-style: normal;
   font-variant-caps: normal;
@@ -870,13 +886,13 @@ hr {
 }
 
 /*
-  Poem pages. Basier Square Mono at a slightly larger size;
-  title matches the body. --poem-stanza-gap is redeclared so
-  its em tracks the poem face (title gap = 2×, stanza gaps
-  scale with the type). Evidence plates keep the root gap.
+  Poem pages. Same font-size as body Jannon; Basier picks
+  up --font-x-height from body so the x-heights match.
+  --poem-stanza-gap is redeclared so its em tracks the poem
+  face (title gap = 2×, stanza gaps scale with the type).
+  Evidence plates keep the root gap.
 */
 article:has(> .poem) {
-  --poem-size: clamp(1rem, 0.92rem + 0.35vw, 1.2rem);
   --poem-stanza-gap: 1.55em;
 }
 
@@ -890,7 +906,8 @@ article:has(> .poem) {
 .poem {
   margin: 0 0 var(--space-paragraph);
   font-family: var(--font-mono);
-  font-size: var(--poem-size, 0.9em);
+  font-size: var(--size-body);
+  font-size-adjust: var(--font-x-height);
   line-height: 1.55;
   white-space: pre-line;
   hyphens: manual;
@@ -955,6 +972,7 @@ article:has(> .poem) {
   margin: var(--space-section) 0;
   text-align: center;
   font-family: var(--font-mono);
+  font-size-adjust: var(--font-x-height);
   letter-spacing: 0.25em;
   padding-left: 0.25em;
   color: var(--grey);
@@ -972,6 +990,7 @@ article:has(> .poem) {
 
 .pieces a {
   font-family: var(--font-antiqua);
+  font-size-adjust: none;
   font-weight: 400;
   font-style: normal;
 }
@@ -998,6 +1017,7 @@ article:has(> .poem) {
 .year h2 {
   margin: 0 0 0.35rem;
   font-family: var(--font-mono);
+  font-size-adjust: var(--font-x-height);
   font-weight: 400;
   font-style: normal;
   font-size: 0.78rem;
@@ -1089,6 +1109,7 @@ article:has(> .poem) {
 .frontispiece .enter a:visited {
   font-family: var(--font-mono);
   font-size: 1em;
+  font-size-adjust: var(--font-x-height);
   font-weight: 400;
   font-style: normal;
   text-transform: none;
@@ -1266,6 +1287,7 @@ article:has(> .poem) {
   margin: 0.75rem 0 0;
   padding: 0;
   font-family: var(--font-mono);
+  font-size-adjust: var(--font-x-height);
   font-weight: 400;
   font-style: normal;
   font-size: 0.85rem;
@@ -1515,6 +1537,7 @@ article:has(> .poem) {
 .contact-card dt {
   margin: 0 0 0.15rem;
   font-family: var(--font-mono);
+  font-size-adjust: var(--font-x-height);
   font-size: 0.6rem;
   font-weight: 400;
   font-style: normal;
@@ -1643,6 +1666,7 @@ article:has(> .poem) {
 
 .smallcaps {
   font-family: var(--font-antiqua);
+  font-size-adjust: none;
   font-weight: 400;
   font-style: normal;
   font-variant-caps: all-small-caps;
