@@ -1581,6 +1581,25 @@ main.prose > p.dedication {
   color: inherit;
 }
 
+/*
+  Same red bar as the page <hr> (2.5rem × 6px, #D0403A),
+  top-left above the contact rows. Page hr margin-bottom
+  is 3rem; here the gap below is the card’s 1.5rem padding
+  (same ratio to the bar as on the pages).
+*/
+.contact-card > hr {
+  position: absolute;
+  top: 1.5rem;
+  left: 1.5rem;
+  width: 2.5rem;
+  height: 6px;
+  margin: 0;
+  margin-bottom: 1.5rem;
+  border: 0;
+  border-radius: 0;
+  background: #D0403A;
+}
+
 .contact-card dl {
   position: relative;
   z-index: 1;
