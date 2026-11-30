@@ -1685,40 +1685,12 @@ article:has(> .poem) {
 }
 
 /*
-  The smaller size sits on the paragraphs, not the footer, so the
-  footer's frame width matches the header's.
+  One line on the frame's left edge: loadmeup.now · RSS.
+  Font, size, colour and underline-on-hover stay as set.
 */
 .site-footer p {
-  margin: 0.2em 0;
+  margin: 0;
   font-size: 0.95rem;
-}
-
-/*
-  Wide screens. The footer spans the frame. The site name
-  on the left edge, RSS on the right edge, one baseline.
-*/
-@media (min-width: 600px) {
-  .site-footer {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, max-content);
-    align-items: baseline;
-    column-gap: 2rem;
-  }
-
-  .site-footer > p:first-of-type {
-    grid-column: 1;
-    grid-row: 1;
-  }
-
-  .site-footer > p:nth-of-type(2) {
-    grid-column: 2;
-    grid-row: 1;
-    text-align: right;
-  }
-
-  .site-footer > p {
-    margin: 0;
-  }
 }
 
 /* Clear Safari's floating address bar on phones. */
