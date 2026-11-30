@@ -1449,6 +1449,14 @@ article:has(> .poem) {
 }
 
 /*
+  Quiet imprint / rights line on cleanup.
+*/
+main.prose > p.imprint {
+  font-size: 0.8em;
+  opacity: 0.6;
+}
+
+/*
   Cleanup dedication. Jannon italic, a little under the
   prose size, indented on the text column.
 */
