@@ -1464,9 +1464,9 @@ article:has(> .poem) {
 
 /*
   Quiet imprint / rights line in the site footer.
+  Same face and size as loadmeup.now · RSS (.site-footer p).
 */
 .site-footer p.imprint {
-  font-size: 0.8em;
   opacity: 0.6;
 }
 
