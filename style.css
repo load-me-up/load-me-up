@@ -1457,9 +1457,9 @@ article:has(> .poem) {
 }
 
 /*
-  Dedication. Jannon italic, a little under the prose
-  size, indented on the text column. Used on the landing
-  page and cleanup.
+  Dedication. Jannon italic. Cleanup keeps a quieter,
+  indented line; the landing page matches body size and
+  right-aligns with “door’s open.”
 */
 p.dedication {
   margin-top: 4rem;
@@ -1476,6 +1476,14 @@ p.dedication {
 
 main.prose > p.dedication {
   font-size: 0.9em;
+}
+
+.frontispiece > p.dedication {
+  margin-top: 2.5rem;
+  margin-left: 0;
+  max-width: var(--measure);
+  font-size: 1em;
+  text-align: right;
 }
 
 /*
