@@ -1367,8 +1367,22 @@ main.prose > h2 {
   position: relative;
   width: 70%;
   margin: 0 auto;
+  padding: 0;
   overflow: hidden;
   outline: none;
+  background: transparent;
+}
+
+/*
+  Black field for poem plates. Carries padding, #000 and
+  caption colour so the video and caption sit on black —
+  including when the outer figure is height: 0 in the rail.
+*/
+.poem-plate .plate-field {
+  position: relative;
+  padding: 2.5%;
+  background: #000;
+  color: #E9E7E1;
 }
 
 @media (max-width: 599px) {
@@ -1424,8 +1438,9 @@ main.prose > h2 {
   /*
     Margin rail from the title down. height: 0 stops the
     plate contributing to any auto row (so the title row
-    stays title-sized); overflow: visible paints the plate
-    in the gutter. sticky still tracks while scrolling.
+    stays title-sized); overflow: visible lets .plate-field
+    paint in the gutter. sticky still tracks while scrolling.
+    Background and padding live on .plate-field, not here.
   */
   main > article:has(> .poem-plate) > .poem-plate {
     grid-column: 2;
@@ -1438,6 +1453,8 @@ main.prose > h2 {
     min-height: 0;
     overflow: visible;
     margin: 0;
+    padding: 0;
+    background: transparent;
   }
 
   /*
