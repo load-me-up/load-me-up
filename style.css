@@ -1336,12 +1336,13 @@ article:has(> .poem) {
 /*
   Poem plates. Inline in the text column by default (phones
   and tablets), with 1.5× stanza gap above / below. From
-  1100px up, the article becomes a two-column grid: poem
-  column, a 2× stanza-gap gutter, then the plate column to
-  the frame's right edge. Every plate sits at the top of
-  the margin, level with the title, sticky (top: 2rem).
-  Several plates stack in source order. DOM order is
-  unchanged so phones keep each plate inline where it is.
+  1100px up, the article is a two-column grid: poem text,
+  a 2× stanza-gap gutter, then the plate rail to the
+  frame's right edge. Every plate sits at the title top,
+  sticky (top: 2rem). height: 0 + overflow: visible takes
+  the plate out of track sizing so it cannot inflate the
+  title row or leave a gap before the first line. DOM
+  order is unchanged so phones keep each plate inline.
 */
 .poem-plate {
   position: relative;
@@ -1390,6 +1391,7 @@ article:has(> .poem) {
     display: grid;
     grid-template-columns: minmax(0, max(var(--measure), 42rem)) minmax(0, 1fr);
     column-gap: calc(2 * var(--poem-stanza-gap));
+    align-items: start;
     width: 100%;
     max-width: none;
   }
@@ -1401,9 +1403,10 @@ article:has(> .poem) {
   }
 
   /*
-    Every plate shares the margin rail from the title row
-    down so sticky can travel with the poem. align-self
-    start keeps each plate at the top of that rail.
+    Margin rail from the title down. height: 0 stops the
+    plate contributing to any auto row (so the title row
+    stays title-sized); overflow: visible paints the plate
+    in the gutter. sticky still tracks while scrolling.
   */
   main > article:has(> .poem-plate) > .poem-plate {
     grid-column: 2;
@@ -1412,7 +1415,9 @@ article:has(> .poem) {
     position: sticky;
     top: 2rem;
     width: 100%;
-    height: max-content;
+    height: 0;
+    min-height: 0;
+    overflow: visible;
     margin: 0;
   }
 
@@ -1426,8 +1431,9 @@ article:has(> .poem) {
   }
 
   /*
-    Mid-poem splits: no plate-shaped hole in the text;
-    one stanza gap between the surrounding poem blocks.
+    Mid-poem splits: plate out of flow above; one stanza
+    gap between the surrounding poem blocks. No plate
+    margins on the text column.
   */
   main > article:has(> .poem-plate) > .poem + .poem-plate {
     margin-top: 0;
