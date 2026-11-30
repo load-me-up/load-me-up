@@ -40,7 +40,9 @@
   script does not run.
 
   .aq-load and the section <hr> bars are #D0403A in both
-  themes. Plate fields stay pure black #000 in both themes.
+  themes. Plate fields are pure black #000 in light mode;
+  in dark mode they invert to cream (--cream) with near-black
+  caption and date text (--charcoal), like the business card.
 */
 
 :root {
@@ -1238,9 +1240,10 @@ main.prose > h2 {
   the flow: a gap, then the words, then the field's own
   padding. It grows with the caption. The number starts
   the line, flush with the grid. Poem and Evidence plates
-  put a white mono date tag (time.plate-sign.tag) at the
-  right. Placeholders are a grey gradient. Nothing on the
-  field switches with the theme. Numbers run across both
+  put a mono date tag (time.plate-sign.tag) at the right:
+  white on black in light mode; near-black on cream in dark
+  mode. Placeholders are a grey gradient (unchanged by theme).
+  Numbers run across both
   rooms. Plates in a room are stacked with a clear gap;
   the newest one is last. On /evidence/, rooms carry
   .wide so the grid fills the frame; poem plates stay in
@@ -1279,6 +1282,22 @@ main.prose > h2 {
   padding: 2.5%;
   background: #000;
   color: #E9E7E1;
+}
+
+/*
+  Dark mode: invert the plate field (poem and Evidence).
+  Cream paper, charcoal caption and date. Video, glitch
+  canvas and the grey placeholder gradient stay as they are.
+*/
+:root[data-theme="dark"] .plate,
+:root[data-theme="dark"] .poem-plate .plate-field {
+  background: var(--cream);
+  color: var(--charcoal);
+}
+
+:root[data-theme="dark"] .plate figcaption,
+:root[data-theme="dark"] .plate-sign {
+  color: var(--charcoal);
 }
 
 .plate-grid {
@@ -1328,7 +1347,8 @@ main.prose > h2 {
 
 /*
   Plate date at the right of the caption strip.
-  Mono tag, white on the black field — poem and Evidence.
+  Mono tag: white on black in light mode; near-black on
+  cream in dark mode — poem and Evidence.
 */
 .plate-sign {
   flex: 0 0 auto;
@@ -1374,9 +1394,10 @@ main.prose > h2 {
 }
 
 /*
-  Black field for poem plates. Carries padding, #000 and
-  caption colour so the video and caption sit on black —
+  Field for poem plates. Carries padding and the themed
+  field colours so video and caption sit on the field —
   including when the outer figure is height: 0 in the rail.
+  Light: #000 / #E9E7E1. Dark: cream / charcoal (above).
 */
 .poem-plate .plate-field {
   position: relative;
