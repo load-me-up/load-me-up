@@ -779,6 +779,20 @@ article h1:not(.masthead) {
 
 .frontispiece {
   padding-bottom: 1rem;
+  /*
+    Prose size on the section so 60ch (and 1em on the
+    dedication) match the intros. The measure sits here
+    so italic dedication and roman enter share one width.
+  */
+  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.4rem);
+  max-width: var(--measure);
+  width: 100%;
+}
+
+main.frontispiece > :not(.visually-hidden) {
+  max-width: none;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 /*
@@ -1481,7 +1495,7 @@ main.prose > p.dedication {
 .frontispiece > p.dedication {
   margin-top: 2.5rem;
   margin-left: 0;
-  max-width: var(--measure);
+  max-width: none;
   font-size: 1em;
   text-align: right;
 }
