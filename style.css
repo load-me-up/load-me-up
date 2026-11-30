@@ -1457,10 +1457,11 @@ main.prose > p.imprint {
 }
 
 /*
-  Cleanup dedication. Jannon italic, a little under the
-  prose size, indented on the text column.
+  Dedication. Jannon italic, a little under the prose
+  size, indented on the text column. Used on the landing
+  page and cleanup.
 */
-main.prose > p.dedication {
+p.dedication {
   margin-top: 4rem;
   margin-bottom: 2rem;
   margin-left: 2em;
@@ -1471,6 +1472,10 @@ main.prose > p.dedication {
   font-size: 0.9em;
   line-height: 1.5;
   text-transform: none;
+}
+
+main.prose > p.dedication {
+  font-size: 0.9em;
 }
 
 /*
