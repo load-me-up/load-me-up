@@ -1199,11 +1199,11 @@ article:has(> .poem) {
 }
 
 /*
-  Evidence rooms. Relics, then Voyages. The heading is
-  Antiqua, larger than a plate title. A one-line intro is
-  optional. Rooms sit further apart than the plates inside
-  them, and a hairline sits just above every room after
-  the first.
+  Evidence rooms. Relics, then Studies, then Voyages. The
+  heading is Antiqua, larger than a plate title. A one-line
+  intro is optional. Rooms sit further apart than the plates
+  inside them, and a hairline sits just above every room
+  after the first.
 */
 .room + .room {
   margin-top: 5rem;
@@ -1455,7 +1455,8 @@ main.prose > h2 {
 
   /* Text stays in column 1; plates alone take column 2. */
   main > article:has(> .poem-plate) > header,
-  main > article:has(> .poem-plate) > .poem {
+  main > article:has(> .poem-plate) > .poem,
+  main > article:has(> .poem-plate) > .study-copy {
     grid-column: 1;
   }
 
@@ -1506,6 +1507,139 @@ main.prose > h2 {
   main > article > .poem-plate + .poem {
     margin-top: var(--poem-stanza-gap);
   }
+}
+
+/*
+  Studies. Evidence room of 4:5 photograph tiles (same grid
+  breakpoints as Relics plates). Exhibit pages reuse the
+  poem-plate rail: sticky plate in column 2 from 1100px up;
+  below that, plate then copy. Copy is ~60ch: title, museum
+  label, red bar, poem credit, then the wall-text sonnet.
+*/
+.study-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--poem-stanza-gap);
+}
+
+.study-grid > li {
+  margin: 0;
+  min-width: 0;
+}
+
+.study-grid a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.study-grid a:hover .plate-caption,
+.study-grid a:focus-visible .plate-caption {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+.study-grid a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.study-thumb {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: color-mix(in srgb, var(--grey) 25%, transparent);
+}
+
+@media (min-width: 600px) {
+  .study-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1024px) {
+  .study-grid {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+.study-plate .plate-field > a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.study-plate img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.poem-plate + .study-copy {
+  margin-top: calc(1.5 * var(--poem-stanza-gap, 1.55em));
+}
+
+@media (min-width: 1100px) {
+  .poem-plate + .study-copy {
+    margin-top: 0;
+  }
+}
+
+.study-copy > header {
+  margin: 0;
+}
+
+.study-copy > header h1 {
+  margin: 0;
+}
+
+.study-label,
+.study-credit {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size-adjust: var(--font-x-height);
+  font-weight: 400;
+  font-style: normal;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.study-label {
+  margin-top: 1rem;
+}
+
+.study-copy > hr {
+  margin-top: 1.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.study-credit {
+  margin-bottom: 1.15rem;
+}
+
+.study-sonnet {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-weight: 400;
+  font-size: var(--size-body);
+  line-height: var(--leading);
+  max-width: var(--measure);
+}
+
+.study-sonnet p {
+  margin: 0 0 var(--poem-stanza-gap, 1.55em);
+}
+
+.study-sonnet p:last-child {
+  margin-bottom: 0;
 }
 
 /*
