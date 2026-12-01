@@ -461,26 +461,37 @@ main > :not(.wide) {
 }
 
 /*
-  Header. Nav strip at the top (right), then the wordmark
-  left — both on the frame edges. Red <hr> section bars
-  sit outside the header, between it and main / main and
-  footer.
+  Header. Nav strip at the top (right) with the theme
+  toggle beside it, then the wordmark left — both on the
+  frame edges. Red <hr> section bars sit outside the
+  header, between it and main / main and footer.
+
+  Grid keeps the toggle a header sibling (not a nav list
+  item) so phones can park it on the masthead row without
+  changing desktop layout.
 */
 .site-header {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "nav toggle"
+    "masthead masthead";
+  align-items: center;
+  /* 1.75x the nav text size — same gap the list used when the toggle lived in it. */
+  column-gap: calc(1.75 * clamp(1.05rem, 0.95rem + 0.4vw, 1.25rem));
   padding-top: clamp(0.85rem, 2.5vw, 1.25rem);
   padding-bottom: 0;
   margin-bottom: 0;
 }
 
 /*
-  Top strip. Links and the theme toggle in one row, flush
-  right. No rule under the strip — the red <hr> below the
-  logo is the section divider.
+  Top strip. Links flush right; the theme toggle sits in
+  the neighbouring grid cell. No rule under the strip —
+  the red <hr> below the logo is the section divider.
 */
 .site-nav {
+  grid-area: nav;
+  min-width: 0;
   margin: 0;
   font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.25rem);
   font-kerning: normal;
@@ -541,15 +552,17 @@ main > :not(.wide) {
 }
 
 /*
-  Theme toggle. Last item in the nav row: same gap as the
-  links, vertically centred with the link text. The glyph
-  scales with the nav (~1.8×); the 44×44 tap target comes
+  Theme toggle. Header grid cell beside the nav on wide
+  screens (gap matches the old list column-gap). The glyph
+  scales with the nav (~1.8x); the 44x44 tap target comes
   from the box, not a bigger icon.
 */
 .theme-toggle {
+  grid-area: toggle;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  justify-self: end;
   box-sizing: border-box;
   width: 44px;
   height: 44px;
@@ -559,7 +572,8 @@ main > :not(.wide) {
   background: none;
   color: var(--ink);
   font-family: var(--font-symbol);
-  font-size: 1.8em;
+  /* 1.8x the nav text size (toggle is no longer inside .site-nav). */
+  font-size: calc(1.8 * clamp(1.05rem, 0.95rem + 0.4vw, 1.25rem));
   font-weight: 400;
   font-style: normal;
   font-variant-emoji: text;
@@ -593,6 +607,7 @@ main > :not(.wide) {
   below to the red bar stays as set on desktop / phone.
 */
 .masthead {
+  grid-area: masthead;
   margin: 1.25rem 0 1.5rem;
   font-family: var(--font-antiqua);
   font-size: clamp(2.775rem, 1.95rem + 2.4vw, 3.6rem);
@@ -695,21 +710,44 @@ main > :not(.wide) {
 }
 
 /*
-  Phones. Nav + toggle stay one row; tighten the gaps rather
-  than wrapping. Wordmark sits 0.75rem under the nav.
+  Phones. Links take the full width and may wrap; the theme
+  toggle leaves the nav row and sits at the top-right of the
+  masthead, level with the wordmark. Wordmark clearance under
+  the nav is the header row-gap.
 */
 @media (max-width: 599px) {
+  .site-header {
+    grid-template-columns: minmax(0, 1fr) 44px;
+    grid-template-areas:
+      "nav nav"
+      "masthead toggle";
+    align-items: start;
+    column-gap: 0.75rem;
+    row-gap: 1.25rem;
+  }
+
   .site-nav ul {
-    column-gap: 0.9em;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+    column-gap: 1em;
+    row-gap: 0.4em;
+  }
+
+  .theme-toggle {
+    align-self: start;
+    margin-top: calc((2.775rem - 44px) / 2);
   }
 
   .masthead {
-    margin: 1.25rem 0 1.5rem;
+    margin: 0 0 1.5rem;
+    min-width: 0;
   }
 
   .masthead a {
     display: block;
     width: max-content;
+    max-width: 100%;
   }
 
   /*
