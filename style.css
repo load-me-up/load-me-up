@@ -105,7 +105,7 @@
 
   --measure: 60ch;
   --leading: 1.7;
-  --size-body: clamp(1.125rem, 1.02rem + 0.4vw, 1.3125rem);
+  --size-body: clamp(1.15rem, 1rem + 0.6vw, 1.4rem);
   --size-title: clamp(2rem, 1.35rem + 2vw, 2.75rem);
   --frame-max: 1200px;
   --frame-pad: clamp(1.25rem, 5vw, 3rem);
@@ -787,7 +787,7 @@ article h1:not(.masthead) {
     dedication) match the intros. The measure sits here
     so italic dedication and roman enter share one width.
   */
-  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.4rem);
+  font-size: var(--size-body);
   max-width: var(--measure);
   width: 100%;
 }
@@ -799,14 +799,11 @@ main.frontispiece > :not(.visually-hidden) {
 }
 
 /*
-  Home, cleanup and the encounters intro. Larger Jannon so
-  lines run about 10–12 words in the 60ch column on a wide
-  screen. ch scales with the type, so the column grows a
-  little with it. Poem pages and evidence keep --size-body.
+  Home, cleanup and the encounters intro. Reading size is
+  --size-body sitewide; these keep a slightly tighter leading.
 */
 .frontispiece .intro,
 main.prose > p {
-  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.4rem);
   line-height: 1.5;
 }
 
@@ -836,16 +833,16 @@ main.prose > p {
 /*
   Frontispiece enter. Same mono + glitch as Encounters
   title links; right with the text column, not the frame.
-  The enter block shares the prose font-size so its 60ch
-  matches the intros; the link itself stays at --size-body.
-  Class toggle only — no duplicated text for screen readers.
+  The enter block shares --size-body so its 60ch matches
+  the intros. Class toggle only — no duplicated text for
+  screen readers.
 */
 .enter {
   margin: 2.25rem 0 0;
   text-align: right;
   font-weight: 400;
   font-style: normal;
-  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.4rem);
+  font-size: var(--size-body);
   line-height: 1.5;
 }
 
