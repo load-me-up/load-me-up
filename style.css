@@ -1643,6 +1643,77 @@ main.prose > h2 {
 }
 
 /*
+  Optional English gloss under a study sonnet. Closed by
+  default. Summary is mono, red like the section bars, with
+  a + / - marker and no disclosure triangle. Body is Jannon
+  roman at 0.9em in the quiet grey; credit is mono small.
+*/
+.aq-gloss {
+  margin: var(--poem-stanza-gap, 1.55em) 0 0;
+  max-width: var(--measure);
+}
+
+.aq-gloss > summary {
+  display: inline-block;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size-adjust: var(--font-x-height);
+  font-weight: 400;
+  font-style: normal;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: #D0403A;
+}
+
+.aq-gloss > summary::-webkit-details-marker {
+  display: none;
+}
+
+.aq-gloss > summary::marker {
+  content: "";
+}
+
+.aq-gloss > summary::before {
+  content: "+";
+  margin-right: 0.35em;
+}
+
+.aq-gloss[open] > summary::before {
+  content: "-";
+}
+
+.aq-gloss-body {
+  margin-top: 1rem;
+  font-family: var(--font-body);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 0.9em;
+  line-height: var(--leading);
+  color: var(--grey);
+}
+
+.aq-gloss-body > p {
+  margin: 0 0 var(--poem-stanza-gap, 1.55em);
+}
+
+.aq-gloss-body > p:last-child {
+  margin-bottom: 0;
+}
+
+.aq-gloss-credit {
+  margin-top: 1.15rem !important;
+  margin-bottom: 0 !important;
+  font-family: var(--font-mono);
+  font-size-adjust: var(--font-x-height);
+  font-weight: 400;
+  font-style: normal;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--grey);
+}
+
+/*
   Quiet imprint / rights line in the site footer.
   Same face and size as loadmeup.now · RSS (.site-footer p).
 */
