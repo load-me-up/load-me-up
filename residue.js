@@ -8,6 +8,10 @@
   3. Honours data-max on a .brick-copy: the largest font size in px
      for that text (default 72).
   4. Wires the play buttons on sound bricks.
+  5. Writes each brick's hover number as a lowercase roman numeral
+     (i, ii, iii…), taken from the residue-N id. The anchor stays
+     #residue-N.
+  6. Pauses looping videos when the visitor prefers reduced motion.
   No dependencies. Runs on load, when fonts arrive and on resize.
 */
 (function () {
@@ -117,9 +121,66 @@
     }
   }
 
+
+  function toRoman(n) {
+    var map = [
+      [1000, "m"], [900, "cm"], [500, "d"], [400, "cd"],
+      [100, "c"], [90, "xc"], [50, "l"], [40, "xl"],
+      [10, "x"], [9, "ix"], [5, "v"], [4, "iv"], [1, "i"]
+    ];
+    var s = "";
+    var i;
+    for (i = 0; i < map.length; i++) {
+      while (n >= map[i][0]) {
+        s += map[i][1];
+        n -= map[i][0];
+      }
+    }
+    return s;
+  }
+
+  function labelBricks() {
+    var nos = wall.querySelectorAll(".brick-no");
+    var i, brick, match, n;
+    for (i = 0; i < nos.length; i++) {
+      brick = nos[i].parentNode;
+      match = brick && brick.id && /residue-(\d+)/.exec(brick.id);
+      n = match ? parseInt(match[1], 10) : parseInt(nos[i].textContent, 10);
+      if (n > 0) {
+        nos[i].textContent = toRoman(n);
+      }
+    }
+  }
+
+  function respectReducedMotion() {
+    var query = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+    var vids = wall.querySelectorAll("video");
+    var i;
+    function apply() {
+      var reduce = query && query.matches;
+      for (i = 0; i < vids.length; i++) {
+        if (reduce) {
+          vids[i].pause();
+        } else if (vids[i].paused) {
+          vids[i].play();
+        }
+      }
+    }
+    apply();
+    if (query) {
+      if (query.addEventListener) {
+        query.addEventListener("change", apply);
+      } else if (query.addListener) {
+        query.addListener(apply);
+      }
+    }
+  }
+
   function start() {
+    labelBricks();
     layout();
     wireSound();
+    respectReducedMotion();
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(layout);
     }

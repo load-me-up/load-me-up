@@ -2225,8 +2225,9 @@ main.prose > p.dedication {
   at its natural ratio.
 
     .brick-image    500px tall on desktop (or shorter on a narrow
-                    wall), width from the file's ratio; an all-image
-                    row stays ragged
+                    wall), width from the file's ratio, whether the
+                    brick holds an img or a muted looping video; an
+                    all-image row stays ragged
     .brick-text     grows to fill its row; /residue.js sets the
                     font size on .brick-copy (14px to 72px) and
                     adds .is-italic to texts under 110 characters
@@ -2320,10 +2321,18 @@ main.prose > p.dedication {
   max-width: 100%;
 }
 
-.brick-image img {
+.brick-image img,
+.brick-image video {
   display: block;
   width: auto;
   height: 100%;
+}
+
+.brick-image video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
 }
 
 .brick-no {

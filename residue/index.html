@@ -29,13 +29,13 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="/style.css?v=61">
+  <link rel="stylesheet" href="/style.css?v=62">
   <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
   <link rel="alternate" type="application/rss+xml" title="loadmeup" href="/feed.xml">
   <script src="/theme.js?v=2"></script>
-  <script src="/residue.js?v=4" defer></script>
+  <script src="/residue.js?v=5" defer></script>
 </head>
 <body class="residue-page">
   <a class="skip-link" href="#content">Skip to content</a>
@@ -72,8 +72,10 @@
       2. Paste it at the TOP of the wall. Newest first.
       3. Give it the next number. Numbers follow the order things were
          added and never change: the next free number is 8.
-      4. Set the id to residue-N and the visible number to N. The number
-         only shows on hover, and the id makes the anchor /residue/#residue-N.
+      4. Set the id to residue-N and write N inside the a.brick-no tag.
+         residue.js shows that number as a lowercase roman numeral
+         (i, ii, iii…) on hover. The id is unchanged, so the anchor
+         is still /residue/#residue-N.
       5. Mix the types so two of the same kind do not sit side by side.
       6. Keep every text exactly as written: its own punctuation, capital
          letters and quote marks. Do not tidy anything.
@@ -117,6 +119,19 @@
         <article class="brick brick-image" id="residue-N">
           <a class="brick-no" href="#residue-N">N</a>
           <img src="/images/residue/NAME.jpg" width="1200" height="800" alt="" loading="lazy" decoding="async">
+        </article>
+
+      PATTERN: VIDEO (a muted loop in an image brick)
+      Same brick class as an image, so it keeps the 500px height and
+      natural width. Autoplay only works if the video is muted and has
+      playsinline. Put the real width and height of the file on the
+      video tag. Prefer mp4 (H.264). A webm source, if you have one,
+      goes first.
+        <article class="brick brick-image" id="residue-N">
+          <a class="brick-no" href="#residue-N">N</a>
+          <video autoplay muted loop playsinline preload="metadata" width="936" height="500" aria-label="">
+            <source src="/images/residue/NAME.mp4" type="video/mp4">
+          </video>
         </article>
 
       PATTERN: TEXT
@@ -181,7 +196,9 @@
 
       <article class="brick brick-image" id="residue-1">
         <a class="brick-no" href="#residue-1">1</a>
-        <img src="/images/residue/swim.gif" width="937" height="500" alt="A man swimming, glitched. The caption in the picture reads: dreamy, trashy, homoerotic saturday night." loading="lazy" decoding="async">
+        <video autoplay muted loop playsinline preload="metadata" width="936" height="500" aria-label="A man swimming, glitched. The caption in the picture reads: dreamy, trashy, homoerotic saturday night.">
+          <source src="/images/residue/swim.mp4" type="video/mp4">
+        </video>
       </article>
 
       <div class="wall-break" aria-hidden="true"></div>
