@@ -29,7 +29,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="/style.css?v=65">
+  <link rel="stylesheet" href="/style.css?v=66">
   <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
@@ -88,6 +88,12 @@
       7. If the source of a text is not known, write a comment inside the
          brick that says: source: TBC. Do not guess a source.
       A text in another language gets lang="ru" (or the right code) on the p.
+
+      TYPEFACE
+      Text from a book stays in the serif (Jannon). Text caught on a
+      screen (an X post, a message, an app chat) goes in the mono:
+      add data-font="mono" to the p.
+        <p class="brick-copy" data-font="mono">A line from a post.</p>
 
       CAPPING A TEXT
       A text alone on its row would otherwise grow huge. Add data-max="40"
@@ -218,7 +224,7 @@
       <article class="brick brick-text brick-with-image" id="residue-4" style="flex-basis: 180px;" data-source="@soloshsh" data-source-href="https://x.com/soloshsh/status/2129547891018535314">
         <!-- source: @soloshsh on X, https://x.com/soloshsh/status/2129547891018535314 -->
         <a class="brick-no" href="#residue-4">4</a>
-        <p class="brick-copy" lang="ru">какой смысл жалеть о чем-то даже прошлой секунды не существует вчерашнего дня и подавно</p>
+        <p class="brick-copy" lang="ru" data-font="mono">какой смысл жалеть о чем-то даже прошлой секунды не существует вчерашнего дня и подавно</p>
       </article>
 
       <article class="brick brick-text brick-with-image" id="residue-3" style="flex-basis: 200px;" data-source="d’Alancaisez &amp; Naaman, Inversion" data-source-href="https://verdur.in/publication/inversion/">
