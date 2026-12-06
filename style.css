@@ -2216,7 +2216,7 @@ main.prose > p.dedication {
 
   A borderless wall. Text, drawing and sound bricks share a
   default height (--brick-h) and grow to match an image in the
-  same row. Image and video bricks are 390px tall on a wide
+  same row. Image and video bricks are 280px tall on a wide
   frame, and scale down together when the wall is narrower than
   the widest item (the swimmer, about 730px), so they stay the
   same height. The
@@ -2225,7 +2225,7 @@ main.prose > p.dedication {
   Evidence. No crop, no letterboxing: each image is shown whole
   at its natural ratio.
 
-    .brick-image    390px tall on desktop (or shorter on a narrow
+    .brick-image    280px tall on desktop (or shorter on a narrow
                     wall), width from the file's ratio, whether the
                     brick holds an img or a muted looping video; an
                     all-image row stays ragged
@@ -2252,8 +2252,8 @@ main.prose > p.dedication {
   --brick-h: clamp(170px, 45vw, 290px);
   --brick-gap: clamp(1rem, 3.2vw, 2.25rem);
   /* 730 / 390 is the swimmer's displayed ratio, the widest item. */
-  --image-h: 390px;
-  --image-h: min(390px, calc(100cqi * 390 / 730));
+  --image-h: 280px;
+  --image-h: min(280px, calc(100cqi * 390 / 730));
   container-type: inline-size;
   display: flex;
   flex-wrap: wrap;
@@ -2290,7 +2290,7 @@ main.prose > p.dedication {
 }
 
 /* A text (or drawing, or sound) that shares a row with an image.
-   Height follows --image-h (390px on desktop), so the row stays level with the picture. */
+   Height follows --image-h (280px on desktop), so the row stays level with the picture. */
 .brick-with-image {
   height: var(--image-h);
 }
