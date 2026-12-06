@@ -2268,7 +2268,7 @@ main.prose > p.dedication {
   justify-content: flex-start;
   gap: var(--brick-gap);
   box-sizing: border-box;
-  width: 100%;
+  /* width comes from .wide, so the wall runs to the browser edge */
   margin: 0;
   padding: 0;
 }
