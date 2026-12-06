@@ -2567,3 +2567,53 @@ main.prose > p.dedication {
     height: var(--brick-h);
   }
 }
+
+/*
+  Witnesses. Evidence room for other people's poems and
+  pictures. Item page: the scan on the left, the English on
+  the right from 900px up; stacked (scan first) below that.
+  Copy reuses the study-copy look (title, label, red bar,
+  wall-text verse). .witness-credit is the small mono line.
+*/
+.witness-image {
+  margin: 0 0 calc(1.5 * var(--poem-stanza-gap));
+}
+
+.witness-image a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.witness-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.witness-credit {
+  margin: 0.75rem 0 0;
+  font-family: var(--font-mono);
+  font-size-adjust: var(--font-x-height);
+  font-weight: 400;
+  font-style: normal;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.witness-translator {
+  margin-top: 1.75rem;
+}
+
+@media (min-width: 900px) {
+  .witness {
+    display: grid;
+    grid-template-columns: minmax(0, min(30rem, 46%)) minmax(0, 1fr);
+    column-gap: calc(2 * var(--poem-stanza-gap));
+    align-items: start;
+  }
+
+  .witness-image {
+    margin: 0;
+  }
+}
