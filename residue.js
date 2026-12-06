@@ -10,7 +10,8 @@
   4. Wires the play buttons on sound bricks.
   5. Writes each brick's hover number as a lowercase roman numeral
      (i, ii, iii…), taken from the residue-N id. The anchor stays
-     #residue-N.
+     #residue-N. If the brick has data-source, the credit is shown
+     after the numeral (with a link when data-source-href is set).
   6. Pauses looping videos when the visitor prefers reduced motion.
   7. Toggles sound on video bricks that have a .brick-vol button:
      the film or the button flips mute, and the label reads "sound"
@@ -144,13 +145,46 @@
 
   function labelBricks() {
     var nos = wall.querySelectorAll(".brick-no");
-    var i, brick, match, n;
+    var i, no, brick, match, n, label, stale, s, src, href, sep, credit;
     for (i = 0; i < nos.length; i++) {
-      brick = nos[i].parentNode;
+      no = nos[i];
+      brick = no.closest ? no.closest(".brick") : no.parentNode;
       match = brick && brick.id && /residue-(\d+)/.exec(brick.id);
-      n = match ? parseInt(match[1], 10) : parseInt(nos[i].textContent, 10);
+      n = match ? parseInt(match[1], 10) : parseInt(no.textContent, 10);
       if (n > 0) {
-        nos[i].textContent = toRoman(n);
+        no.textContent = toRoman(n);
+      }
+      label = no.parentNode;
+      if (!label || !label.classList || !label.classList.contains("brick-label")) {
+        label = document.createElement("span");
+        label.className = "brick-label";
+        no.parentNode.insertBefore(label, no);
+        label.appendChild(no);
+      }
+      stale = label.querySelectorAll(".brick-sep, .brick-source");
+      for (s = 0; s < stale.length; s++) {
+        stale[s].parentNode.removeChild(stale[s]);
+      }
+      src = brick ? brick.getAttribute("data-source") : null;
+      href = brick ? brick.getAttribute("data-source-href") : null;
+      if (src) {
+        sep = document.createElement("span");
+        sep.className = "brick-sep";
+        sep.setAttribute("aria-hidden", "true");
+        sep.textContent = " · ";
+        if (href) {
+          credit = document.createElement("a");
+          credit.className = "brick-source";
+          credit.setAttribute("href", href);
+          credit.setAttribute("rel", "noopener");
+          credit.textContent = src;
+        } else {
+          credit = document.createElement("span");
+          credit.className = "brick-source";
+          credit.textContent = src;
+        }
+        label.appendChild(sep);
+        label.appendChild(credit);
       }
     }
   }

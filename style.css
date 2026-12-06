@@ -2238,6 +2238,7 @@ main.prose > p.dedication {
     .brick-drawing  grows to fill its row; one-colour inline SVG
     .brick-sound    grows to fill its row; play button and bars
     .brick-no       the brick number, shown faintly on hover
+                    with its source if the brick has data-source
 
   Every row that holds a text, drawing or sound brick is
   stretched to the full width, the last row included. A row of
@@ -2277,7 +2278,7 @@ main.prose > p.dedication {
   scroll-margin-top: 1.5rem;
 }
 
-.brick:target .brick-no {
+.brick:target .brick-label {
   opacity: 1;
 }
 
@@ -2366,28 +2367,49 @@ main.prose > p.dedication {
   cursor: pointer;
 }
 
-.brick-no {
+/* Hover label: roman numeral, then the source when data-source
+   is set. Top-left, same faint mono treatment as before. It wraps
+   inside the brick so a long credit on a narrow one does not run
+   out or cover the sound button at the bottom right. */
+.brick-label {
   position: absolute;
   top: 0;
   left: 0;
   z-index: 2;
+  box-sizing: border-box;
+  max-width: 100%;
   padding: 0.15rem 0.3rem;
   font-family: var(--font-mono);
   font-size-adjust: var(--font-x-height);
   font-size: 0.72rem;
-  line-height: 1;
+  line-height: 1.25;
   letter-spacing: 0.08em;
   color: var(--grey);
   background: var(--paper);
+  overflow-wrap: break-word;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.18s ease;
 }
 
-.brick:hover .brick-no,
-.brick:focus-within .brick-no {
+.brick:hover .brick-label,
+.brick:focus-within .brick-label {
   opacity: 0.8;
   pointer-events: auto;
+}
+
+.brick-label a:any-link,
+.brick-label a:visited {
+  color: var(--grey);
+  text-decoration: none;
+}
+
+.brick-label a:hover,
+.brick-label a:focus-visible {
+  color: var(--grey);
+  text-decoration: underline;
+  text-decoration-style: solid;
+  text-decoration-color: var(--grey);
 }
 
 .brick-copy {
