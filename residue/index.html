@@ -29,7 +29,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="/style.css?v=59">
+  <link rel="stylesheet" href="/style.css?v=61">
   <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
@@ -97,10 +97,13 @@
 
       ROWS
       Avoid consecutive rows with the same number of bricks. The wall is
-      now 2 / 3 / 2: St Anthony and the GIF, then three short texts, then
-      the lamp and Homosexuality. When adding bricks, check the rows by
-      eye at 1024 to 1920 pixels and move the wall-break elements to keep
-      the counts varied. Bricks wrap on their own when their widths add up to more than the
+      now 4 / 1 / 2: four texts, the swim GIF on its own row (it is
+      about 937px wide at 500px tall and will not fit a text partner
+      in the frame), then the lamp with St Anthony. Rows may hold
+      four or five bricks where they fit; narrower text bricks are
+      fine. When adding bricks, check the rows by eye at 1024 to
+      1920 pixels and move the wall-break elements to keep the
+      counts varied. Bricks wrap on their own when their widths add up to more than the
       row. To force a new row, put this between two bricks:
         <div class="wall-break" aria-hidden="true"></div>
       It does nothing visible and costs no extra space. Keep the
@@ -113,13 +116,15 @@
       Leave alt empty if the picture is meant to say nothing.
         <article class="brick brick-image" id="residue-N">
           <a class="brick-no" href="#residue-N">N</a>
-          <img src="/images/residue/NAME.jpg" width="1200" height="800" alt="" loading="lazy">
+          <img src="/images/residue/NAME.jpg" width="1200" height="800" alt="" loading="lazy" decoding="async">
         </article>
 
       PATTERN: TEXT
       The style attribute is optional. flex-basis is the width the brick
-      would like in a row, in pixels. Longer text wants more.
-        <article class="brick brick-text" id="residue-N" style="flex-basis: 320px;">
+      would like in a row, in pixels. Longer text wants more. If the
+      brick shares a row with an image, add the class brick-with-image
+      so its height matches the picture (500px on desktop).
+        <article class="brick brick-text brick-with-image" id="residue-N" style="flex-basis: 320px;">
           <a class="brick-no" href="#residue-N">N</a>
           <p class="brick-copy">Text exactly as written.</p>
         </article>
@@ -150,48 +155,47 @@
     -->
     <div class="wall wide" id="wall">
 
-      <article class="brick brick-text" id="residue-5" style="flex-basis: 300px;">
-        <!-- source: TBC -->
-        <a class="brick-no" href="#residue-5">5</a>
-        <p class="brick-copy">‘You know, even St Anthony practised his austerities in the desert. His temptations came to him in dreams, and he just told them to go to hell. You can do that with a dream; it hasn’t any feelings.’</p>
-      </article>
-
-      <article class="brick brick-image" id="residue-1">
-        <a class="brick-no" href="#residue-1">1</a>
-        <img src="/images/residue/swim.gif" width="640" height="342" alt="A man swimming, glitched. The caption in the picture reads: dreamy, trashy, homoerotic saturday night." loading="lazy">
-      </article>
-
-      <div class="wall-break" aria-hidden="true"></div>
-
-      <article class="brick brick-text" id="residue-6" style="flex-basis: 280px;">
+      <article class="brick brick-text" id="residue-6" style="flex-basis: 200px;">
         <!-- source: Christos Tsiolkas, The In-Between, p. 36 (Kindle) -->
         <a class="brick-no" href="#residue-6">6</a>
         <p class="brick-copy">You will not live your life anymore in silences and evasions. You must never do that to yourself again.</p>
       </article>
 
-      <article class="brick brick-text" id="residue-2" style="flex-basis: 220px;">
+      <article class="brick brick-text" id="residue-2" style="flex-basis: 160px;">
         <a class="brick-no" href="#residue-2">2</a>
         <p class="brick-copy" data-italic="no">A starving man won’t notice a dirty plate.</p>
       </article>
 
-      <article class="brick brick-text" id="residue-4" style="flex-basis: 260px;">
+      <article class="brick brick-text" id="residue-4" style="flex-basis: 180px;">
         <a class="brick-no" href="#residue-4">4</a>
         <p class="brick-copy" lang="ru">какой смысл жалеть о чем-то даже прошлой секунды не существует вчерашнего дня и подавно</p>
+      </article>
+
+      <article class="brick brick-text" id="residue-3" style="flex-basis: 200px;">
+        <!-- source: TBC -->
+        <a class="brick-no" href="#residue-3">3</a>
+        <p class="brick-copy" data-max="40">Homosexuality is in crisis because, having turned all art and culture gay, it has lost the friction that once sustained it.</p>
+      </article>
+
+      <div class="wall-break" aria-hidden="true"></div>
+
+      <article class="brick brick-image" id="residue-1">
+        <a class="brick-no" href="#residue-1">1</a>
+        <img src="/images/residue/swim.gif" width="937" height="500" alt="A man swimming, glitched. The caption in the picture reads: dreamy, trashy, homoerotic saturday night." loading="lazy" decoding="async">
       </article>
 
       <div class="wall-break" aria-hidden="true"></div>
 
       <article class="brick brick-image" id="residue-7">
         <a class="brick-no" href="#residue-7">7</a>
-        <img src="/images/residue/light.jpg" width="800" height="800" alt="A pale green glass lamp with a scalloped shade, lit, and a plant behind it." loading="lazy">
+        <img src="/images/residue/light.jpg" width="500" height="500" alt="A pale green glass lamp with a scalloped shade, lit, and a plant behind it." loading="lazy" decoding="async">
       </article>
 
-      <article class="brick brick-text" id="residue-3" style="flex-basis: 300px;">
+      <article class="brick brick-text brick-with-image" id="residue-5" style="flex-basis: 280px;">
         <!-- source: TBC -->
-        <a class="brick-no" href="#residue-3">3</a>
-        <p class="brick-copy" data-max="40">Homosexuality is in crisis because, having turned all art and culture gay, it has lost the friction that once sustained it.</p>
+        <a class="brick-no" href="#residue-5">5</a>
+        <p class="brick-copy">‘You know, even St Anthony practised his austerities in the desert. His temptations came to him in dreams, and he just told them to go to hell. You can do that with a dream; it hasn’t any feelings.’</p>
       </article>
-
     </div>
   </main>
   <hr>
