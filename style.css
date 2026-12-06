@@ -1835,6 +1835,19 @@ main.prose > p.dedication {
 }
 
 /*
+  Dark mode: the card turns cream (bone), so its text is the
+  blue ink rather than the midnight paper colour.
+*/
+:root[data-theme="dark"] .contact-card {
+  --paper: var(--ink-blue);
+}
+
+:root[data-theme="dark"] .contact-card dt {
+  color: var(--ink-grey);
+  opacity: 1;
+}
+
+/*
   In-flow clearance below the absolute red bar / wordmark so
   contact rows never collide with the chrome.
 */
