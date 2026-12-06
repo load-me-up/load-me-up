@@ -457,13 +457,14 @@ main > :not(.wide) {
 
 /*
   .wide keeps its left edge on the logo and red bars, but runs
-  out past the frame all the way to the right edge of the
-  browser, with no cap. The frame itself (header, text column)
+  out past the frame towards the right edge of the browser,
+  stopping one frame-pad short of it (the same margin as the
+  left on a narrow screen), with no cap. The frame itself (header, text column)
   stays centred. body has overflow-x: clip, so 100vw never
   adds a sideways scroll.
 */
 .wide {
-  width: calc(100% + (100vw - min(100vw, var(--frame-max))) / 2 + var(--frame-pad));
+  width: calc(100% + (100vw - min(100vw, var(--frame-max))) / 2);
   max-width: none;
 }
 
