@@ -2453,9 +2453,13 @@ main.prose > p.dedication {
 /* Text caught on a screen (posts, messages, chats) is set in the
    mono; anything from a book stays in the serif. Add data-font="mono"
    to the p. Basier Square Mono has no Cyrillic, so Russian falls
-   back to the system mono (Menlo, Consolas). */
-.brick-copy[data-font="mono"] {
+   back to the system mono (Menlo, Consolas). Mono is never
+   italic, even when the text is short. */
+.brick-copy[data-font="mono"],
+.brick-copy.is-italic[data-font="mono"] {
   font-family: var(--font-mono);
+  font-style: normal;
+  font-synthesis: none;
   line-height: 1.3;
 }
 
