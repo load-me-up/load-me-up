@@ -2210,3 +2210,261 @@ main.prose > p.dedication {
   only — see /glitch.js. Caption is untouched. Reduced-motion
   is handled by the script early-return.
 */
+
+/*
+  Residue (brick wall). Page: /residue/. Script: /residue.js.
+
+  A borderless wall. Bricks share one height (--brick-h), wrap at
+  the browser edge and have no frames, captions or colours of
+  their own. The wall breaks out of the 1200px frame to the full
+  window width; body already clips the few pixels a scrollbar
+  would otherwise push sideways.
+
+    .brick-image    natural width at the full brick height, never
+                    stretched; an all-image row stays ragged
+    .brick-text     grows to fill its row; /residue.js sets the
+                    font size on .brick-copy (14px to 72px) and
+                    adds .is-italic to texts under 110 characters
+                    (Jannon Text Italic, already loaded above);
+                    data-max caps the font size and, with it, the
+                    line length (60rem)
+    .brick-drawing  grows to fill its row; one-colour inline SVG
+    .brick-sound    grows to fill its row; play button and bars
+    .brick-no       the brick number, shown faintly on hover
+
+  Every row that holds a text, drawing or sound brick is
+  stretched to the full width, the last row included. A row of
+  images only stays left-aligned and ragged. Each brick may set
+  its preferred width with an inline flex-basis; keep it modest,
+  because a row wraps when the bases add up to more than the
+  width. .wall-break forces a new row (see the pattern in
+  /residue/index.html).
+*/
+.wall {
+  --brick-h: clamp(170px, 45vw, 290px);
+  --brick-gap: clamp(1rem, 3.2vw, 2.25rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: var(--brick-gap);
+  box-sizing: border-box;
+  width: 100vw;
+  max-width: none;
+  margin-inline: calc(50% - 50vw);
+  padding: 0.5rem var(--frame-pad) 0;
+}
+
+.brick {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--brick-h);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  scroll-margin-top: 1.5rem;
+}
+
+.brick:target .brick-no {
+  opacity: 1;
+}
+
+.brick-text,
+.brick-drawing,
+.brick-sound {
+  flex: 1 1 300px;
+}
+
+.brick-drawing {
+  flex-basis: 240px;
+}
+
+.brick-sound {
+  flex-basis: 260px;
+}
+
+/*
+  Explicit row break. A zero-height, full-width item: the
+  bricks after it start a new row. The negative margin takes
+  back the extra gap the empty line would add.
+*/
+.wall-break {
+  flex: 0 0 100%;
+  height: 0;
+  margin: calc(-1 * var(--brick-gap)) 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.brick-image {
+  flex: 0 0 auto;
+  max-width: 100%;
+}
+
+.brick-image img {
+  display: block;
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.brick-no {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  padding: 0.15rem 0.3rem;
+  font-family: var(--font-mono);
+  font-size-adjust: var(--font-x-height);
+  font-size: 0.72rem;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  color: var(--grey);
+  background: var(--paper);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+
+.brick:hover .brick-no,
+.brick:focus-within .brick-no {
+  opacity: 0.8;
+  pointer-events: auto;
+}
+
+.brick-copy {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0.1em 0.15em;
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  font-weight: 400;
+  line-height: 1.25;
+  text-align: left;
+  text-wrap: pretty;
+  hyphens: manual;
+  overflow-wrap: normal;
+  color: var(--ink);
+}
+
+/*
+  Vertical centring with two spacers rather than
+  justify-content: center, so text that overflows still
+  reports its full height to the fitter (scrollHeight).
+*/
+.brick-text {
+  justify-content: flex-start;
+}
+
+.brick-copy[data-max] {
+  max-width: 60rem;
+}
+
+.brick-copy.is-italic {
+  font-style: italic;
+}
+
+.brick-copy::before,
+.brick-copy::after {
+  content: "";
+  flex: 1 1 0;
+}
+
+.wall[data-fit] .brick-copy {
+  overflow: hidden;
+}
+
+.brick-drawing svg {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  overflow: visible;
+  color: var(--ink);
+}
+
+.brick-drawing svg path,
+.brick-drawing svg circle,
+.brick-drawing svg ellipse,
+.brick-drawing svg line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.brick-sound {
+  gap: 1rem;
+}
+
+.brick-play {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.brick-play svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.brick-play .icon-pause {
+  display: none;
+}
+
+.brick-play.is-on .icon-play {
+  display: none;
+}
+
+.brick-play.is-on .icon-pause {
+  display: block;
+}
+
+.brick-play:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.brick-bars {
+  flex: 0 1 160px;
+  min-width: 0;
+  height: 40px;
+}
+
+.brick-bars path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+@media (max-width: 599px) {
+  .brick-text,
+  .brick-drawing,
+  .brick-sound {
+    flex-basis: 100%;
+  }
+}
