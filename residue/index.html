@@ -71,7 +71,7 @@
       1. Copy one pattern below.
       2. Paste it at the TOP of the wall. Newest first.
       3. Give it the next number. Numbers follow the order things were
-         added and never change: the next free number is 7.
+         added and never change: the next free number is 8.
       4. Set the id to residue-N and the visible number to N. The number
          only shows on hover, and the id makes the anchor /residue/#residue-N.
       5. Mix the types so two of the same kind do not sit side by side.
@@ -97,10 +97,10 @@
 
       ROWS
       Avoid consecutive rows with the same number of bricks. The wall is
-      now 2 / 3 / 1: St Anthony and the GIF, then three short texts, then
-      Homosexuality alone. When adding bricks, check the rows by eye at
-      1024 to 1920 pixels and move the wall-break elements to keep the
-      counts varied. Bricks wrap on their own when their widths add up to more than the
+      now 2 / 3 / 2: St Anthony and the GIF, then three short texts, then
+      the lamp and Homosexuality. When adding bricks, check the rows by
+      eye at 1024 to 1920 pixels and move the wall-break elements to keep
+      the counts varied. Bricks wrap on their own when their widths add up to more than the
       row. To force a new row, put this between two bricks:
         <div class="wall-break" aria-hidden="true"></div>
       It does nothing visible and costs no extra space. Keep the
@@ -180,6 +180,11 @@
       </article>
 
       <div class="wall-break" aria-hidden="true"></div>
+
+      <article class="brick brick-image" id="residue-7">
+        <a class="brick-no" href="#residue-7">7</a>
+        <img src="/images/residue/light.jpg" width="800" height="800" alt="A pale green glass lamp with a scalloped shade, lit, and a plant behind it." loading="lazy">
+      </article>
 
       <article class="brick brick-text" id="residue-3" style="flex-basis: 300px;">
         <!-- source: TBC -->
