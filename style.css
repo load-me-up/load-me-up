@@ -9,6 +9,8 @@
   --soot       #141414  light ink, a near-black
   --ink-blue   #1C2B4D  light-mode text, a dark blue ink
   --ink-grey   #5D6478  light-mode secondary text, a blue-grey
+  --midnight   #111A2E  dark-mode paper, a midnight blue
+  --mist       #9AA1B3  dark-mode secondary text, a pale blue-grey
   --stone      #6E6A60  light secondary text
   --charcoal   #0B0B0B  dark paper
   --bone       #E9E7E1  dark ink, a dimmed cream
@@ -53,6 +55,8 @@
   --soot: #141414;
   --ink-blue: #1C2B4D;
   --ink-grey: #5D6478;
+  --midnight: #111A2E;
+  --mist: #9AA1B3;
   --stone: #6E6A60;
   --charcoal: #0B0B0B;
   --bone: #E9E7E1;
@@ -120,9 +124,9 @@
 }
 
 :root[data-theme="dark"] {
-  --paper: var(--charcoal);
+  --paper: var(--midnight);
   --ink: var(--bone);
-  --grey: var(--ash);
+  --grey: var(--mist);
 
   color-scheme: dark;
   background: var(--paper);

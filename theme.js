@@ -2,7 +2,7 @@
   var root = document.documentElement;
   var key = "theme";
   var lightBar = "#F2F1EC";
-  var darkBar = "#0B0B0B";
+  var darkBar = "#111A2E";
 
   function saved() {
     try {
