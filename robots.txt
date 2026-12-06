@@ -1,3 +1,5 @@
 # Font files are not for indexing. Everything else may be crawled.
 User-agent: *
 Disallow: /fonts/
+
+Sitemap: https://loadmeup.now/sitemap.xml
