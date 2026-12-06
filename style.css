@@ -7,6 +7,8 @@
 
   --cream      #F2F1EC  light paper
   --soot       #141414  light ink, a near-black
+  --ink-blue   #1C2B4D  light-mode text, a dark blue ink
+  --ink-grey   #5D6478  light-mode secondary text, a blue-grey
   --stone      #6E6A60  light secondary text
   --charcoal   #0B0B0B  dark paper
   --bone       #E9E7E1  dark ink, a dimmed cream
@@ -49,14 +51,16 @@
 :root {
   --cream: #F2F1EC;
   --soot: #141414;
+  --ink-blue: #1C2B4D;
+  --ink-grey: #5D6478;
   --stone: #6E6A60;
   --charcoal: #0B0B0B;
   --bone: #E9E7E1;
   --ash: #9A958A;
 
   --paper: var(--cream);
-  --ink: var(--soot);
-  --grey: var(--stone);
+  --ink: var(--ink-blue);
+  --grey: var(--ink-grey);
 
   color-scheme: light;
   background: var(--paper);
@@ -2088,7 +2092,7 @@ main.prose > p.dedication {
   :root[data-theme="dark"] {
     color-scheme: light;
     --paper: var(--cream);
-    --ink: var(--soot);
+    --ink: var(--ink-blue);
     --grey: var(--soot);
     background: var(--paper);
     color: var(--ink);
