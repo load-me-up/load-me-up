@@ -29,7 +29,7 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="/style.css?v=63">
+  <link rel="stylesheet" href="/style.css?v=64">
   <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
@@ -99,18 +99,20 @@
 
       ROWS
       Avoid consecutive rows with the same number of bricks. The wall is
-      now 1 / 4 / 1 / 2: the Taxi clip on its own row (newest, and
-      too wide at 500px tall to take a text partner), four texts,
-      the swimmer on its own row, then the lamp with St Anthony.
-      Rows may hold four or five bricks where they fit; narrower
-      text bricks are fine. When adding bricks, check the rows by
-      eye at 1024 to 1920 pixels and move the wall-break elements
-      to keep the counts varied. Bricks wrap on their own when their widths add up to more than the
+      now 2 / 3 / 1 / 2: Taxi with St Anthony, the lamp with two
+      short texts, Homosexuality alone, then the swimmer with the
+      starving-man line. Every image or video is 390px tall on
+      desktop and shares its row with text, except a text-only row
+      when needed. Rows may hold four or five bricks where they
+      fit; narrower text bricks are fine. When adding bricks, check
+      the rows by eye at 1024 to 1920 pixels and move the
+      wall-break elements to keep the counts varied. Bricks wrap on their own when their widths add up to more than the
       row. To force a new row, put this between two bricks:
         <div class="wall-break" aria-hidden="true"></div>
       It does nothing visible and costs no extra space. Keep the
-      flex-basis values modest (text 220 to 320 pixels), or a row that was
-      meant to hold three bricks will wrap into two.
+      flex-basis values modest (text 160 to 220 pixels), so a row
+      still fits at 1024 pixels. A basis that is too large will wrap
+      the row instead of shrinking.
 
       PATTERN: IMAGE (photo, glitched frame, gif)
       Put the file in /images/residue/. Strip EXIF. Give the real width and
@@ -122,7 +124,7 @@
         </article>
 
       PATTERN: VIDEO (a muted loop in an image brick)
-      Same brick class as an image, so it keeps the 500px height and
+      Same brick class as an image, so it keeps the 390px height and
       natural width. Autoplay only works if the video is muted and has
       playsinline. Put the real width and height of the file on the
       video tag. Prefer mp4 (H.264). A webm source, if you have one,
@@ -141,7 +143,7 @@
       The style attribute is optional. flex-basis is the width the brick
       would like in a row, in pixels. Longer text wants more. If the
       brick shares a row with an image, add the class brick-with-image
-      so its height matches the picture (500px on desktop).
+      so its height matches the picture (390px on desktop).
         <article class="brick brick-text brick-with-image" id="residue-N" style="flex-basis: 320px;">
           <a class="brick-no" href="#residue-N">N</a>
           <p class="brick-copy">Text exactly as written.</p>
@@ -182,25 +184,32 @@
         <button type="button" class="brick-vol" aria-pressed="false" aria-label="Turn sound on">sound</button>
       </article>
 
+      <article class="brick brick-text brick-with-image" id="residue-5" style="flex-basis: 180px;">
+        <!-- source: Mary Renault, The Charioteer (Virago Modern Classics), p. 380 (Kindle) -->
+        <a class="brick-no" href="#residue-5">5</a>
+        <p class="brick-copy">‘You know, even St Anthony practised his austerities in the desert. His temptations came to him in dreams, and he just told them to go to hell. You can do that with a dream; it hasn’t any feelings.’</p>
+      </article>
+
       <div class="wall-break" aria-hidden="true"></div>
 
-      <article class="brick brick-text" id="residue-6" style="flex-basis: 200px;">
+      <article class="brick brick-image" id="residue-7">
+        <a class="brick-no" href="#residue-7">7</a>
+        <img src="/images/residue/light.jpg" width="500" height="500" alt="A pale green glass lamp with a scalloped shade, lit, and a plant behind it." loading="lazy" decoding="async">
+      </article>
+
+      <article class="brick brick-text brick-with-image" id="residue-6" style="flex-basis: 200px;">
         <!-- source: Christos Tsiolkas, The In-Between, p. 36 (Kindle) -->
         <a class="brick-no" href="#residue-6">6</a>
         <p class="brick-copy">You will not live your life anymore in silences and evasions. You must never do that to yourself again.</p>
       </article>
 
-      <article class="brick brick-text" id="residue-2" style="flex-basis: 160px;">
-        <!-- source: Mary Renault, The Charioteer (Virago Modern Classics), p. 379 (Kindle) -->
-        <a class="brick-no" href="#residue-2">2</a>
-        <p class="brick-copy" data-italic="no">A starving man won’t notice a dirty plate.</p>
-      </article>
-
-      <article class="brick brick-text" id="residue-4" style="flex-basis: 180px;">
+      <article class="brick brick-text brick-with-image" id="residue-4" style="flex-basis: 180px;">
         <!-- source: @soloshsh on X, https://x.com/soloshsh/status/2129547891018535314 -->
         <a class="brick-no" href="#residue-4">4</a>
         <p class="brick-copy" lang="ru">какой смысл жалеть о чем-то даже прошлой секунды не существует вчерашнего дня и подавно</p>
       </article>
+
+      <div class="wall-break" aria-hidden="true"></div>
 
       <article class="brick brick-text" id="residue-3" style="flex-basis: 200px;">
         <!-- source: Pierre d’Alancaisez and Amir Naaman, Inversion: Gay Life After the Homosexual, p. 11 (Kindle) -->
@@ -213,22 +222,15 @@
       <article class="brick brick-image" id="residue-1">
         <!-- source: Saint-Narcisse (2020), dir. Bruce LaBruce -->
         <a class="brick-no" href="#residue-1">1</a>
-        <video autoplay muted loop playsinline preload="metadata" width="936" height="500" aria-label="A man swimming, glitched. The caption in the picture reads: dreamy, trashy, homoerotic saturday night.">
+        <video autoplay muted loop playsinline preload="metadata" width="730" height="390" aria-label="A man swimming, glitched. The caption in the picture reads: dreamy, trashy, homoerotic saturday night.">
           <source src="/images/residue/swim.mp4" type="video/mp4">
         </video>
       </article>
 
-      <div class="wall-break" aria-hidden="true"></div>
-
-      <article class="brick brick-image" id="residue-7">
-        <a class="brick-no" href="#residue-7">7</a>
-        <img src="/images/residue/light.jpg" width="500" height="500" alt="A pale green glass lamp with a scalloped shade, lit, and a plant behind it." loading="lazy" decoding="async">
-      </article>
-
-      <article class="brick brick-text brick-with-image" id="residue-5" style="flex-basis: 280px;">
-        <!-- source: Mary Renault, The Charioteer (Virago Modern Classics), p. 380 (Kindle) -->
-        <a class="brick-no" href="#residue-5">5</a>
-        <p class="brick-copy">‘You know, even St Anthony practised his austerities in the desert. His temptations came to him in dreams, and he just told them to go to hell. You can do that with a dream; it hasn’t any feelings.’</p>
+      <article class="brick brick-text brick-with-image" id="residue-2" style="flex-basis: 160px;">
+        <!-- source: Mary Renault, The Charioteer (Virago Modern Classics), p. 379 (Kindle) -->
+        <a class="brick-no" href="#residue-2">2</a>
+        <p class="brick-copy" data-italic="no">A starving man won’t notice a dirty plate.</p>
       </article>
     </div>
   </main>

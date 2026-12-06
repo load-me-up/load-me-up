@@ -2216,15 +2216,16 @@ main.prose > p.dedication {
 
   A borderless wall. Text, drawing and sound bricks share a
   default height (--brick-h) and grow to match an image in the
-  same row. Image bricks are 500px tall on a wide frame, and
-  scale down together when the wall is narrower than the swim
-  GIF's natural width, so both images stay the same height. The
+  same row. Image and video bricks are 390px tall on a wide
+  frame, and scale down together when the wall is narrower than
+  the widest item (the swimmer, about 730px), so they stay the
+  same height. The
   wall is a .wide block inside .site-frame, so its left edge
   matches the logo and the red bars, as on Encounters and
   Evidence. No crop, no letterboxing: each image is shown whole
   at its natural ratio.
 
-    .brick-image    500px tall on desktop (or shorter on a narrow
+    .brick-image    390px tall on desktop (or shorter on a narrow
                     wall), width from the file's ratio, whether the
                     brick holds an img or a muted looping video; an
                     all-image row stays ragged
@@ -2249,9 +2250,9 @@ main.prose > p.dedication {
 .wall {
   --brick-h: clamp(170px, 45vw, 290px);
   --brick-gap: clamp(1rem, 3.2vw, 2.25rem);
-  /* 800 / 427 is the swim GIF's natural ratio. 100cqi is the wall. */
-  --image-h: 500px;
-  --image-h: min(500px, calc(100cqi * 427 / 800));
+  /* 730 / 390 is the swimmer's displayed ratio, the widest item. */
+  --image-h: 390px;
+  --image-h: min(390px, calc(100cqi * 390 / 730));
   container-type: inline-size;
   display: flex;
   flex-wrap: wrap;
@@ -2288,7 +2289,7 @@ main.prose > p.dedication {
 }
 
 /* A text (or drawing, or sound) that shares a row with an image.
-   Height follows --image-h, so the row stays level with the picture. */
+   Height follows --image-h (390px on desktop), so the row stays level with the picture. */
 .brick-with-image {
   height: var(--image-h);
 }
