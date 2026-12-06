@@ -12,6 +12,9 @@
      (i, ii, iii…), taken from the residue-N id. The anchor stays
      #residue-N.
   6. Pauses looping videos when the visitor prefers reduced motion.
+  7. Toggles sound on video bricks that have a .brick-vol button:
+     the film or the button flips mute, and the label reads "sound"
+     or "mute".
   No dependencies. Runs on load, when fonts arrive and on resize.
 */
 (function () {
@@ -179,7 +182,41 @@
   function start() {
     labelBricks();
     layout();
+
+  function syncVol(btn, video) {
+    var on = !video.muted;
+    btn.textContent = on ? "mute" : "sound";
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    btn.setAttribute("aria-label", on ? "Turn sound off" : "Turn sound on");
+  }
+
+  function wireVideoSound() {
+    var buttons = wall.querySelectorAll(".brick-vol");
+    var i;
+    function bind(btn) {
+      var video = btn.parentNode.querySelector("video");
+      if (!video) {
+        return;
+      }
+      syncVol(btn, video);
+      btn.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        video.muted = !video.muted;
+        syncVol(btn, video);
+      });
+      video.addEventListener("click", function () {
+        video.muted = !video.muted;
+        syncVol(btn, video);
+      });
+    }
+    for (i = 0; i < buttons.length; i++) {
+      bind(buttons[i]);
+    }
+  }
+
     wireSound();
+    wireVideoSound();
     respectReducedMotion();
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(layout);

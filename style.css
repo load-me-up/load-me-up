@@ -2335,6 +2335,36 @@ main.prose > p.dedication {
   background: transparent;
 }
 
+/* Sound cue on a video brick. "sound" when muted, "mute" when on.
+   Same mono face and size as the hover number. */
+.brick-vol {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  margin: 0;
+  padding: 0.15rem 0.3rem;
+  border: 0;
+  background: var(--paper);
+  color: var(--grey);
+  font-family: var(--font-mono);
+  font-size-adjust: var(--font-x-height);
+  font-size: 0.72rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.brick-vol:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.brick-image:has(.brick-vol) video {
+  cursor: pointer;
+}
+
 .brick-no {
   position: absolute;
   top: 0;
