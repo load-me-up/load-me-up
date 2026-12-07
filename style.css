@@ -1250,7 +1250,7 @@ article:has(> .poem) {
 }
 
 /*
-  Dossiers rooms. Evidence, then Bodies, then Witnesses, then Voyages. The
+  Trials rooms. Evidence, then Bodies, then Witnesses, then Voyages. The
   heading is Antiqua, larger than a plate title. A one-line
   intro is optional. Rooms sit further apart than the plates
   inside them, and a hairline sits just above every room
@@ -1298,7 +1298,7 @@ main.prose > h2 {
   right. Placeholders are a grey gradient (unchanged by
   theme). Numbers run across both rooms. Plates in a room
   are stacked with a clear gap; the newest one is last. On
-  /evidence/, rooms carry .wide so the grid fills the frame;
+  /trials/, rooms carry .wide so the grid fills the frame;
   poem plates stay in the text column.
 */
 .plate-entry + .plate-entry {
@@ -1561,7 +1561,7 @@ main.prose > h2 {
 }
 
 /*
-  Bodies. Dossiers room of 4:5 photograph tiles (same grid
+  Bodies. Trials room of 4:5 photograph tiles (same grid
   breakpoints as Evidence plates). Exhibit pages reuse the
   poem-plate rail: sticky plate in column 2 from 1100px up;
   below that, plate then copy. Copy is ~60ch: title, museum
@@ -2251,7 +2251,7 @@ main.prose > p.dedication {
   same height. The
   wall is a .wide block inside .site-frame, so its left edge
   matches the logo and the red bars, as on Encounters and
-  Dossiers. No crop, no letterboxing: each image is shown whole
+  Trials. No crop, no letterboxing: each image is shown whole
   at its natural ratio.
 
     .brick-image    250px tall on desktop (or shorter on a narrow
@@ -2590,7 +2590,7 @@ main.prose > p.dedication {
 }
 
 /*
-  Witnesses. Dossiers room for other people's poems and
+  Witnesses. Trials room for other people's poems and
   pictures. Item page: the scan on the left, the English on
   the right from 900px up; stacked (scan first) below that.
   Copy reuses the study-copy look (title, label, red bar,
