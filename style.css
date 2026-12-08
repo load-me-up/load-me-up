@@ -2498,6 +2498,14 @@ main.prose > p.dedication {
   display: block;
 }
 
+/* On wider screens each line stays whole; the fitter shrinks the
+   text to the brick width instead. Phones may still wrap. */
+@media (min-width: 40rem) {
+  .brick-line {
+    white-space: nowrap;
+  }
+}
+
 .brick-copy::before,
 .brick-copy::after {
   content: "";
