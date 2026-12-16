@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="format-detection" content="email=no, telephone=no, address=no">
+  <meta name="author" content="Adam Quire">
+  <meta name="rating" content="adult">
+  <title>Residue</title>
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F2F1EC">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var saved = null;
+      try {
+        saved = sessionStorage.getItem("theme");
+      } catch (err) {}
+      var systemDark = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches;
+      var dark = saved === "dark" || (saved !== "light" && systemDark);
+      if (dark) {
+        root.setAttribute("data-theme", "dark");
+      } else {
+        root.removeAttribute("data-theme");
+      }
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) {
+        meta.setAttribute("content", dark ? "#111A2E" : "#F2F1EC");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/style.css?v=81">
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+  <link rel="alternate" type="application/rss+xml" title="loadmeup" href="/feed.xml">
+  <script src="/theme.js?v=3"></script>
+  <script src="/residue.js?v=7" defer></script>
+</head>
+<body class="residue-page">
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div class="site-frame">
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Sections">
+      <ul>
+        <li><a href="/">hosting</a></li>
+        <li><a href="/encounters/">encounters</a></li>
+        <li><a href="/trials/">trials</a></li>
+        <li><a href="/residue/" aria-current="page">residue</a></li>
+        <li><a href="/cleanup.html">cleanup</a></li>
+      </ul>
+    </nav>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode"><span class="toggle-moon" aria-hidden="true">&#9790;&#65038;</span><span class="toggle-sun" aria-hidden="true">&#9788;&#65038;</span></button>
+    <p class="masthead"><a href="/" aria-label="loadmeup"><span class="load">load</span><span class="meup">meup</span><span class="strapline">Adam Quire</span></a></p>
+  </header>
+  <hr>
+  <main id="content">
+    <h1 class="visually-hidden">Residue<span class="title-stop" aria-hidden="true">.</span></h1>
+    <!--
+      RESIDUE: a borderless wall of bricks. No captions, no explanations.
+
+      HOW IT WORKS
+      Every brick is one article inside div.wall. Bricks share one height
+      and wrap at the edge of the browser. Image bricks keep their natural
+      width. Text, drawing and sound bricks stretch to fill the rest of
+      each row, the last row included. A row made only of images is not
+      stretched: it stays left-aligned and ragged. Text is sized to its
+      brick by /residue.js, so short lines come out large.
+
+      ADDING A BRICK
+      1. Copy one pattern below.
+      2. Paste it at the TOP of the wall. Newest first.
+      3. Give it the next number. Numbers follow the order things were
+         added and never change: the next free number is 14.
+      4. Set the id to residue-N and write N inside the a.brick-no tag.
+         residue.js shows that number as a lowercase roman numeral
+         (i, ii, iii…) on hover. The id is unchanged, so the anchor
+         is still /residue/#residue-N. If the item has a source,
+         add data-source (the short visible credit) on the article,
+         and data-source-href if there is a publisher or distributor
+         page. residue.js writes the credit after the numeral.
+         Page numbers stay in the hidden source comment only.
+         A brick without data-source (a photo of your own, say)
+         shows only the numeral.
+      5. Mix the types so two of the same kind do not sit side by side.
+      6. Keep every text exactly as written: its own punctuation, capital
+         letters and quote marks. Do not tidy anything.
+      7. If the source of a text is not known, write a comment inside the
+         brick that says: source: TBC. Do not guess a source.
+      A text in another language gets lang="ru" (or the right code) on the p.
+
+      TYPEFACE
+      Text from a book stays in the serif (Jannon). Text caught on a
+      screen (an X post, a message, an app chat) goes in the mono:
+      add data-font="mono" to the p.
+        <p class="brick-copy" data-font="mono">A line from a post.</p>
+
+      CAPPING A TEXT
+      A text alone on its row would otherwise grow huge. Add data-max="40"
+      to its p to cap the font size at 40 pixels (any number works). The
+      same attribute also limits the line length to 60rem, so the text
+      keeps a readable measure and stays left-aligned.
+        <p class="brick-copy" data-max="40">A long text on its own row.</p>
+
+      ITALICS
+      A text shorter than 110 characters is set in italic automatically
+      (residue.js adds the class is-italic). To override, add an attribute
+      to the p with class brick-copy: data-italic="yes" forces italic,
+      data-italic="no" forces roman. Example:
+        <p class="brick-copy" data-italic="no">A short text kept in roman.</p>
+
+      ROWS
+      Avoid consecutive rows with the same number of bricks. The wall is
+      now 4 / 3 / 3 / 3: the lyric, the message, the Tangents badge and the
+      McMillan line; Taxi, St Anthony and Tsiolkas; the lamp, the Russian
+      line and Homosexuality; the swimmer, the starving-man line and the
+      Tangents linocut. Every image or video is 250px tall on
+      desktop and shares its row with text, except a text-only row
+      when needed. Rows may hold four or five bricks where they
+      fit; narrower text bricks are fine. When adding bricks, check
+      the rows by eye at 1024 to 1920 pixels and move the
+      wall-break elements to keep the counts varied. Bricks wrap on their own when their widths add up to more than the
+      row. To force a new row, put this between two bricks:
+        <div class="wall-break" aria-hidden="true"></div>
+      It does nothing visible and costs no extra space. Keep the
+      flex-basis values modest (text 160 to 220 pixels), so a row
+      still fits at 1024 pixels. A basis that is too large will wrap
+      the row instead of shrinking.
+
+      PATTERN: IMAGE (photo, glitched frame, gif)
+      Put the file in /images/residue/. Strip EXIF. Give the real width and
+      height of the file, so the brick knows its shape before it loads.
+      Leave alt empty if the picture is meant to say nothing.
+        <article class="brick brick-image" id="residue-N" data-source="Title, 1980" data-source-href="https://example.com/the-page">
+          <a class="brick-no" href="#residue-N">N</a>
+          <img src="/images/residue/NAME.jpg" width="1200" height="800" alt="" loading="lazy" decoding="async">
+        </article>
+
+      PATTERN: VIDEO (a muted loop in an image brick)
+      Same brick class as an image, so it keeps the 250px height and
+      natural width. Autoplay only works if the video is muted and has
+      playsinline. Put the real width and height of the file on the
+      video tag. Prefer mp4 (H.264). A webm source, if you have one,
+      goes first. If the clip has a soundtrack, add a button.brick-vol
+      after the video. Clicking the film or the button toggles mute.
+      The label reads "sound" when muted and "mute" when the sound is on.
+        <article class="brick brick-image" id="residue-N" data-source="Title, 1980" data-source-href="https://example.com/the-page">
+          <a class="brick-no" href="#residue-N">N</a>
+          <video autoplay muted loop playsinline preload="metadata" width="680" height="390" aria-label="">
+            <source src="/images/residue/NAME.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="brick-vol" aria-pressed="false" aria-label="Turn sound on">sound</button>
+        </article>
+
+      PATTERN: TEXT
+      The style attribute is optional. flex-basis is the width the brick
+      would like in a row, in pixels. Longer text wants more. If the
+      brick shares a row with an image, add the class brick-with-image
+      so its height matches the picture (250px on desktop).
+        <article class="brick brick-text brick-with-image" id="residue-N" style="flex-basis: 320px;" data-source="Author, The Book" data-source-href="https://example.com/the-page">
+          <a class="brick-no" href="#residue-N">N</a>
+          <p class="brick-copy">Text exactly as written.</p>
+        </article>
+
+      PATTERN: DRAWING
+      Inline SVG. One colour: strokes use currentColor, so it follows the
+      light and dark themes. No fill. Set a viewBox and nothing else
+      about size.
+        <article class="brick brick-drawing" id="residue-N" style="flex-basis: 240px;">
+          <a class="brick-no" href="#residue-N">N</a>
+          <svg viewBox="0 0 200 100" role="img" aria-label="" focusable="false">
+            <path d="M10 80 C60 10, 140 10, 190 80" />
+          </svg>
+        </article>
+
+      PATTERN: SOUND
+      Put the file in /images/residue/ (mp3 or m4a). Strip the tags. The
+      button plays and pauses it. The bars are decoration only.
+        <article class="brick brick-sound" id="residue-N" style="flex-basis: 260px;">
+          <a class="brick-no" href="#residue-N">N</a>
+          <button type="button" class="brick-play" aria-label="Play">
+            <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.2 2.4v11.2L13.6 8z"/></svg>
+            <svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.8 2.4h3v11.2h-3zM9.2 2.4h3v11.2h-3z"/></svg>
+          </button>
+          <svg class="brick-bars" viewBox="0 0 120 40" aria-hidden="true" focusable="false"><path d="M4 20v0M12 12v16M20 6v28M28 14v12M36 9v22M44 16v8M52 4v32M60 13v14M68 8v24M76 15v10M84 5v30M92 12v16M100 17v6M108 10v20M116 20v0"/></svg>
+          <audio preload="none" src="/images/residue/NAME.mp3"></audio>
+        </article>
+    -->
+    <div class="wall wide" id="wall">
+
+      <article class="brick brick-text brick-with-image" id="residue-19" style="flex-basis: 340px;">
+        <!-- source: a text message of test results, kept exactly as sent -->
+        <a class="brick-no" href="#residue-19">19</a>
+        <p class="brick-copy" data-font="mono" data-italic="no"><span class="brick-line">Today 14:59</span><span class="brick-line">Your syphilis test is negative.</span><span class="brick-line">Your throat Chlamydia test is negative.</span><span class="brick-line">Your throat gonorrhoea test is negative.</span><span class="brick-line">Your Rectal Chlamydia test is negative.</span><span class="brick-line">Your  Urine Chlamydia test is negative.</span><span class="brick-line">Your HIV test is negative.</span><span class="brick-line">Your Rectal gonorrhoea test is negative.</span><span class="brick-line">Your urine gonorrhoea test is negative.</span></p>
+      </article>
+
+      <article class="brick brick-image" id="residue-18" data-source="Henry Scott Tuke, Sleeping sailor, 1905" data-source-href="https://www.bonhams.com/auction/18783/lot/150/henry-scott-tuke-ra-rws-british-1858-1929-sleeping-sailor-unframed/">
+        <!-- source: Henry Scott Tuke, Sleeping Sailor, 1905, oil on canvas, private collection; Bonhams, 22 March 2011, lot 150. Image: Bonhams, public domain (Wikimedia Commons). -->
+        <a class="brick-no" href="#residue-18">18</a>
+        <img src="/images/residue/tuke-sleeping-sailor.jpg" width="900" height="1366" alt="A sailor in a pale green shirt and white trousers sleeps with his arms folded, slumped in the rigging high on a sailing ship, ropes and canvas around him and a glittering blue sea below, in a loosely brushed oil painting." loading="lazy" decoding="async">
+      </article>
+
+      <article class="brick brick-image" id="residue-17" data-source="Lightship Noord-Hinder, 1912, Nationaal Archief" data-source-href="https://www.nationaalarchief.nl/onderzoeken/fotocollectie/35429da7-37a0-a382-e063-6df0900a6686">
+        <!-- source: Nationaal Archief, collection Het Leven (Spaarnestad Photo), photographer unknown, 1912, rights-free. Archive description: "Lichtschip. Een matroos met pijp en de scheepskat aan boord van het lichtschip Noord-Hinder." -->
+        <a class="brick-no" href="#residue-17">17</a>
+        <img src="/images/residue/noord-hinder-sailor-kitten.jpg" width="1200" height="873" alt="A young sailor in a pompom beret, a pipe in his mouth, smiles to the side while a tabby kitten sits on his shoulder aboard a lightship, in a black-and-white photograph with red retouching marks." loading="lazy" decoding="async">
+      </article>
+
+      <article class="brick brick-image" id="residue-16" data-source="The Gay Alternative, № 8, 1974" data-source-href="https://www.jstor.org/stable/community.28037158">
+        <!-- source: The Gay Alternative, issue 8, 1974, p. 17, beside the film review of A Very Natural Thing (Reveal Digital, Independent Voices, JSTOR, CC BY-NC) -->
+        <a class="brick-no" href="#residue-16">16</a>
+        <img src="/images/residue/gay-alternative-beach.jpg" width="1200" height="955" alt="Two young men in the surf, one propped on his arms and laughing, the other seen from behind, in a grainy printed photograph with a thin frame." loading="lazy" decoding="async">
+      </article>
+
+      <article class="brick brick-text brick-with-image" id="residue-15" style="flex-basis: 180px;">
+        <!-- source: my own word, kept lower case -->
+        <a class="brick-no" href="#residue-15">15</a>
+        <p class="brick-copy" lang="en">ataraxia</p>
+      </article>
+
+      <article class="brick brick-text brick-with-image" id="residue-14" style="flex-basis: 380px;">
+        <!-- source: a received message exchange, Polish-style dialogue dashes -->
+        <a class="brick-no" href="#residue-14">14</a>
+        <p class="brick-copy" data-font="mono" data-italic="no"><span class="brick-line">— Have you been fucked already today?</span><span class="brick-line">— I was fucked on lunchtime. 😛</span><span class="brick-line">— I ain’t into stirring porridge 🤣</span></p>
+      </article>
+
+      <article class="brick brick-text brick-with-image" id="residue-12" style="flex-basis: 180px;" data-source="Therapie TAXI, “Coma idyllique”">
+        <!-- source: Therapie TAXI, “Coma idyllique” -->
+        <a class="brick-no" href="#residue-12">12</a>
+        <p class="brick-copy" lang="fr">J’veux m’envoyer en l’air</p>
+      </article>
+
+      <article class="brick brick-text brick-with-image" id="residue-11" style="flex-basis: 200px;">
+        <!-- source: a received message -->
+        <a class="brick-no" href="#residue-11">11</a>
+        <p class="brick-copy" data-font="mono" data-italic="no">Can you send someone to fuck me?</p>
+      </article>
+
+      <article class="brick brick-image" id="residue-10" data-source="Tangents, December 1966" data-source-href="https://www.jstor.org/stable/community.28045543">
+        <!-- source: Tangents, vol. 2 no. 3, December 1966 (Reveal Digital, Independent Voices, JSTOR, CC BY-NC 4.0) -->
+        <a class="brick-no" href="#residue-10">10</a>
+        <img src="/images/residue/phallic.jpg" width="481" height="481" alt="A green pin badge that reads: phallic symbols arise." loading="lazy" decoding="async">
+      </article>
+
+      <article class="brick brick-text brick-with-image" id="residue-9" style="flex-basis: 180px;" data-source="Andrew McMillan, Physical" data-source-href="https://www.penguin.co.uk/books/430141/physical-by-andrew-mcmillan/9780224102131">
+        <!-- source: Andrew McMillan, Physical (Jonathan Cape), Kindle edition -->
+        <a class="brick-no" href="#residue-9">9</a>
+        <p class="brick-copy">how much of fighting is the need to touch another man?</p>
+      </article>
+
+      <div class="wall-break" aria-hidden="true"></div>
+
+      <article class="brick brick-image" id="residue-8" data-source="Taxi zum Klo, 1980" data-source-href="https://player.peccadillo.film/film/taxi-zum-klo/">
+        <!-- source: Taxi zum Klo (1980), dir. Frank Ripploh -->
+        <a class="brick-no" href="#residue-8">8</a>
+        <video autoplay muted loop playsinline preload="metadata" width="680" height="390" aria-label="A man in a leather jacket writes in a notebook in a tiled stall, then reaches toward a penis coming through a hole in the wall.">
+          <source src="/images/residue/taxi.mp4" type="video/mp4">
+        </video>
+        <button type="button" class="brick-vol" aria-pressed="false" aria-label="Turn sound on">sound</button>
+      </article>
+
+      <article class="brick brick-text brick-with-image" id="residue-5" style="flex-basis: 180px;" data-source="Mary Renault, The Charioteer" data-source-href="https://www.virago.co.uk/titles/mary-renault/the-charioteer/9781844089505/">
+        <!-- source: Mary Renault, The Charioteer (Virago Modern Classics), p. 380 (Kindle) -->
+        <a class="brick-no" href="#residue-5">5</a>
+        <p class="brick-copy">‘You know, even St Anthony practised his austerities in the desert. His temptations came to him in dreams, and he just told them to go to hell. You can do that with a dream; it hasn’t any feelings.’</p>
+      </article>
+
+      <article class="brick brick-text brick-with-image" id="residue-6" style="flex-basis: 200px;" data-source="Christos Tsiolkas, The In-Between" data-source-href="https://atlantic-books.co.uk/book/the-in-between/">
+        <!-- source: Christos Tsiolkas, The In-Between, p. 36 (Kindle) -->
+        <a class="brick-no" href="#residue-6">6</a>
+        <p class="brick-copy">You will not live your life anymore in silences and evasions. You must never do that to yourself again.</p>
+      </article>
+
+      <div class="wall-break" aria-hidden="true"></div>
+
+      <article class="brick brick-image" id="residue-7">
+        <a class="brick-no" href="#residue-7">7</a>
+        <img src="/images/residue/light.jpg" width="500" height="500" alt="A pale green glass lamp with a scalloped shade, lit, and a plant behind it." loading="lazy" decoding="async">
+      </article>
+
+      <article class="brick brick-text brick-with-image" id="residue-4" style="flex-basis: 180px;" data-source="@soloshsh" data-source-href="https://x.com/soloshsh/status/2129547891018535314">
+        <!-- source: @soloshsh on X, https://x.com/soloshsh/status/2129547891018535314 -->
+        <a class="brick-no" href="#residue-4">4</a>
+        <p class="brick-copy" lang="ru" data-font="mono">какой смысл жалеть о чем-то даже прошлой секунды не существует вчерашнего дня и подавно</p>
+      </article>
+
+      <article class="brick brick-text brick-with-image" id="residue-3" style="flex-basis: 200px;" data-source="d’Alancaisez &amp; Naaman, Inversion" data-source-href="https://verdur.in/publication/inversion/">
+        <!-- source: Pierre d’Alancaisez and Amir Naaman, Inversion: Gay Life After the Homosexual, p. 11 (Kindle) -->
+        <a class="brick-no" href="#residue-3">3</a>
+        <p class="brick-copy" data-max="40">Homosexuality is in crisis because, having turned all art and culture gay, it has lost the friction that once sustained it.</p>
+      </article>
+
+      <div class="wall-break" aria-hidden="true"></div>
+
+      <article class="brick brick-image" id="residue-1" data-source="Saint-Narcisse, 2020" data-source-href="https://player.peccadillo.film/film/saint-narcisse/">
+        <!-- source: Saint-Narcisse (2020), dir. Bruce LaBruce -->
+        <a class="brick-no" href="#residue-1">1</a>
+        <video autoplay muted loop playsinline preload="metadata" width="730" height="390" aria-label="A man swimming, glitched. The caption in the picture reads: dreamy, trashy, homoerotic saturday night.">
+          <source src="/images/residue/swim.mp4" type="video/mp4">
+        </video>
+      </article>
+
+      <article class="brick brick-text brick-with-image" id="residue-2" style="flex-basis: 160px;" data-source="Mary Renault, The Charioteer" data-source-href="https://www.virago.co.uk/titles/mary-renault/the-charioteer/9781844089505/">
+        <!-- source: Mary Renault, The Charioteer (Virago Modern Classics), p. 379 (Kindle) -->
+        <a class="brick-no" href="#residue-2">2</a>
+        <p class="brick-copy" data-italic="no">A starving man won’t notice a dirty plate.</p>
+      </article>
+
+      <article class="brick brick-image" id="residue-13" data-source="Tangents, October 1965" data-source-href="https://www.jstor.org/stable/community.28045529">
+        <!-- source: Tangents, vol. 1 no. 1, October 1965 (Reveal Digital, Independent Voices, JSTOR, CC BY-NC 4.0). Cover design Kimsley Associates; print artist unknown. -->
+        <a class="brick-no" href="#residue-13">13</a>
+        <img src="/images/residue/tangents-linocut.jpg" width="578" height="800" alt="A blue linocut-style print of a nude man standing in a rounded frame, with curling flame or leaf shapes around him, on a cream ground." loading="lazy" decoding="async">
+      </article>
+    </div>
+  </main>
+  <hr>
+  <footer class="site-footer">
+    <p><a href="/">loadmeup.now</a> · <a href="/feed.xml">RSS</a></p>
+    <p class="imprint">&copy; 2026 Adam Quire. The filth is mine; the code is MIT.</p>
+  </footer>
+  </div>
+</body>
+</html>

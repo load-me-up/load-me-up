@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="format-detection" content="email=no, telephone=no, address=no">
+  <meta name="author" content="Adam Quire">
+  <meta name="rating" content="adult">
+  <title>shoes off</title>
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F2F1EC">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var saved = null;
+      try {
+        saved = sessionStorage.getItem("theme");
+      } catch (err) {}
+      var systemDark = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches;
+      var dark = saved === "dark" || (saved !== "light" && systemDark);
+      if (dark) {
+        root.setAttribute("data-theme", "dark");
+      } else {
+        root.removeAttribute("data-theme");
+      }
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) {
+        meta.setAttribute("content", dark ? "#111A2E" : "#F2F1EC");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/style.css?v=81">
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+  <link rel="alternate" type="application/rss+xml" title="loadmeup" href="/feed.xml">
+  <script src="/theme.js?v=3"></script>
+  <script src="/glitch.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div class="site-frame">
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Sections">
+      <ul>
+        <li><a href="/">hosting</a></li>
+        <li><a href="/encounters/" aria-current="page">encounters</a></li>
+        <li><a href="/trials/">trials</a></li>
+        <li><a href="/residue/">residue</a></li>
+        <li><a href="/cleanup.html">cleanup</a></li>
+      </ul>
+    </nav>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode"><span class="toggle-moon" aria-hidden="true">&#9790;&#65038;</span><span class="toggle-sun" aria-hidden="true">&#9788;&#65038;</span></button>
+    <p class="masthead"><a href="/" aria-label="loadmeup"><span class="load">load</span><span class="meup">meup</span><span class="strapline">Adam Quire</span></a></p>
+  </header>
+  <hr>
+  <main id="content">
+    <article>
+      <header>
+        <h1>shoes off</h1>
+      </header>
+      <div class="poem">
+<span class="line">I used to ask their names.</span>
+<span class="line">Cocks don’t need names.</span>
+<span class="line">They come, in their work clothes,</span>
+<span class="line">sometimes with a toolbox.</span>
+<span class="line">They’re kind, mostly. A smile. No introduction.</span>
+<span class="line">They all take shoes off. Nice of them.</span>
+<span class="line">One left his phone.</span>
+
+<span class="line">Hall, living room, sometimes we go upstairs.</span>
+<span class="line">One, two, three. Four shirts on the floor.</span>
+<span class="line">15 minutes, 30, 60…</span>
+<span class="line"><span class="aq-load">Loads</span>.</span>
+
+<span class="line">No name on the sofa, no name on the pillow,</span>
+<span class="line">no phone number, no note,</span>
+<span class="line">no one to forget,</span>
+<span class="line">except the ones I can’t.</span>
+      </div>
+      <figure class="plate poem-plate">
+        <div class="plate-field">
+          <video src="/images/encounters/nonames.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+          <figcaption>
+          <span class="plate-caption">Getting fucked<span class="stop">.</span></span>
+          <time class="plate-sign tag" datetime="2026-11-16">16-XI-2026</time>
+        </figcaption>
+        </div>
+      </figure>
+    </article>
+  </main>
+  <hr>
+  <footer class="site-footer">
+    <p><a href="/">loadmeup.now</a> · <a href="/feed.xml">RSS</a></p>
+    <p class="imprint">&copy; 2026 Adam Quire. The filth is mine; the code is MIT.</p>
+  </footer>
+  </div>
+</body>
+</html>

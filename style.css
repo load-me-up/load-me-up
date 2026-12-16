@@ -1,0 +1,2654 @@
+/*
+  loadmeup
+  Shared stylesheet. One file, no build step.
+
+  Restyle the site from the custom properties below.
+  The warm neutrals are declared once, in :root, as six values:
+
+  --cream      #F2F1EC  light paper
+  --soot       #141414  light ink, a near-black
+  --ink-blue   #1C2B4D  light-mode text, a dark blue ink
+  --ink-grey   #5D6478  light-mode secondary text, a blue-grey
+  --midnight   #111A2E  dark-mode paper, a midnight blue
+  --mist       #9AA1B3  dark-mode secondary text, a pale blue-grey
+  --stone      #6E6A60  light secondary text
+  --charcoal   #0B0B0B  dark paper
+  --bone       #E9E7E1  dark ink, a dimmed cream
+  --ash        #9A958A  dark secondary text
+
+  The page uses these through three roles, which switch with the theme:
+
+  --paper  the page background
+  --ink    body text and links
+  --grey   quiet secondary text: dates and the footer
+
+  Red is #D0403A for .aq-load and the section <hr> bars.
+  Full stops inherit ink. Nothing else is a colour.
+
+  --font-body         the reading face, then the fallbacks
+  --measure           the text column, about 60 characters
+  --leading           line height for prose
+  --size-body         body size, fluid
+  --size-title        title size, fluid
+  --frame-max         the centred site frame
+  --frame-pad         frame side padding
+  --space-page        outer margin (phones; vertical footer pad)
+  --space-paragraph   gap between paragraphs
+  --space-section     gap before a sign-off or a room
+  --poem-stanza-gap   poem stanza gap; plate grid gaps derive from it
+
+  An inline script in the head sets the theme before this
+  file is applied. It follows the visitor's system: light,
+  unless the system is dark. The toggle lasts for the
+  visit. The light values below are the fallback when that
+  script does not run.
+
+  .aq-load and the section <hr> bars are #D0403A in both
+  themes. Plate fields: light mode is a charcoal field
+  (--charcoal) with bone caption and date (--bone); dark
+  mode inverts to cream (--cream) with soot text (--soot),
+  like the business card.
+*/
+
+:root {
+  --cream: #F2F1EC;
+  --soot: #141414;
+  --ink-blue: #1C2B4D;
+  --ink-grey: #5D6478;
+  --midnight: #111A2E;
+  --mist: #9AA1B3;
+  --stone: #6E6A60;
+  --charcoal: #0B0B0B;
+  --bone: #E9E7E1;
+  --ash: #9A958A;
+
+  --paper: var(--cream);
+  --ink: var(--ink-blue);
+  --grey: var(--ink-grey);
+
+  color-scheme: light;
+  background: var(--paper);
+  color: var(--ink);
+
+  /*
+    Four families.
+
+    --font-body     Jannon Text. Running text, the nav, the
+                    footer, the "Adam Quire" strapline, and
+                    the frontispiece intro.
+    --font-antiqua  Jannon Antiqua. The wordmark and headings.
+    --font-sans     Jannon Sans Book. Kept loaded; unused
+                    after the content note was folded in.
+                    Nowhere else.
+    --font-mono     Basier Square Mono. Poem text, poem
+                    titles, the contents list, the end mark,
+                    Evidence captions, dates and numbers
+                    (.tag and time), and the frontispiece
+                    enter link.
+    --font-symbol   The moon and the sun, drawn as text.
+
+    Charter, Iowan Old Style and Georgia stand in for the
+    serifs. system-ui stands in for the sans. ui-monospace,
+    Menlo and Consolas stand in for the mono. The spelling
+    of each family name matches the @font-face rules,
+    including the space and the capitals.
+  */
+  --font-body: "Jannon Text", Charter, "Iowan Old Style", Georgia, serif;
+  --font-antiqua: "Jannon Antiqua", Charter, "Iowan Old Style", Georgia, serif;
+  --font-sans: "Jannon Sans", system-ui, sans-serif;
+  --font-mono: "Basier Square Mono", ui-monospace, Menlo, Consolas, monospace;
+  --font-symbol: "Segoe UI Symbol", "Apple Symbols", "Noto Sans Symbols 2", "Noto Sans Symbols2", "DejaVu Sans", serif;
+
+  /*
+    x-height ratio for font-size-adjust: Jannon Text
+    sxHeight / unitsPerEm = 458 / 1000. Applied to Jannon
+    prose and every Basier Square Mono face so both share
+    the same x-height at the same font-size. (Basier's
+    OS/2 sxHeight was corrected to its glyph x-height,
+    1047 / 2048 ≈ 0.511, so the adjust can scale it.)
+  */
+  --font-x-height: 0.458;
+
+  font-synthesis: none;
+
+  --measure: 60ch;
+  --leading: 1.7;
+  --size-body: clamp(1.15rem, 1rem + 0.6vw, 1.4rem);
+  --size-title: clamp(2rem, 1.35rem + 2vw, 2.75rem);
+  --frame-max: 1200px;
+  --frame-pad: clamp(1.25rem, 5vw, 3rem);
+  --space-page: clamp(2rem, 7vw, 4.5rem);
+  --space-paragraph: 1.15em;
+  --space-section: 2.75rem;
+  --poem-stanza-gap: 1.55em;
+}
+
+:root[data-theme="dark"] {
+  --paper: var(--midnight);
+  --ink: var(--bone);
+  --grey: var(--mist);
+
+  color-scheme: dark;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/*
+  Font files.
+
+  All of these are WOFF, format("woff"). Text, Antiqua and
+  Sans use font-display: swap.
+
+  Jannon Text, the reading face:
+
+    /fonts/JannonText.woff              weight 400, normal
+    /fonts/JannonText-Italic.woff       weight 400, italic
+    /fonts/JannonText-Medium.woff       weight 500, normal
+    /fonts/JannonText-MediumItalic.woff weight 500, italic
+    /fonts/JannonText-Bold.woff         weight 700, normal
+    /fonts/JannonText-BoldItalic.woff   weight 700, italic
+
+  Running text is 400. Strong is 700, and bold italic is
+  the real Bold Italic file. The medium files are declared
+  so the family is complete. Nothing on the page asks for
+  weight 500.
+
+  Jannon Antiqua, the display face. Only 400, and 400 italic:
+
+    /fonts/JannonAntiquaPro.woff
+    /fonts/JannonAntiquaPro-Italic.woff
+
+  The wordmark and every heading use it. .smallcaps uses
+  its real small caps (smcp and c2sc).
+
+  Jannon Sans Book (kept loaded; unused):
+
+    /fonts/JannonSans-Book.woff
+    /fonts/JannonSans-BookItalic.woff
+
+  font-synthesis is none, so a missing weight or style is
+  never faked.
+*/
+
+@font-face {
+  font-family: "Jannon Text";
+  src: url("/fonts/JannonText.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Jannon Text";
+  src: url("/fonts/JannonText-Italic.woff") format("woff");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Jannon Text";
+  src: url("/fonts/JannonText-Medium.woff") format("woff");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Jannon Text";
+  src: url("/fonts/JannonText-MediumItalic.woff") format("woff");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Jannon Text";
+  src: url("/fonts/JannonText-Bold.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Jannon Text";
+  src: url("/fonts/JannonText-BoldItalic.woff") format("woff");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Jannon Antiqua";
+  src: url("/fonts/JannonAntiquaPro.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Jannon Antiqua";
+  src: url("/fonts/JannonAntiquaPro-Italic.woff") format("woff");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Jannon Sans";
+  src: url("/fonts/JannonSans-Book.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Jannon Sans";
+  src: url("/fonts/JannonSans-BookItalic.woff") format("woff");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Basier Square Mono";
+  src: url("/fonts/basiersquaremono-regular-webfont.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Basier Square Mono";
+  src: url("/fonts/basiersquaremono-regularitalic-webfont.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+/*
+  OpenType features.
+
+  Two ways to turn a feature on:
+
+  1. font-variant (and font-kerning). This is the one to use.
+     It says what you want in plain language, and it composes:
+     a span can add a ligature without wiping the figure style.
+  2. font-feature-settings. The same switch, by the four-letter
+     tag the font uses. Reach for it when there is no
+     font-variant name, or when you want the tag written out
+     so you can see it. Tags used here:
+
+       kern  kerning
+       liga  common ligatures
+       hlig  historical ligatures
+       dlig  discretionary ligatures
+       onum  old-style figures
+       pnum  proportional figures
+       lnum  lining figures
+       tnum  tabular figures
+       smcp  small caps
+       c2sc  small caps for capitals as well
+
+  Caution. font-feature-settings replaces the whole list it
+  inherits. It does not add one tag. Any rule that sets it
+  repeats the tags it still wants, usually kern and liga,
+  plus the figure style.
+
+  Running text turns on kerning, common ligatures, and
+  old-style proportional figures. Nav and footer use lining
+  figures. Dates use lining tabular figures, so the digits
+  match in width and do not drop to old-style.
+
+  .dlig adds discretionary and historical ligatures, and
+  keeps the common ligatures and the old-style figures.
+  It stays on Jannon Text.
+
+  .smallcaps is Jannon Antiqua, with smcp and c2sc. These
+  faces have no swash, so there is no .swash. There is no
+  .ss01 either.
+*/
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--grey) 35%, transparent);
+  color: var(--ink);
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: transparent;
+  color: inherit;
+  font-family: var(--font-body);
+  font-size: var(--size-body);
+  font-size-adjust: var(--font-x-height);
+  font-weight: 400;
+  font-style: normal;
+  line-height: var(--leading);
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+  font-variant-numeric: oldstyle-nums proportional-nums;
+  font-feature-settings: "kern" 1, "liga" 1, "onum" 1, "pnum" 1;
+  text-rendering: optimizeLegibility;
+}
+
+/*
+  Mono tags. Quiet labels for dates and numbers: every
+  <time>, Evidence № counts in .tag, and any other count
+  that needs the same look. Grey, not italic.
+*/
+.tag,
+time {
+  font-family: var(--font-mono);
+  font-size-adjust: var(--font-x-height);
+  font-weight: 400;
+  font-style: normal;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--grey);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "kern" 1, "tnum" 1;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--frame-pad);
+  top: 0;
+  padding: 0.4rem 0.6rem;
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+  transform: translateY(-120%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/*
+  Body links. Ink text, a hairline dotted grey underline
+  at reduced opacity. Hover makes it solid and ink.
+  The nav, masthead and footer override it.
+*/
+a:any-link {
+  color: var(--ink);
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: color-mix(in srgb, var(--grey) 50%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+a:visited {
+  color: var(--ink);
+}
+
+a:hover,
+a:focus-visible {
+  text-decoration-style: solid;
+  text-decoration-color: var(--ink);
+}
+
+/* No envelope, no generated icon, on a mailto. */
+a[href^="mailto:"]::before,
+a[href^="mailto:"]::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+}
+
+/*
+  Site frame. Header, main and footer share one centred
+  shell: max 1200px, fluid side padding. Below ~760px the
+  frame fills the viewport (padding only; no max-width bind).
+*/
+.site-frame {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--frame-max);
+  margin-inline: auto;
+  padding-inline: var(--frame-pad);
+}
+
+@media (max-width: 759px) {
+  .site-frame {
+    max-width: none;
+  }
+}
+
+/* Header and footer span the frame edge to edge. */
+.site-header,
+.site-footer {
+  width: 100%;
+  margin-inline: 0;
+}
+
+/*
+  Main spans the frame. Direct children sit in the 60ch
+  text column, flush left with the logo. .wide breaks out
+  to the full frame width.
+*/
+main {
+  width: 100%;
+  margin-inline: 0;
+}
+
+main > :not(.wide) {
+  max-width: var(--measure);
+}
+
+/*
+  .wide keeps its left edge on the logo and red bars, but runs
+  out past the frame towards the right edge of the browser,
+  stopping one frame-pad short of it (the same margin as the
+  left on a narrow screen), with no cap. The frame itself (header, text column)
+  stays centred. body has overflow-x: clip, so 100vw never
+  adds a sideways scroll.
+*/
+.wide {
+  width: calc(100% + (100vw - min(100vw, var(--frame-max))) / 2);
+  max-width: none;
+}
+
+/*
+  Header. Nav strip at the top (right) with the theme
+  toggle beside it, then the wordmark left — both on the
+  frame edges. Red <hr> section bars sit outside the
+  header, between it and main / main and footer.
+
+  Grid keeps the toggle a header sibling (not a nav list
+  item) so phones can park it on the masthead row without
+  changing desktop layout.
+*/
+.site-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "nav toggle"
+    "masthead masthead";
+  align-items: center;
+  /* 1.75x the nav text size — same gap the list used when the toggle lived in it. */
+  column-gap: calc(1.75 * clamp(1.05rem, 0.95rem + 0.4vw, 1.25rem));
+  padding-top: clamp(0.85rem, 2.5vw, 1.25rem);
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+
+/*
+  Top strip. Links flush right; the theme toggle sits in
+  the neighbouring grid cell. No rule under the strip —
+  the red <hr> below the logo is the section divider.
+*/
+.site-nav {
+  grid-area: nav;
+  min-width: 0;
+  margin: 0;
+  font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.25rem);
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+  font-variant-numeric: lining-nums proportional-nums;
+  font-feature-settings: "kern" 1, "liga" 1, "lnum" 1, "pnum" 1;
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+  align-items: center;
+  column-gap: 1.75em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav li {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.site-nav a,
+.site-nav a:visited,
+.site-footer a,
+.site-footer a:visited {
+  color: var(--ink);
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible,
+.site-footer a:hover,
+.site-footer a:focus-visible {
+  text-decoration: underline;
+  text-decoration-style: solid;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--ink);
+  text-underline-offset: 0.22em;
+}
+
+/*
+  The current word stays at normal weight: bold would widen it
+  and push the others along.
+*/
+.site-nav a[aria-current="page"] {
+  text-decoration: none;
+}
+
+/*
+  Theme toggle. Header grid cell beside the nav on wide
+  screens (gap matches the old list column-gap). The glyph
+  scales with the nav (~1.8x); the 44x44 tap target comes
+  from the box, not a bigger icon.
+*/
+.theme-toggle {
+  grid-area: toggle;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: end;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-family: var(--font-symbol);
+  /* 1.8x the nav text size (toggle is no longer inside .site-nav). */
+  font-size: calc(1.8 * clamp(1.05rem, 0.95rem + 0.4vw, 1.25rem));
+  font-weight: 400;
+  font-style: normal;
+  font-variant-emoji: text;
+  font-variant-numeric: normal;
+  font-feature-settings: normal;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.theme-toggle .toggle-moon,
+.theme-toggle .toggle-sun {
+  display: block;
+  font-size: 1em;
+  line-height: 1;
+}
+
+.theme-toggle .toggle-sun {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .toggle-moon {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .toggle-sun {
+  display: block;
+}
+
+/*
+  The wordmark. Close under the nav, left aligned. Space
+  below to the red bar stays as set on desktop / phone.
+*/
+.masthead {
+  grid-area: masthead;
+  margin: 1.25rem 0 1.5rem;
+  font-family: var(--font-antiqua);
+  font-size: clamp(2.775rem, 1.95rem + 2.4vw, 3.6rem);
+  font-size-adjust: none;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  text-transform: none;
+}
+
+.masthead a,
+.masthead a:link,
+.masthead a:visited,
+.masthead a:hover,
+.masthead a:focus,
+.masthead a:focus-visible,
+.masthead a:active,
+.masthead a * {
+  text-decoration: none;
+  background-image: none;
+  border-bottom: 0;
+  box-shadow: none;
+}
+
+.masthead a,
+.masthead a:visited {
+  color: var(--ink);
+  transition: opacity 0.15s ease;
+}
+
+.masthead a:hover {
+  opacity: 0.8;
+}
+
+.masthead a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.strapline {
+  display: block;
+  margin: 0.2rem 0 0;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-style: normal;
+  font-size: 0.95rem;
+  line-height: var(--leading);
+  letter-spacing: normal;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+/*
+  Wide screens. "load" over "meup", left aligned. "Adam Quire"
+  is the third line, under "me", with a small gap below the
+  baseline and clear of the "p".
+*/
+@media (min-width: 600px) {
+  .masthead {
+    margin: 1.75rem 0 2rem;
+    line-height: 0.52;
+  }
+
+  .masthead a {
+    display: inline-grid;
+    grid-template-columns: max-content;
+    width: max-content;
+    line-height: 0.52;
+    align-items: baseline;
+  }
+
+  .masthead .load,
+  .masthead .meup {
+    letter-spacing: 0;
+    margin: 0;
+    line-height: 0.52;
+    text-align: left;
+  }
+
+  .masthead .load {
+    grid-area: 1 / 1;
+    justify-self: start;
+    align-self: baseline;
+  }
+
+  .masthead .meup {
+    grid-area: 2 / 1;
+    justify-self: start;
+  }
+
+  .masthead .strapline {
+    grid-area: 3 / 1;
+    justify-self: start;
+    align-self: start;
+    margin: 0.15rem 0 0;
+    line-height: 1;
+    min-width: 0;
+  }
+}
+
+/*
+  Phones. Links take the full width and may wrap; the theme
+  toggle leaves the nav row and sits at the top-right of the
+  masthead, level with the wordmark. Wordmark clearance under
+  the nav is the header row-gap.
+*/
+@media (max-width: 599px) {
+  .site-header {
+    grid-template-columns: minmax(0, 1fr) 44px;
+    grid-template-areas:
+      "nav nav"
+      "masthead toggle";
+    align-items: start;
+    column-gap: 0.75rem;
+    row-gap: 1.25rem;
+  }
+
+  .site-nav ul {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-items: center;
+    column-gap: 1em;
+    row-gap: 0.4em;
+  }
+
+  .theme-toggle {
+    align-self: start;
+    margin-top: calc((2.775rem - 44px) / 2);
+  }
+
+  .masthead {
+    margin: 0 0 1.5rem;
+    min-width: 0;
+  }
+
+  .masthead a {
+    display: block;
+    width: max-content;
+    max-width: 100%;
+  }
+
+  /*
+    "Adam Quire" tucks up under "loa" with the same small gap
+    used under "meup" on a wide screen.
+  */
+  .masthead .strapline {
+    margin-top: -0.45rem;
+    margin-bottom: 0;
+    line-height: 1;
+  }
+}
+
+main {
+  padding-bottom: 0.5rem;
+}
+
+article {
+  hyphens: auto;
+  hyphenate-limit-chars: 6 3 3;
+  text-wrap: pretty;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-antiqua);
+  font-weight: 400;
+  font-style: normal;
+  font-size-adjust: none;
+}
+
+h1:not(.masthead) {
+  margin: 0 0 1rem;
+  font-size: var(--size-title);
+  letter-spacing: 0;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+/*
+  Poem page titles. Same mono face and body size as .poem
+  (quiet lowercase, no uppercase transform). Space below
+  the title is twice the stanza gap. font-size-adjust
+  inherits from body so Basier matches Jannon's x-height.
+*/
+article h1:not(.masthead) {
+  margin: 0 0 calc(2 * var(--poem-stanza-gap, 1.55em));
+  font-family: var(--font-mono);
+  font-size: var(--size-body);
+  font-size-adjust: var(--font-x-height);
+  font-weight: 400;
+  font-style: normal;
+  font-variant-caps: normal;
+  font-synthesis: none;
+  line-height: 1.55;
+  letter-spacing: 0;
+  text-transform: none;
+  text-wrap: wrap;
+  color: inherit;
+}
+
+.intro {
+  margin: 0 0 2rem;
+}
+
+.intro .stop {
+  color: inherit;
+}
+
+.frontispiece {
+  padding-bottom: 1rem;
+  /*
+    Prose size on the section so 60ch (and 1em on the
+    dedication) match the intros. The measure sits here
+    so italic dedication and roman enter share one width.
+  */
+  font-size: var(--size-body);
+  max-width: var(--measure);
+  width: 100%;
+}
+
+main.frontispiece > :not(.visually-hidden) {
+  max-width: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/*
+  Home, cleanup and the encounters intro. Reading size is
+  --size-body sitewide; these keep a slightly tighter leading.
+*/
+.frontispiece .intro,
+main.prose > p {
+  line-height: 1.5;
+}
+
+.frontispiece .intro {
+  margin-top: 2.75rem;
+  margin-left: 0;
+  margin-right: 0;
+  margin-bottom: 0;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-style: normal;
+  text-align: left;
+  text-wrap: pretty;
+}
+
+.frontispiece .intro + .intro {
+  margin-top: 1em;
+}
+
+/* Clip x-overflow so the enter-link jolt cannot scroll the page. */
+@media (max-width: 599px) {
+  .frontispiece {
+    overflow-x: clip;
+  }
+}
+
+/*
+  Frontispiece enter. Same mono + glitch as Encounters
+  title links; right with the text column, not the frame.
+  The enter block shares --size-body so its 60ch matches
+  the intros. Class toggle only — no duplicated text for
+  screen readers.
+*/
+.enter {
+  margin: 2.25rem 0 0;
+  text-align: right;
+  font-weight: 400;
+  font-style: normal;
+  font-size: var(--size-body);
+  line-height: 1.5;
+}
+
+@media (min-width: 600px) {
+  .frontispiece .intro {
+    margin-top: 3.5rem;
+  }
+}
+
+p {
+  margin: 0 0 var(--space-paragraph);
+}
+
+em {
+  font-style: italic;
+}
+
+strong {
+  font-weight: 700;
+}
+
+blockquote {
+  margin: var(--space-section) 0;
+  padding: 0.1rem 0 0.1rem 1.2rem;
+  border-left: 2px solid color-mix(in srgb, var(--grey) 40%, transparent);
+  font-style: italic;
+  line-height: 1.5;
+}
+
+blockquote p {
+  margin: 0;
+}
+
+/*
+  Section dividers. Two plain <hr>s: after the header and
+  before the footer. Short thick red bar, flush with the
+  text column / logo left edge, square ends. Poem stanza
+  gaps use .dinkus, not hr — so this rule can stay on hr.
+*/
+hr {
+  border: 0;
+  width: 2.5rem;
+  height: 6px;
+  background: #D0403A;
+  margin: 3rem 0;
+  margin-left: 0;
+  border-radius: 0;
+}
+
+@media (max-width: 599px) {
+  hr {
+    margin: 2.5rem 0;
+    margin-left: 0;
+  }
+}
+
+/*
+  Poem pages. Same font-size as body Jannon; Basier picks
+  up --font-x-height from body so the x-heights match.
+  --poem-stanza-gap is redeclared so its em tracks the poem
+  face (title gap = 2×, stanza gaps scale with the type).
+  Evidence plates keep the root gap.
+*/
+article:has(> .poem) {
+  --poem-stanza-gap: 1.55em;
+}
+
+/*
+  Poem. One line per line in the file. A blank line between
+  stanzas is the stanza gap, because white-space: pre-line
+  keeps line breaks and still wraps a long line on a phone.
+  Start the first line immediately after the opening tag,
+  or the break after that tag becomes a blank line.
+*/
+.poem {
+  margin: 0 0 var(--space-paragraph);
+  font-family: var(--font-mono);
+  font-size: var(--size-body);
+  font-size-adjust: var(--font-x-height);
+  line-height: 1.55;
+  white-space: pre-line;
+  hyphens: manual;
+  text-wrap: wrap;
+  font-variant-numeric: normal;
+}
+
+/*
+  Poem lines are marked up as block spans so wrap can take a
+  hanging indent. Blank newlines between groups stay stanza
+  gaps (glitch.js splits on them; .aq-stanza margins keep the
+  space). white-space goes normal once lines are present so
+  the newlines between spans don’t add extra blank rows.
+  Hanging indent shows on phones when a long line wraps;
+  on wide screens lines stay on one row.
+*/
+.poem .line {
+  display: block;
+  padding-left: 1.5em;
+  text-indent: -1.5em;
+  text-wrap: wrap;
+}
+
+.poem:has(.line) {
+  white-space: normal;
+}
+
+@media (max-width: 599px) {
+  .poem,
+  article h1:not(.masthead) {
+    letter-spacing: -0.03em;
+  }
+}
+
+/*
+  Desktop / tablet: no poem-line wrap. Widen the poem column
+  just enough past the reading measure so the longest lines
+  fit, flush left in the frame.
+*/
+@media (min-width: 600px) {
+  main > article:has(> .poem) {
+    max-width: min(100%, max(var(--measure), 42rem));
+  }
+}
+
+.poem em,
+.poem i {
+  font-family: inherit;
+  font-style: italic;
+}
+
+.aq-load {
+  color: #D0403A;
+  font-style: normal;
+}
+
+.aq-glitch .aq-load {
+  color: #D0403A;
+}
+
+.dinkus {
+  margin: var(--space-section) 0;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size-adjust: var(--font-x-height);
+  letter-spacing: 0.25em;
+  padding-left: 0.25em;
+  color: var(--grey);
+}
+
+.pieces {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pieces li {
+  margin: 0 0 1.15rem;
+}
+
+.pieces a {
+  font-family: var(--font-antiqua);
+  font-size-adjust: none;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.pieces time {
+  display: block;
+  margin-top: 0.15rem;
+}
+
+/*
+  Encounters. A year in a small grey mono tag, then each
+  essay: the title, one italic line, the date. A hairline
+  between entries. The pieces above stay as they are for a
+  list that has not been grouped.
+*/
+.year {
+  margin: 2.75rem 0 0;
+}
+
+.year:first-of-type {
+  margin-top: 0;
+}
+
+.year h2 {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-mono);
+  font-size-adjust: var(--font-x-height);
+  font-weight: 400;
+  font-style: normal;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  color: var(--grey);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "kern" 1, "tnum" 1;
+}
+
+.year .pieces li {
+  margin: 0;
+  padding: 1.45rem 0;
+  border-top: 1px solid color-mix(in srgb, var(--grey) 40%, transparent);
+}
+
+.year .pieces li:first-child {
+  border-top: 0;
+}
+
+.year .pieces a {
+  font-size: 1.3em;
+  line-height: 1.25;
+}
+
+.teaser {
+  margin: 0.35rem 0 0;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.45;
+}
+
+.year .pieces time {
+  margin-top: 0.45rem;
+}
+
+/*
+  Encounters list. Linked titles only — no dates, no leaders.
+  Hand-set --x / --y on each <li>; margin-left and margin-top
+  (not absolute) so the list keeps its natural height. Titles
+  stay lowercase as written in the HTML. Carries .wide so
+  --x is measured against the full frame, not the 60ch
+  column; phones keep the zigzag margins below.
+
+  Title size is larger than body; --y is scaled by
+  title/body so the scatter does not crowd. margin-left is
+  capped so a title never runs past the frame's right edge.
+*/
+.poems {
+  --poems-title: clamp(1.1rem, 0.9rem + 0.8vw, 1.6rem);
+  --poems-y-scale: calc(var(--poems-title) / var(--size-body));
+  padding-bottom: 2rem;
+}
+
+.poems li {
+  /*
+    Each row is a full-width flex line: a flexible spacer
+    sized to --x, then the title. flex-shrink on the spacer
+    caps --x so the title never runs past the frame edge.
+  */
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: baseline;
+  justify-content: flex-start;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  margin-top: calc(var(--y, 3.5rem) * var(--poems-y-scale));
+  margin-left: 0;
+}
+
+.poems li::before {
+  content: "";
+  flex: 0 1 auto; /* shrinks first when --x + title would overflow */
+  width: var(--x, 0%);
+  min-width: 0;
+  height: 0;
+}
+
+.poems li a {
+  flex: 0 0 auto; /* keep the title's natural width */
+}
+
+.pieces.poems a,
+.frontispiece .enter a,
+.frontispiece .enter a:visited {
+  font-family: var(--font-mono);
+  font-size: 1em;
+  font-size-adjust: var(--font-x-height);
+  font-weight: 400;
+  font-style: normal;
+  text-transform: none;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.pieces.poems a {
+  font-size: var(--poems-title);
+}
+
+.frontispiece .enter a,
+.frontispiece .enter a:visited {
+  font-size: var(--size-body);
+}
+
+.pieces.poems a:hover,
+.pieces.poems a:focus-visible,
+.frontispiece .enter a:hover,
+.frontispiece .enter a:focus-visible {
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-underline-offset: 0.2em;
+}
+
+.pieces.poems a:focus-visible,
+.frontispiece .enter a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+@media (max-width: 599px) {
+  /*
+    Equal vertical gaps on phone, scaled with the title size.
+    Zigzag via the ::before spacer width; desktop keeps the
+    hand-set --x / --y on each <li>.
+  */
+  .poems li {
+    margin-top: calc(4rem * var(--poems-y-scale));
+  }
+
+  .poems li:first-child {
+    margin-top: 0;
+  }
+
+  .poems li:nth-child(1)::before { width: 0; }
+  .poems li:nth-child(2)::before { width: 1.5rem; }
+  .poems li:nth-child(3)::before { width: 3rem; }
+  .poems li:nth-child(4)::before { width: 0; }
+  .poems li:nth-child(5)::before { width: 1.5rem; }
+
+  /*
+    Polish title is the longest; keep one line and clear of
+    the edge. Tighten tracking; spacer flex-shrink caps it.
+  */
+  .poems li:first-child a {
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+  }
+}
+
+/*
+  Full stops and page-title stops inherit ink.
+  Red (#D0403A) is .aq-load and the section <hr> bars.
+*/
+.stop,
+.title-stop {
+  color: inherit;
+}
+
+/*
+  Trials rooms. Evidence, then Bodies, then Witnesses, then Voyages. The
+  heading is Antiqua, larger than a plate title. A one-line
+  intro is optional. Rooms sit further apart than the plates
+  inside them, and a hairline sits just above every room
+  after the first.
+*/
+.room + .room {
+  margin-top: 5rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid color-mix(in srgb, var(--grey) 40%, transparent);
+}
+
+.room h2,
+main.prose > h2 {
+  margin: 0 0 1.5rem;
+  font-size: 1.6em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+main.prose > h2 {
+  margin-top: var(--space-section);
+}
+
+.room h2:has(+ .room-intro) {
+  margin-bottom: 0.45rem;
+}
+
+.room-intro {
+  margin: 0 0 1.5rem;
+  line-height: 1.45;
+}
+
+/*
+  Evidence plates. Each one is its own piece: the title
+  on the page, then a plate field. Light mode is a charcoal
+  field (--charcoal) with bone caption and date (--bone);
+  dark mode inverts to cream (--cream) with soot text
+  (--soot), like the business card. Six true squares: three
+  across on desktop, two on tablet, one on a phone. Gutters
+  derive from the poem stanza gap. The caption strip follows
+  the grid in the flow: a gap, then the words, then the
+  field's own padding. It grows with the caption. The number
+  starts the line, flush with the grid. Poem and Evidence
+  plates put a mono date tag (time.plate-sign.tag) at the
+  right. Placeholders are a grey gradient (unchanged by
+  theme). Numbers run across both rooms. Plates in a room
+  are stacked with a clear gap; the newest one is last. On
+  /trials/, rooms carry .wide so the grid fills the frame;
+  poem plates stay in the text column.
+*/
+.plate-entry + .plate-entry {
+  margin-top: 3rem;
+}
+
+.plate-entry {
+  scroll-margin-top: 1.25rem;
+}
+
+.plate-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin: 0 0 0.65rem;
+}
+
+.plate-title h3 {
+  margin: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: var(--font-antiqua);
+  font-weight: 400;
+  font-style: normal;
+  font-size: 1.3em;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.plate {
+  margin: 0;
+  padding: 2.5%;
+  background: var(--charcoal);
+  color: var(--bone);
+}
+
+/*
+  Dark mode: invert the plate field (poem and Evidence).
+  Cream paper, soot caption and date. Video, glitch
+  canvas and the grey placeholder gradient stay as they are.
+*/
+:root[data-theme="dark"] .plate,
+:root[data-theme="dark"] .poem-plate .plate-field {
+  background: var(--cream);
+  color: var(--soot);
+}
+
+:root[data-theme="dark"] .plate figcaption,
+:root[data-theme="dark"] .plate-sign {
+  color: var(--soot);
+}
+
+.plate-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--poem-stanza-gap);
+}
+
+.plate-square {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background: linear-gradient(to bottom right, #D8D8D8, #BDBDBD);
+}
+
+.plate figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size-adjust: var(--font-x-height);
+  font-weight: 400;
+  font-style: normal;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--bone);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "kern" 1, "lnum" 1, "tnum" 1;
+}
+
+.plate-caption .tag {
+  color: inherit;
+  font-size: 0.78rem;
+}
+
+.plate-caption {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/*
+  Plate date at the right of the caption strip.
+  Mono tag: bone on charcoal in light mode; soot on cream
+  in dark mode — poem and Evidence.
+*/
+.plate-sign {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  color: var(--bone);
+}
+
+.plate .stop {
+  color: inherit;
+}
+
+@media (min-width: 600px) {
+  .plate-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1024px) {
+  .plate-grid {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+/*
+  Poem plates. Inline in the text column by default (phones
+  and tablets), with 1.5× stanza gap above / below. From
+  1100px up, the article is a two-column grid: poem text,
+  a 2× stanza-gap gutter, then the plate rail to the
+  frame's right edge. Every plate sits at the title top,
+  sticky (top: 2rem). height: 0 + overflow: visible takes
+  the plate out of track sizing so it cannot inflate the
+  title row or leave a gap before the first line. DOM
+  order is unchanged so phones keep each plate inline.
+*/
+.poem-plate {
+  position: relative;
+  width: 70%;
+  margin: 0 auto;
+  padding: 0;
+  overflow: hidden;
+  outline: none;
+  background: transparent;
+}
+
+/*
+  Field for poem plates. Carries padding and the themed
+  field colours so video and caption sit on the field —
+  including when the outer figure is height: 0 in the rail.
+  Light mode is a charcoal field (--charcoal) with bone
+  caption and date (--bone); dark mode inverts to cream
+  (--cream) with soot text (--soot), like the business card.
+*/
+.poem-plate .plate-field {
+  position: relative;
+  padding: 2.5%;
+  background: var(--charcoal);
+  color: var(--bone);
+}
+
+@media (max-width: 599px) {
+  .poem-plate {
+    width: 100%;
+  }
+}
+
+.poem:has(+ .poem-plate) {
+  margin-bottom: 0;
+}
+
+.poem + .poem-plate {
+  margin-top: calc(1.5 * var(--poem-stanza-gap, 1.55em));
+}
+
+.poem-plate:has(+ .poem) {
+  margin-bottom: calc(1.5 * var(--poem-stanza-gap, 1.55em));
+}
+
+.poem-plate video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.poem-plate .aq-wave-canvas {
+  position: absolute;
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@media (min-width: 1100px) {
+  main > article:has(> .poem-plate) {
+    display: grid;
+    grid-template-columns: minmax(0, max(var(--measure), 42rem)) minmax(0, 1fr);
+    column-gap: calc(2 * var(--poem-stanza-gap));
+    align-items: start;
+    width: 100%;
+    max-width: none;
+  }
+
+  /* Text stays in column 1; plates alone take column 2. */
+  main > article:has(> .poem-plate) > header,
+  main > article:has(> .poem-plate) > .poem,
+  main > article:has(> .poem-plate) > .study-copy {
+    grid-column: 1;
+  }
+
+  /*
+    Margin rail from the title down. height: 0 stops the
+    plate contributing to any auto row (so the title row
+    stays title-sized); overflow: visible lets .plate-field
+    paint in the gutter. sticky still tracks while scrolling.
+    Background and padding live on .plate-field, not here.
+  */
+  main > article:has(> .poem-plate) > .poem-plate {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-self: start;
+    position: sticky;
+    top: 2rem;
+    width: 100%;
+    height: 0;
+    min-height: 0;
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+  }
+
+  /*
+    Later plates stack under earlier ones in the same rail.
+    margin-top % is of the plate-column width — close to a
+    square video's height — plus caption room and a gap.
+  */
+  main > article:has(> .poem-plate) > .poem-plate ~ .poem-plate {
+    margin-top: calc(100% + 3.5rem + var(--poem-stanza-gap));
+  }
+
+  /*
+    Mid-poem splits: plate out of flow above; one stanza
+    gap between the surrounding poem blocks. No plate
+    margins on the text column.
+  */
+  main > article:has(> .poem-plate) > .poem + .poem-plate {
+    margin-top: 0;
+  }
+
+  main > article:has(> .poem-plate) > .poem-plate:has(+ .poem) {
+    margin-bottom: 0;
+  }
+
+  main > article > .poem-plate + .poem {
+    margin-top: var(--poem-stanza-gap);
+  }
+}
+
+/*
+  Bodies. Trials room of 4:5 photograph tiles (same grid
+  breakpoints as Evidence plates). Exhibit pages reuse the
+  poem-plate rail: sticky plate in column 2 from 1100px up;
+  below that, plate then copy. Copy is ~60ch: title, museum
+  label, red bar, poem credit, then the wall-text sonnet.
+*/
+.study-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--poem-stanza-gap);
+}
+
+.study-grid > li {
+  margin: 0;
+  min-width: 0;
+}
+
+.study-grid a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.study-grid a:hover .plate-caption,
+.study-grid a:focus-visible .plate-caption {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+.study-grid a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.study-thumb {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: color-mix(in srgb, var(--grey) 25%, transparent);
+}
+
+@media (min-width: 600px) {
+  .study-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1024px) {
+  .study-grid {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+.study-plate .plate-field > a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.study-plate img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.poem-plate + .study-copy {
+  margin-top: calc(1.5 * var(--poem-stanza-gap, 1.55em));
+}
+
+@media (min-width: 1100px) {
+  .poem-plate + .study-copy {
+    margin-top: 0;
+  }
+}
+
+.study-copy > header {
+  margin: 0;
+}
+
+.study-copy > header h1 {
+  margin: 0;
+}
+
+.study-label,
+.study-credit {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size-adjust: var(--font-x-height);
+  font-weight: 400;
+  font-style: normal;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.study-label {
+  margin-top: 1rem;
+}
+
+.study-copy > hr {
+  margin-top: 1.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.study-credit {
+  margin-bottom: 1.15rem;
+}
+
+.study-sonnet {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-weight: 400;
+  font-size: var(--size-body);
+  line-height: var(--leading);
+  max-width: var(--measure);
+}
+
+.study-sonnet p {
+  margin: 0 0 var(--poem-stanza-gap, 1.55em);
+}
+
+.study-sonnet p:last-child {
+  margin-bottom: 0;
+}
+
+/*
+  Optional English gloss under a study sonnet. Closed by
+  default. Summary is mono, red like the section bars, with
+  a + / - marker and no disclosure triangle. Body is Jannon
+  roman at 0.9em in the quiet grey; credit is mono small.
+*/
+.aq-gloss {
+  margin: var(--poem-stanza-gap, 1.55em) 0 0;
+  max-width: var(--measure);
+}
+
+.aq-gloss > summary {
+  display: inline-block;
+  cursor: pointer;
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size-adjust: var(--font-x-height);
+  font-weight: 400;
+  font-style: normal;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: #D0403A;
+}
+
+.aq-gloss > summary::-webkit-details-marker {
+  display: none;
+}
+
+.aq-gloss > summary::marker {
+  content: "";
+}
+
+.aq-gloss > summary::before {
+  content: "+";
+  margin-right: 0.35em;
+}
+
+.aq-gloss[open] > summary::before {
+  content: "-";
+}
+
+.aq-gloss-body {
+  margin-top: 1rem;
+  font-family: var(--font-body);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 0.9em;
+  line-height: var(--leading);
+  color: var(--grey);
+}
+
+.aq-gloss-body > p {
+  margin: 0 0 var(--poem-stanza-gap, 1.55em);
+}
+
+.aq-gloss-body > p:last-child {
+  margin-bottom: 0;
+}
+
+.aq-gloss-credit {
+  margin-top: 1.15rem !important;
+  margin-bottom: 0 !important;
+  font-family: var(--font-mono);
+  font-size-adjust: var(--font-x-height);
+  font-weight: 400;
+  font-style: normal;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--grey);
+}
+
+/*
+  Quiet imprint / rights line in the site footer.
+  Same face and size as loadmeup.now · RSS (.site-footer p).
+*/
+.site-footer p.imprint {
+  opacity: 0.6;
+}
+
+/*
+  Dedication. Jannon italic. Cleanup keeps a quieter,
+  indented line; the landing page opens the frontispiece
+  flush left at prose size, like a dedication page.
+*/
+p.dedication {
+  margin-top: 4rem;
+  margin-bottom: 2rem;
+  margin-left: 2em;
+  max-width: 40ch;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.9em;
+  line-height: 1.5;
+  text-transform: none;
+}
+
+main.prose > p.dedication {
+  font-size: 0.9em;
+}
+
+.frontispiece > p.dedication {
+  margin-top: 0;
+  margin-bottom: 3rem;
+  margin-left: 0;
+  max-width: none;
+  font-size: 1em;
+  text-align: left;
+}
+
+/*
+  Cleanup contact card. Landscape business-card shape,
+  inverted against the theme. Wordmark top-right (scaled
+  header masthead); contact rows bottom-left. Flush with
+  the text column's left edge, tilted a little clockwise.
+*/
+.contact-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  box-sizing: border-box;
+  width: 24rem;
+  max-width: 100%;
+  /* Credit-card proportion as a floor; grow when four rows need it. */
+  min-height: calc(min(24rem, 100%) * 55 / 85);
+  height: auto;
+  margin: 2.25rem 0;
+  padding: 1.5rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-style: normal;
+  font-weight: 400;
+  line-height: var(--leading);
+  transform: rotate(2deg);
+  transform-origin: center;
+}
+
+/*
+  Dark mode: the card turns cream (bone), so its text is the
+  blue ink rather than the midnight paper colour.
+*/
+:root[data-theme="dark"] .contact-card {
+  --paper: var(--ink-blue);
+}
+
+:root[data-theme="dark"] .contact-card dt {
+  color: var(--ink-grey);
+  opacity: 1;
+}
+
+/*
+  In-flow clearance below the absolute red bar / wordmark so
+  contact rows never collide with the chrome.
+*/
+.contact-card::before {
+  content: "";
+  flex: 1 0 1.75rem;
+}
+
+/*
+  Card wordmark. Same stack as the header masthead, at 40%
+  size, top-right, in the card's text colour. Decorative only.
+*/
+.contact-card .masthead {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  display: inline-grid;
+  grid-template-columns: max-content;
+  width: max-content;
+  margin: 0;
+  font-size: clamp(2.775rem, 1.95rem + 2.4vw, 3.6rem);
+  line-height: 0.52;
+  color: inherit;
+  align-items: baseline;
+  transform: scale(0.4);
+  transform-origin: top right;
+  pointer-events: none;
+}
+
+.contact-card .masthead .load,
+.contact-card .masthead .meup {
+  letter-spacing: 0;
+  margin: 0;
+  line-height: 0.52;
+  text-align: left;
+}
+
+.contact-card .masthead .load {
+  grid-area: 1 / 1;
+  justify-self: start;
+  align-self: baseline;
+}
+
+.contact-card .masthead .meup {
+  grid-area: 2 / 1;
+  justify-self: start;
+}
+
+.contact-card .masthead .strapline {
+  grid-area: 3 / 1;
+  justify-self: start;
+  align-self: start;
+  margin: 0.15rem 0 0;
+  line-height: 1;
+  min-width: 0;
+  color: inherit;
+}
+
+/*
+  Same red bar as the page <hr> (2.5rem × 6px, #D0403A),
+  top-left above the contact rows. Page hr margin-bottom
+  is 3rem; here the gap below is the card’s 1.5rem padding
+  (same ratio to the bar as on the pages).
+*/
+.contact-card > hr {
+  position: absolute;
+  top: 1.5rem;
+  left: 1.5rem;
+  width: 2.5rem;
+  height: 6px;
+  margin: 0;
+  margin-bottom: 1.5rem;
+  border: 0;
+  border-radius: 0;
+  background: #D0403A;
+}
+
+.contact-card dl {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+  max-width: calc(100% - 0.5rem);
+}
+
+.contact-card dl > div + div {
+  margin-top: 0.75rem;
+}
+
+.contact-card dt {
+  margin: 0 0 0.15rem;
+  font-family: var(--font-mono);
+  font-size-adjust: var(--font-x-height);
+  font-size: 0.6rem;
+  font-weight: 400;
+  font-style: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  opacity: 0.55;
+}
+
+.contact-card dd {
+  margin: 0;
+  color: var(--paper);
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.contact-card a,
+.contact-card a:visited {
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+}
+
+.contact-card a:hover,
+.contact-card a:focus-visible {
+  text-decoration: underline;
+  text-decoration-style: solid;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--paper);
+  text-underline-offset: 0.22em;
+}
+
+.contact-card a:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 3px;
+}
+
+@media (max-width: 599px) {
+  .contact-card {
+    width: 100%;
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+    transform: rotate(1deg);
+  }
+
+  .contact-card dd {
+    font-size: 1.1rem;
+  }
+}
+
+/*
+  The note under the email. Smaller than the reading text,
+  centred on a short measure like a colophon. The hairline
+  above it is centred on the same column.
+*/
+.smallprint {
+  margin-top: 1.75rem;
+}
+
+.smallprint::before {
+  content: "";
+  display: block;
+  width: 3em;
+  height: 1px;
+  margin: 0 auto 1.25rem;
+  background: color-mix(in srgb, var(--grey) 40%, transparent);
+}
+
+.smallprint span {
+  display: block;
+  max-width: 30em;
+  margin-inline: auto;
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-style: normal;
+  font-size: 0.8em;
+  line-height: 1.5;
+  color: var(--grey);
+  text-align: center;
+  text-wrap: balance;
+  font-variant-numeric: lining-nums proportional-nums;
+  font-feature-settings: "kern" 1, "liga" 1, "lnum" 1, "pnum" 1;
+}
+
+.footnote-ref {
+  font-size: 0.75em;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "kern" 1, "liga" 1, "lnum" 1, "tnum" 1;
+  line-height: 0;
+}
+
+.endnotes {
+  margin-top: var(--space-section);
+  padding-top: 1.15rem;
+  border-top: 1px solid color-mix(in srgb, var(--grey) 40%, transparent);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "kern" 1, "liga" 1, "lnum" 1, "tnum" 1;
+}
+
+.endnotes h2 {
+  margin: 0 0 0.75rem;
+  font-size: 0.95rem;
+}
+
+.endnotes ol {
+  margin: 0;
+  padding-left: 1.35rem;
+}
+
+.endnotes li {
+  margin-top: 0.55em;
+}
+
+.endnotes li::marker {
+  color: var(--grey);
+}
+
+.dlig {
+  font-variant-ligatures: common-ligatures discretionary-ligatures historical-ligatures;
+  font-feature-settings: "kern" 1, "liga" 1, "dlig" 1, "hlig" 1, "onum" 1, "pnum" 1;
+}
+
+.smallcaps {
+  font-family: var(--font-antiqua);
+  font-size-adjust: none;
+  font-weight: 400;
+  font-style: normal;
+  font-variant-caps: all-small-caps;
+  font-feature-settings: "kern" 1, "liga" 1, "smcp" 1, "c2sc" 1;
+}
+
+.site-footer {
+  margin-top: 0;
+  padding-top: 1.25rem;
+  padding-bottom: var(--space-page);
+  color: var(--grey);
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+  font-variant-numeric: lining-nums proportional-nums;
+  font-feature-settings: "kern" 1, "liga" 1, "lnum" 1, "pnum" 1;
+}
+
+/*
+  One line on the frame's left edge: loadmeup.now · RSS.
+  Font, size, colour and underline-on-hover stay as set.
+*/
+.site-footer p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+/* Clear Safari's floating address bar on phones. */
+@media (max-width: 599px) {
+  .site-footer {
+    padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+  }
+}
+
+@media print {
+  :root,
+  :root[data-theme="dark"] {
+    color-scheme: light;
+    --paper: var(--cream);
+    --ink: var(--ink-blue);
+    --grey: var(--soot);
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  body {
+    font-size: 12pt;
+  }
+
+  .skip-link,
+  .theme-toggle {
+    display: none;
+  }
+
+  a {
+    text-decoration: none;
+  }
+}
+
+/*
+  Glitch (aq-). Driven by /glitch.js: a short class toggle,
+  never continuous. Poem stanzas are wrapped at runtime;
+  Encounters title links and the frontispiece enter link
+  reuse .aq-glitch. Prefer-reduced-motion is handled in
+  the script.
+*/
+.poem:has(.aq-stanza) {
+  white-space: normal;
+}
+
+.aq-stanza {
+  white-space: pre-line;
+}
+
+.aq-stanza:has(.line) {
+  white-space: normal;
+}
+
+.aq-stanza + .aq-stanza {
+  margin-top: var(--poem-stanza-gap, 1.55em);
+}
+
+.aq-glitch {
+  position: relative;
+  animation: aq-jolt var(--aq-ms, 320ms) steps(2, end) both;
+}
+
+/*
+  Red channel is site #D0403A at ~0.9 opacity, offset ~2px
+  further than the old #e03333 shadows. Two brief full-text
+  flashes (~5% of the jolt each) — not a constant red tint.
+*/
+@keyframes aq-jolt {
+  0% {
+    opacity: 1;
+    color: var(--ink);
+    text-shadow: none;
+    transform: translate(0, 0);
+    clip-path: none;
+  }
+
+  14% {
+    opacity: 0.9;
+    color: var(--ink);
+    text-shadow: -4px 0 rgba(208, 64, 58, 0.9), 4px 0 #00b8b8;
+    transform: translate(3px, 0);
+    clip-path: inset(8% -6px 58% -6px);
+  }
+
+  19% {
+    opacity: 1;
+    color: #D0403A;
+    text-shadow: none;
+    transform: translate(0, 0);
+    clip-path: none;
+  }
+
+  24% {
+    opacity: 1;
+    color: var(--ink);
+    text-shadow: 4px 0 rgba(208, 64, 58, 0.9), -5px 0 #00b8b8;
+    transform: translate(-4px, 0);
+    clip-path: inset(38% -6px 22% -6px);
+  }
+
+  40% {
+    opacity: 0.9;
+    color: var(--ink);
+    text-shadow: -3px 0 rgba(208, 64, 58, 0.9), 5px 0 #00b8b8;
+    transform: translate(5px, 0);
+    clip-path: inset(55% -6px 8% -6px);
+  }
+
+  52% {
+    opacity: 1;
+    color: #D0403A;
+    text-shadow: none;
+    transform: translate(0, 0);
+    clip-path: none;
+  }
+
+  57% {
+    opacity: 1;
+    color: var(--ink);
+    text-shadow: 4px 0 rgba(208, 64, 58, 0.9), -4px 0 #00b8b8;
+    transform: translate(-2px, 0);
+    clip-path: inset(18% -6px 48% -6px);
+  }
+
+  100% {
+    opacity: 1;
+    color: var(--ink);
+    text-shadow: none;
+    transform: translate(0, 0);
+    clip-path: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aq-glitch {
+    animation: none;
+  }
+}
+
+/*
+  Poem-plate wave (aq-). Canvas strip overlay on the video
+  only — see /glitch.js. Caption is untouched. Reduced-motion
+  is handled by the script early-return.
+*/
+
+/*
+  Residue (brick wall). Page: /residue/. Script: /residue.js.
+
+  A borderless wall. Text, drawing and sound bricks share a
+  default height (--brick-h) and grow to match an image in the
+  same row. Image and video bricks are 250px tall on a wide
+  frame, and scale down together when the wall is narrower than
+  the widest item (the swimmer, about 730px), so they stay the
+  same height. The
+  wall is a .wide block inside .site-frame, so its left edge
+  matches the logo and the red bars, as on Encounters and
+  Trials. No crop, no letterboxing: each image is shown whole
+  at its natural ratio.
+
+    .brick-image    250px tall on desktop (or shorter on a narrow
+                    wall), width from the file's ratio, whether the
+                    brick holds an img or a muted looping video; an
+                    all-image row stays ragged
+    .brick-text     grows to fill its row; /residue.js sets the
+                    font size on .brick-copy (14px to 72px) and
+                    adds .is-italic to texts under 110 characters
+                    (Jannon Text Italic, already loaded above);
+                    data-max caps the font size and, with it, the
+                    line length (60rem)
+    .brick-drawing  grows to fill its row; one-colour inline SVG
+    .brick-sound    grows to fill its row; play button and bars
+    .brick-no       the brick number, shown faintly on hover
+                    with its source if the brick has data-source
+
+  Every row that holds a text, drawing or sound brick is
+  stretched to the full width, the last row included. A row of
+  images only stays left-aligned and ragged. Each brick may set
+  its preferred width with an inline flex-basis; keep it modest,
+  because a row wraps when the bases add up to more than the
+  width. .wall-break forces a new row (see the pattern in
+  /residue/index.html).
+*/
+.wall {
+  --brick-h: clamp(170px, 45vw, 290px);
+  --brick-gap: clamp(1rem, 3.2vw, 2.25rem);
+  /* 730 / 390 is the swimmer's displayed ratio, the widest item. */
+  --image-h: 250px;
+  --image-h: min(250px, calc(100cqi * 390 / 730));
+  container-type: inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: var(--brick-gap);
+  box-sizing: border-box;
+  /* width comes from .wide, so the wall runs to the browser edge */
+  margin: 0;
+  padding: 0;
+}
+
+.brick {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  scroll-margin-top: 1.5rem;
+}
+
+.brick:target .brick-label {
+  opacity: 1;
+}
+
+.brick-text,
+.brick-drawing,
+.brick-sound {
+  flex: 1 1 300px;
+  height: var(--brick-h);
+}
+
+/* A text (or drawing, or sound) that shares a row with an image.
+   Height follows --image-h (250px on desktop), so the row stays level with the picture. */
+.brick-with-image {
+  height: var(--image-h);
+}
+
+.brick-drawing {
+  flex-basis: 240px;
+}
+
+.brick-sound {
+  flex-basis: 260px;
+}
+
+/*
+  Explicit row break. A zero-height, full-width item: the
+  bricks after it start a new row. The negative margin takes
+  back the extra gap the empty line would add.
+*/
+.wall-break {
+  flex: 0 0 100%;
+  height: 0;
+  margin: calc(-1 * var(--brick-gap)) 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.brick-image {
+  flex: 0 0 auto;
+  height: var(--image-h);
+  width: auto;
+  max-width: 100%;
+}
+
+.brick-image img,
+.brick-image video {
+  display: block;
+  width: auto;
+  height: 100%;
+}
+
+.brick-image video {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+/* Sound cue on a video brick. "sound" when muted, "mute" when on.
+   Same mono face and size as the hover number. */
+.brick-vol {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  margin: 0;
+  padding: 0.15rem 0.3rem;
+  border: 0;
+  background: var(--paper);
+  color: var(--grey);
+  font-family: var(--font-mono);
+  font-size-adjust: var(--font-x-height);
+  font-size: 0.72rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.brick-vol:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.brick-image:has(.brick-vol) video {
+  cursor: pointer;
+}
+
+/* Hover label: roman numeral, then the source when data-source
+   is set. Top-left, same faint mono treatment as before. It wraps
+   inside the brick so a long credit on a narrow one does not run
+   out or cover the sound button at the bottom right. */
+.brick-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 0.15rem 0.3rem;
+  font-family: var(--font-mono);
+  font-size-adjust: var(--font-x-height);
+  font-size: 0.72rem;
+  line-height: 1.25;
+  letter-spacing: 0.08em;
+  color: var(--grey);
+  background: var(--paper);
+  overflow-wrap: break-word;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+
+.brick:hover .brick-label,
+.brick:focus-within .brick-label {
+  opacity: 0.8;
+  pointer-events: auto;
+}
+
+.brick-label a:any-link,
+.brick-label a:visited {
+  color: var(--grey);
+  text-decoration: none;
+}
+
+.brick-label a:hover,
+.brick-label a:focus-visible {
+  color: var(--grey);
+  text-decoration: underline;
+  text-decoration-style: solid;
+  text-decoration-color: var(--grey);
+}
+
+.brick-copy {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0.1em 0.15em;
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  font-weight: 400;
+  line-height: 1.25;
+  text-align: left;
+  text-wrap: pretty;
+  hyphens: manual;
+  overflow-wrap: normal;
+  color: var(--ink);
+}
+
+/*
+  Vertical centring with two spacers rather than
+  justify-content: center, so text that overflows still
+  reports its full height to the fitter (scrollHeight).
+*/
+.brick-text {
+  justify-content: flex-start;
+}
+
+.brick-copy[data-max] {
+  max-width: 60rem;
+}
+
+.brick-copy.is-italic {
+  font-style: italic;
+}
+
+/* Text caught on a screen (posts, messages, chats) is set in the
+   mono; anything from a book stays in the serif. Add data-font="mono"
+   to the p. Basier Square Mono has no Cyrillic, so Russian falls
+   back to the system mono (Menlo, Consolas). Mono is never
+   italic, even when the text is short. */
+.brick-copy[data-font="mono"],
+.brick-copy.is-italic[data-font="mono"] {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-synthesis: none;
+  line-height: 1.3;
+}
+
+/* Dialogue lines in a brick, Polish-style: each reply on its own
+   line, opened with an em dash and a no-break space. */
+.brick-line {
+  display: block;
+}
+
+/* On wider screens each line stays whole; the fitter shrinks the
+   text to the brick width instead. Phones may still wrap. */
+@media (min-width: 40rem) {
+  .brick-line {
+    white-space: nowrap;
+  }
+}
+
+.brick-copy::before,
+.brick-copy::after {
+  content: "";
+  flex: 1 1 0;
+}
+
+.wall[data-fit] .brick-copy {
+  overflow: hidden;
+}
+
+.brick-drawing svg {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  overflow: visible;
+  color: var(--ink);
+}
+
+.brick-drawing svg path,
+.brick-drawing svg circle,
+.brick-drawing svg ellipse,
+.brick-drawing svg line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.brick-sound {
+  gap: 1rem;
+}
+
+.brick-play {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.brick-play svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.brick-play .icon-pause {
+  display: none;
+}
+
+.brick-play.is-on .icon-play {
+  display: none;
+}
+
+.brick-play.is-on .icon-pause {
+  display: block;
+}
+
+.brick-play:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.brick-bars {
+  flex: 0 1 160px;
+  min-width: 0;
+  height: 40px;
+}
+
+.brick-bars path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+@media (max-width: 599px) {
+  .brick-text,
+  .brick-drawing,
+  .brick-sound,
+  .brick-with-image {
+    flex-basis: 100%;
+    height: var(--brick-h);
+  }
+}
+
+/*
+  Witnesses. Trials room for other people's poems and
+  pictures. Item page: the scan on the left, the English on
+  the right from 900px up; stacked (scan first) below that.
+  Copy reuses the study-copy look (title, label, red bar,
+  wall-text verse). .witness-credit is the small mono line.
+*/
+.witness-image {
+  margin: 0 0 calc(1.5 * var(--poem-stanza-gap));
+}
+
+.witness-image a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.witness-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.witness-credit {
+  margin: 0.75rem 0 0;
+  font-family: var(--font-mono);
+  font-size-adjust: var(--font-x-height);
+  font-weight: 400;
+  font-style: normal;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.witness-translator {
+  margin-top: 1.75rem;
+}
+
+@media (min-width: 900px) {
+  .witness {
+    display: grid;
+    grid-template-columns: minmax(0, min(30rem, 46%)) minmax(0, 1fr);
+    column-gap: calc(2 * var(--poem-stanza-gap));
+    align-items: start;
+  }
+
+  .witness-image {
+    margin: 0;
+  }
+}

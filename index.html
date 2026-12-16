@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="format-detection" content="email=no, telephone=no, address=no">
+  <meta name="author" content="Adam Quire">
+  <meta name="rating" content="adult">
+  <title>loadmeup</title>
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F2F1EC">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var saved = null;
+      try {
+        saved = sessionStorage.getItem("theme");
+      } catch (err) {}
+      var systemDark = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches;
+      var dark = saved === "dark" || (saved !== "light" && systemDark);
+      if (dark) {
+        root.setAttribute("data-theme", "dark");
+      } else {
+        root.removeAttribute("data-theme");
+      }
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) {
+        meta.setAttribute("content", dark ? "#111A2E" : "#F2F1EC");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/style.css?v=81">
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+  <link rel="alternate" type="application/rss+xml" title="loadmeup" href="/feed.xml">
+  <script src="/theme.js?v=3"></script>
+  <script src="/glitch.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div class="site-frame">
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Sections">
+      <ul>
+        <li><a href="/" aria-current="page">hosting</a></li>
+        <li><a href="/encounters/">encounters</a></li>
+        <li><a href="/trials/">trials</a></li>
+        <li><a href="/residue/">residue</a></li>
+        <li><a href="/cleanup.html">cleanup</a></li>
+      </ul>
+    </nav>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode"><span class="toggle-moon" aria-hidden="true">&#9790;&#65038;</span><span class="toggle-sun" aria-hidden="true">&#9788;&#65038;</span></button>
+    <p class="masthead"><a href="/" aria-label="loadmeup"><span class="load">load</span><span class="meup">meup</span><span class="strapline">Adam Quire</span></a></p>
+  </header>
+  <hr>
+  <main id="content" class="frontispiece">
+    <h1 class="visually-hidden">loadmeup</h1>
+    <p class="dedication">for the men who taught me what I wanted</p>
+    <p class="intro">Nothing here is made up &ndash; these are facts, real men and real loads, history written down while it was still warm. A few I&rsquo;ve known for years, most for one fuck; hardly any gave a name, and none of them needed to.</p>
+    <p class="intro">I kept what men left me: a taste still in my mouth and a filthy word I couldn&rsquo;t stop repeating. I write it all down here, sometimes slow, sometimes quick and rough, just as it was done to me. I keep them here so I can come back, and feel it all again.</p>
+    <p class="intro">Not all of it is men. Some of it is just me: stray thoughts and things I caught along the way &ndash; in books, online, through a lens &ndash; left lying about in <a href="/residue/">residue</a>. Help yourself.</p>
+    <p class="intro">I host here &ndash; writing and images, explicit, homosexual and unashamed. Not for the young, the easily shocked, or the unloaded. 18+</p>
+    <p class="intro">If something here gets under your skin, or somewhere deeper, let it stay there a while. What it does to you is the rest of the <a href="/encounters/">poem</a><span class="stop">.</span></p>
+    <p class="intro">Do you travel?</p>
+    <p class="enter"><a href="/encounters/">door’s open<span class="stop">.</span></a></p>
+  </main>
+  <hr>
+  <footer class="site-footer">
+    <p><a href="/">loadmeup.now</a> · <a href="/feed.xml">RSS</a></p>
+    <p class="imprint">&copy; 2026 Adam Quire. The filth is mine; the code is MIT.</p>
+  </footer>
+  </div>
+</body>
+</html>
