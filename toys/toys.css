@@ -8,6 +8,17 @@
   margin-top: 2.5rem;
 }
 
+.toy-heading {
+  margin: 0 0 0.75rem;
+}
+
+.toy-logo {
+  display: block;
+  width: min(17rem, 78%);
+  height: auto;
+  margin-left: -0.75rem;
+}
+
 .toy-form {
   margin: 0;
 }

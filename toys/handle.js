@@ -12,9 +12,9 @@
   /* ---------- word lists ---------- */
 
   var ROLES = {
-    top: ["top", "breeder", "hung", "stud", "dom", "sir", "loader", "giver", "plough", "bull", "seed", "pumper", "daddy", "ram", "master", "pitcher", "top dog", "hard top", "big top", "top bloke", "strict top", "alpha"],
+    top: ["top", "breeder", "hung", "stud", "dom", "sir", "loader", "giver", "plough", "bull", "seed", "pumper", "daddy", "ram", "master", "pitcher", "top dog", "hard top", "big top", "top bloke", "strict top", "alpha", "4bottoms"],
     vers: ["vers", "flip", "switch", "either", "both ways", "versatile", "flip flop", "switcher", "all rounder", "two way", "give and take", "up and down", "both ends", "versy", "either way", "flipper", "versatile lad", "any which way", "turnabout", "both please"],
-    bottom: ["bottom", "bttm", "hole", "btm", "catcher", "kneeler", "dump", "seat", "receiver", "pillow biter", "power bottom", "greedy", "hungry hole", "arse", "booty", "willing", "open now", "bends", "takes it", "on the knees", "face down"]
+    bottom: ["bottom", "bttm", "hole", "btm", "catcher", "kneeler", "dump", "seat", "receiver", "pillow biter", "power bottom", "greedy", "hungry hole", "arse", "booty", "willing", "open now", "bends", "takes it", "on the knees", "face down", "4tops"]
   };
 
   var BUILDS = {
@@ -31,7 +31,7 @@
 
   /* Temperament words, and a few short phrases split on spaces so casing stays consistent. */
   var MOODS = {
-    slut: ["raw", "bred", "load", "anon", "unlocked", "used", "pig", "kneel", "leak", "filth", "hungry", "now", "horny", "cum dump", "breed me", "use me", "door open", "loads only", "dirty", "wet", "sloppy", "gagging", "anytime", "needy", "greedy", "dripping", "cock", "dick", "spit", "cum", "jizz", "spunk", "wank", "rim", "fucked", "choke", "spank", "piss", "nasty", "sleazy", "shameless", "throat", "fuck toy", "cum slut", "glory hole", "bareback", "bb", "cum bucket", "fuck hole", "arse slut", "piss pig", "dick pig", "balls deep", "no lube", "all holes", "face fuck", "throat slut", "cum guzzler", "spit roast", "slutty", "filthy", "rude", "gaper", "cumsock"],
+    slut: ["raw", "bred", "load", "anon", "unlocked", "used", "pig", "kneel", "leak", "filth", "hungry", "now", "horny", "cum dump", "breed me", "use me", "door open", "loads only", "dirty", "wet", "sloppy", "gagging", "anytime", "needy", "greedy", "dripping", "cock", "dick", "spit", "cum", "jizz", "spunk", "wank", "rim", "fucked", "choke", "spank", "piss", "nasty", "sleazy", "shameless", "throat", "fuck toy", "cum slut", "glory hole", "bareback", "bb", "cum bucket", "fuck hole", "arse slut", "piss pig", "dick pig", "balls deep", "no lube", "all holes", "face fuck", "throat slut", "cum guzzler", "spit roast", "slutty", "filthy", "rude", "gaper", "cumsock", "cum dumpster"],
     prude: ["discreet", "polite", "coffee", "gsoh", "respectful", "proper", "decent", "chilled", "genuine", "sensible", "modest", "courteous", "quiet", "reserved", "kind", "chat first", "slow burn", "clean cut", "gentleman", "well mannered", "tea", "nice bloke", "sincere", "honourable", "shy", "tidy"]
   };
 
