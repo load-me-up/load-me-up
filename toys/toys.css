@@ -1,0 +1,233 @@
+/*
+  loadmeup · toys
+  Page styles for the handle generator. Uses the site's
+  colour roles and faces from /style.css.
+*/
+
+.toy {
+  margin-top: 2.5rem;
+}
+
+.toy-form {
+  margin: 0;
+}
+
+/* Pickers */
+
+.pick {
+  margin: 0 0 1.4rem;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.pick legend,
+.word-label,
+.earlier-label {
+  display: block;
+  margin: 0 0 0.55rem;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size-adjust: var(--font-x-height);
+  font-size: 0.78rem;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--grey);
+}
+
+.pick-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pick-option {
+  position: relative;
+  display: inline-flex;
+}
+
+.pick-option input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.pick-option span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1em;
+  border: 1px solid color-mix(in srgb, var(--grey) 55%, transparent);
+  color: var(--ink);
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+
+.pick-option:hover span {
+  border-color: var(--ink);
+}
+
+.pick-option input:checked + span {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.pick-option input:focus-visible + span {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* Your word */
+
+.word-field {
+  margin: 0 0 2.25rem;
+}
+
+.word-field input {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  max-width: 26rem;
+  min-height: 44px;
+  padding: 0.4em 0.7em;
+  border: 1px solid color-mix(in srgb, var(--grey) 55%, transparent);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  line-height: 1.4;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.word-field input::placeholder {
+  color: var(--grey);
+  opacity: 0.8;
+}
+
+.word-field input:focus {
+  border-color: var(--ink);
+}
+
+/* The handle */
+
+.handle-stage {
+  padding-top: 1.5rem;
+  border-top: 1px solid color-mix(in srgb, var(--grey) 40%, transparent);
+}
+
+.handle-label {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-mono);
+  font-size-adjust: var(--font-x-height);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--grey);
+}
+
+.handle-output {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 1.1rem + 2.4vw, 2.8rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  -webkit-user-select: all;
+  user-select: all;
+}
+
+.handle-caption {
+  margin: 0.7rem 0 1.4rem;
+  font-style: italic;
+  color: var(--grey);
+  line-height: 1.45;
+  min-height: 1.45em;
+}
+
+.handle-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.handle-actions button {
+  min-height: 44px;
+  min-width: 7.5rem;
+  padding: 0 1.2em;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size-adjust: var(--font-x-height);
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.handle-actions button.primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.handle-actions button:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Earlier handles */
+
+.earlier {
+  margin-top: 2.25rem;
+}
+
+.earlier-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.earlier-handle {
+  padding: 0.3em 0;
+  border: 0;
+  background: none;
+  color: var(--grey);
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  line-height: 1.4;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.earlier-handle:hover,
+.earlier-handle:focus-visible {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.toy-note {
+  margin-top: 2.5rem;
+  font-size: 0.9em;
+  color: var(--grey);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pick-option span {
+    transition: none;
+  }
+}
