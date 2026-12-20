@@ -12,32 +12,32 @@
   /* ---------- word lists ---------- */
 
   var ROLES = {
-    top: ["top", "breeder", "hung", "stud", "dom", "sir", "loader", "giver", "plough", "bull", "seed", "pumper", "daddy", "ram", "master", "pitcher", "topdog", "hardtop", "bigtop", "topbloke", "stricttop", "alpha"],
-    vers: ["vers", "flip", "switch", "either", "bothways", "versatile", "flipflop", "switcher", "allrounder", "twoway", "giveandtake", "upanddown", "bothends", "versy", "eitherway", "flipper", "versatilelad", "anywhichway", "turnabout", "bothplease"],
-    bottom: ["bottom", "bttm", "hole", "btm", "catcher", "kneeler", "dump", "seat", "receiver", "pillowbiter", "powerbottom", "greedy", "hungryhole", "arse", "booty", "willing", "opennow", "bends", "takesit", "ontheknees", "facedown"]
+    top: ["top", "breeder", "hung", "stud", "dom", "sir", "loader", "giver", "plough", "bull", "seed", "pumper", "daddy", "ram", "master", "pitcher", "top dog", "hard top", "big top", "top bloke", "strict top", "alpha"],
+    vers: ["vers", "flip", "switch", "either", "both ways", "versatile", "flip flop", "switcher", "all rounder", "two way", "give and take", "up and down", "both ends", "versy", "either way", "flipper", "versatile lad", "any which way", "turnabout", "both please"],
+    bottom: ["bottom", "bttm", "hole", "btm", "catcher", "kneeler", "dump", "seat", "receiver", "pillow biter", "power bottom", "greedy", "hungry hole", "arse", "booty", "willing", "open now", "bends", "takes it", "on the knees", "face down"]
   };
 
   var BUILDS = {
-    slim: ["slim", "twink", "lean", "wiry", "lithe", "skinny", "slender", "lanky", "trim", "twunk", "narrow", "slight", "skinnybloke", "leanlad", "twinkish", "slimlad", "longlean", "thinlad"],
-    average: ["bloke", "lad", "nextdoor", "regular", "ordinary", "everyman", "normal", "dadbod", "mate", "plain", "everyday", "fella", "chap", "averagejoe", "regularbloke", "averagebloke", "normalbloke", "justabloke"],
-    muscular: ["jock", "beef", "muscle", "built", "unit", "ripped", "stacked", "gym", "bulk", "solid", "tank", "hunk", "shredded", "pecs", "jacked", "beefcake", "pumped", "gymlad", "bigarms", "musclebloke"],
-    fat: ["bear", "chub", "chubby", "belly", "cub", "chunky", "stocky", "biglad", "heavy", "fatlad", "round", "portly", "husky", "plump", "bigboy", "softbelly", "chunk", "hefty", "tubby", "bearcub", "bigbear"]
+    slim: ["slim", "twink", "lean", "wiry", "lithe", "skinny", "slender", "lanky", "trim", "twunk", "narrow", "slight", "skinny bloke", "lean lad", "twinkish", "slim lad", "long lean", "thin lad"],
+    average: ["bloke", "lad", "next door", "regular", "ordinary", "everyman", "normal", "dad bod", "mate", "plain", "everyday", "fella", "chap", "average joe", "regular bloke", "average bloke", "normal bloke", "just a bloke"],
+    muscular: ["jock", "beef", "muscle", "built", "unit", "ripped", "stacked", "gym", "bulk", "solid", "tank", "hunk", "shredded", "pecs", "jacked", "beefcake", "pumped", "gym lad", "big arms", "muscle bloke"],
+    fat: ["bear", "chub", "chubby", "belly", "cub", "chunky", "stocky", "big lad", "heavy", "fat lad", "round", "portly", "husky", "plump", "big boy", "soft belly", "chunk", "hefty", "tubby", "bear cub", "big bear"]
   };
 
   var HAIR = {
-    hairy: ["hairy", "fur", "furry", "wolf", "otter", "bearded", "rug", "bushy", "pelt", "beard", "scruff", "woolly", "fuzz", "chesthair", "bristly", "shaggy", "grizzly", "untrimmed", "wildfur", "hairybloke", "beardyman"],
-    smooth: ["smooth", "bare", "shaved", "slick", "silky", "hairless", "waxed", "sleek", "babysmooth", "cleanshaven", "satin", "polished", "trimmed", "glossy", "barechest", "shorn", "smoothlad", "smoothbloke"]
+    hairy: ["hairy", "fur", "furry", "wolf", "otter", "bearded", "rug", "bushy", "pelt", "beard", "scruff", "woolly", "fuzz", "chest hair", "bristly", "shaggy", "grizzly", "untrimmed", "wild fur", "hairy bloke", "beardy man"],
+    smooth: ["smooth", "bare", "shaved", "slick", "silky", "hairless", "waxed", "sleek", "baby smooth", "clean shaven", "satin", "polished", "trimmed", "glossy", "bare chest", "shorn", "smooth lad", "smooth bloke"]
   };
 
-  /* Temperament words, and a few two-word phrases joined as written. */
+  /* Temperament words, and a few short phrases split on spaces so casing stays consistent. */
   var MOODS = {
-    slut: ["raw", "bred", "load", "anon", "unlocked", "used", "pig", "kneel", "leak", "filth", "hungry", "now", "horny", "cumdump", "breedme", "useme", "dooropen", "loadsonly", "dirty", "wet", "sloppy", "gagging", "anytime", "needy", "greedy", "dripping"],
-    prude: ["discreet", "polite", "coffee", "gsoh", "respectful", "proper", "decent", "chilled", "genuine", "sensible", "modest", "courteous", "quiet", "reserved", "kind", "chatfirst", "slowburn", "cleancut", "gentleman", "wellmannered", "tea", "nicebloke", "sincere", "honourable", "shy", "tidy"]
+    slut: ["raw", "bred", "load", "anon", "unlocked", "used", "pig", "kneel", "leak", "filth", "hungry", "now", "horny", "cum dump", "breed me", "use me", "door open", "loads only", "dirty", "wet", "sloppy", "gagging", "anytime", "needy", "greedy", "dripping"],
+    prude: ["discreet", "polite", "coffee", "gsoh", "respectful", "proper", "decent", "chilled", "genuine", "sensible", "modest", "courteous", "quiet", "reserved", "kind", "chat first", "slow burn", "clean cut", "gentleman", "well mannered", "tea", "nice bloke", "sincere", "honourable", "shy", "tidy"]
   };
 
   var MOOD_PHRASES = {
-    slut: ["rawonly", "cum4me", "bred4fun", "load4load", "doorunlocked", "usemenow", "anon4anon", "hungry4it", "filthybloke", "needynow", "nosmalltalk", "wetandready"],
-    prude: ["coffeefirst", "nopicsnochat", "notimewasters", "chatfirst", "gentsonly", "friendsfirst", "teafirst", "nothingrude", "genuineonly", "respectplease", "slowandsteady", "politebloke"]
+    slut: ["raw only", "cum4me", "bred4fun", "load4load", "door unlocked", "use me now", "anon4anon", "hungry4it", "filthy bloke", "needy now", "no small talk", "wet and ready"],
+    prude: ["coffee first", "no pics no chat", "no time wasters", "chat first", "gents only", "friends first", "tea first", "nothing rude", "genuine only", "respect please", "slow and steady", "polite bloke"]
   };
 
   /* ---------- captions ---------- */
@@ -97,8 +97,8 @@
   }
 
   function same(a, b) {
-    a = a.toLowerCase();
-    b = b.toLowerCase();
+    a = a.toLowerCase().replace(/\s+/g, "");
+    b = b.toLowerCase().replace(/\s+/g, "");
     return a === b || a.indexOf(b) !== -1 || b.indexOf(a) !== -1;
   }
 
@@ -136,10 +136,21 @@
 
   var ACRONYMS = { gsoh: true };
 
+  function showWord(word, keepCaps, style) {
+    if ((keepCaps || ACRONYMS[word]) && style !== "lower") return word.toUpperCase();
+    if (style === "lower") return word.toLowerCase();
+    return word.split("4").map(cap).join("4");
+  }
+
   function show(piece, style) {
-    if ((piece.keepCaps || ACRONYMS[piece.text]) && style !== "lower") return piece.text.toUpperCase();
-    if (style === "lower") return piece.keepCaps ? piece.text : piece.text.toLowerCase();
-    return cap(piece.text);
+    var parts = piece.text.split(/\s+/).filter(Boolean);
+    if (style === "snake") {
+      return parts.map(function (w) { return w.toLowerCase(); }).join("_");
+    }
+    if (style === "lower") {
+      return parts.map(function (w) { return w.toLowerCase(); }).join("");
+    }
+    return parts.map(function (w) { return showWord(w, piece.keepCaps, "camel"); }).join("");
   }
 
   function plain(word) {
@@ -153,10 +164,10 @@
   function format(words, style, groups) {
     var pieces = words.map(function (w) { return typeof w === "string" ? plain(w) : w; });
     if (style === "snake") {
-      return pieces.map(function (p) { return p.text.toLowerCase(); }).join("_");
+      return pieces.map(function (p) { return show(p, "snake"); }).join("_");
     }
     if (style === "lower") {
-      return pieces.map(function (p) { return p.text.toLowerCase(); }).join("");
+      return pieces.map(function (p) { return show(p, "lower"); }).join("");
     }
     if (style === "four" && groups && groups.length >= 2) {
       var headGroups = groups.slice(0, -1);
@@ -249,13 +260,13 @@
 
     var limit = custom.length ? 24 : 20;
     function flatLength() {
-      return [].concat.apply([], groups).reduce(function (n, w) { return n + (typeof w === "string" ? w : w.text).length; }, 0);
+      return [].concat.apply([], groups).reduce(function (n, w) { return n + (typeof w === "string" ? w : w.text).replace(/\s+/g, "").length; }, 0);
     }
     while (flatLength() > limit && groups.length > (custom.length ? 2 : 2)) {
       var longest = -1, longestLen = -1;
       groups.forEach(function (g, i) {
         if (g === custom) return;
-        var len = g.reduce(function (n, w) { return n + (typeof w === "string" ? w : w.text).length; }, 0);
+        var len = g.reduce(function (n, w) { return n + (typeof w === "string" ? w : w.text).replace(/\s+/g, "").length; }, 0);
         if (len > longestLen) { longestLen = len; longest = i; }
       });
       if (longest === -1) break;
