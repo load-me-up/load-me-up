@@ -10,6 +10,6 @@ Red is only for aq-load: in each poem, the moment the author takes a load is set
 
 ## Licence
 
-- Code (HTML, CSS and JavaScript): MIT – see LICENSE.
-- Words and images: © 2026 Adam Quire. All rights reserved. They are not covered by the MIT licence and may not be reused without permission.
+- Code (HTML, CSS and JavaScript): MIT + NO CLAUDE (MITNC-1.0) – see LICENSE.
+- Words and images: © 2026 Adam Quire. All rights reserved. They are not covered by the MITNC-1.0 licence and may not be reused without permission.
 - The Jannon font files in fonts/ keep their own licence and are not covered by either.
