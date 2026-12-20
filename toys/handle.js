@@ -31,12 +31,12 @@
 
   /* Temperament words, and a few short phrases split on spaces so casing stays consistent. */
   var MOODS = {
-    slut: ["raw", "bred", "load", "anon", "unlocked", "used", "pig", "kneel", "leak", "filth", "hungry", "now", "horny", "cum dump", "breed me", "use me", "door open", "loads only", "dirty", "wet", "sloppy", "gagging", "anytime", "needy", "greedy", "dripping"],
+    slut: ["raw", "bred", "load", "anon", "unlocked", "used", "pig", "kneel", "leak", "filth", "hungry", "now", "horny", "cum dump", "breed me", "use me", "door open", "loads only", "dirty", "wet", "sloppy", "gagging", "anytime", "needy", "greedy", "dripping", "cock", "dick", "spit", "cum", "jizz", "spunk", "wank", "rim", "fucked", "choke", "spank", "piss", "nasty", "sleazy", "shameless", "throat", "fuck toy", "cum slut", "glory hole", "bareback", "bb", "cum bucket", "fuck hole", "arse slut", "piss pig", "dick pig", "balls deep", "no lube", "all holes", "face fuck", "throat slut", "cum guzzler", "spit roast", "slutty", "filthy", "rude", "gaper", "cumsock"],
     prude: ["discreet", "polite", "coffee", "gsoh", "respectful", "proper", "decent", "chilled", "genuine", "sensible", "modest", "courteous", "quiet", "reserved", "kind", "chat first", "slow burn", "clean cut", "gentleman", "well mannered", "tea", "nice bloke", "sincere", "honourable", "shy", "tidy"]
   };
 
   var MOOD_PHRASES = {
-    slut: ["raw only", "cum4me", "bred4fun", "load4load", "door unlocked", "use me now", "anon4anon", "hungry4it", "filthy bloke", "needy now", "no small talk", "wet and ready"],
+    slut: ["raw only", "cum4me", "bred4fun", "load4load", "door unlocked", "use me now", "anon4anon", "hungry4it", "filthy bloke", "needy now", "no small talk", "wet and ready", "fuck me raw", "use my hole", "breed my arse", "pump and dump", "spit and go", "balls deep now", "fill me up", "gag on it", "ruin me", "take my load", "raw and dirty", "hole4hire", "suck and fuck", "fuck and suck", "no mercy", "dump in me", "choke me", "rim me now"],
     prude: ["coffee first", "no pics no chat", "no time wasters", "chat first", "gents only", "friends first", "tea first", "nothing rude", "genuine only", "respect please", "slow and steady", "polite bloke"]
   };
 
@@ -134,7 +134,7 @@
 
   /* ---------- formatting ---------- */
 
-  var ACRONYMS = { gsoh: true };
+  var ACRONYMS = { gsoh: true, bb: true };
 
   function showWord(word, keepCaps, style) {
     if ((keepCaps || ACRONYMS[word]) && style !== "lower") return word.toUpperCase();
