@@ -14,9 +14,9 @@
 
 .toy-logo {
   display: block;
-  width: min(8.5rem, 48%);
+  width: min(12.5rem, 62%);
   height: auto;
-  margin-left: -0.4rem;
+  margin-left: -0.55rem;
 }
 
 .toy-form {
@@ -240,5 +240,127 @@
 @media (prefers-reduced-motion: reduce) {
   .pick-option span {
     transition: none;
+  }
+}
+
+/* The neon sign plaque for Flake calculator. */
+.toy-logo-neon {
+  width: min(15rem, 78%);
+  margin-left: 0;
+  border-radius: 6px;
+}
+
+/* Back link on a toy's own page. */
+.toy-back {
+  margin: 0 0 1.5rem;
+  font-family: var(--font-mono);
+  font-size-adjust: var(--font-x-height);
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+}
+
+.toy-back a::before {
+  content: "\2190\00a0";
+}
+
+/* Toys hub list. */
+.toy-list {
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toy-list li + li {
+  margin-top: 1.75rem;
+}
+
+.toy-list-link {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.toy-list-thumb {
+  flex: 0 0 5.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 5.5rem;
+  height: 5.5rem;
+}
+
+.toy-list-thumb img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+}
+
+.toy-list-thumb-neon img {
+  border-radius: 4px;
+}
+
+.toy-list-text {
+  display: block;
+}
+
+.toy-list-name {
+  display: block;
+  font-size: 1.25em;
+  line-height: 1.25;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: color-mix(in srgb, var(--grey) 50%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.toy-list-link:hover .toy-list-name,
+.toy-list-link:focus-visible .toy-list-name {
+  text-decoration-style: solid;
+  text-decoration-color: currentColor;
+}
+
+.toy-list-desc {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--grey);
+  line-height: 1.4;
+}
+
+/* Flake calculator output. */
+.flake-score {
+  font-variant-numeric: tabular-nums;
+}
+
+.flake-eta {
+  margin: 0.5rem 0 0;
+  font-family: var(--font-mono);
+  font-size-adjust: var(--font-x-height);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.flake-eta-label {
+  margin-right: 0.4em;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--grey);
+}
+
+@media (max-width: 30rem) {
+  .toy-list-link {
+    gap: 1rem;
+  }
+
+  .toy-list-thumb {
+    flex-basis: 4.5rem;
+    width: 4.5rem;
+    height: 4.5rem;
   }
 }

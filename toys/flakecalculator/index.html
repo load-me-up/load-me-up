@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="format-detection" content="email=no, telephone=no, address=no">
+  <meta name="author" content="Adam Quire">
+  <meta name="rating" content="adult">
+  <title>Flake calculator</title>
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F2F1EC">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var saved = null;
+      try {
+        saved = sessionStorage.getItem("theme");
+      } catch (err) {}
+      var systemDark = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches;
+      var dark = saved === "dark" || (saved !== "light" && systemDark);
+      if (dark) {
+        root.setAttribute("data-theme", "dark");
+      } else {
+        root.removeAttribute("data-theme");
+      }
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) {
+        meta.setAttribute("content", dark ? "#111A2E" : "#F2F1EC");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/style.css?v=81">
+  <link rel="stylesheet" href="/toys/toys.css?v=2">
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+  <link rel="alternate" type="application/rss+xml" title="loadmeup" href="/feed.xml">
+  <script src="/theme.js?v=3"></script>
+  <script src="flake.js?v=1" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div class="site-frame">
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Sections">
+      <ul>
+        <li><a href="/">hosting</a></li>
+        <li><a href="/encounters/">encounters</a></li>
+        <li><a href="/trials/">trials</a></li>
+        <li><a href="/residue/">residue</a></li>
+        <li><a href="/toys/" aria-current="page">toys</a></li>
+        <li><a href="/cleanup.html">cleanup</a></li>
+      </ul>
+    </nav>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode"><span class="toggle-moon" aria-hidden="true">&#9790;&#65038;</span><span class="toggle-sun" aria-hidden="true">&#9788;&#65038;</span></button>
+    <p class="masthead"><a href="/" aria-label="loadmeup"><span class="load">load</span><span class="meup">meup</span><span class="strapline">Adam Quire</span></a></p>
+  </header>
+  <hr>
+  <main id="content" class="prose">
+    <h1 class="visually-hidden">Flake calculator<span class="title-stop" aria-hidden="true">.</span></h1>
+    <p class="toy-back"><a href="/toys/">toys</a></p>
+
+    <section class="room toy" aria-labelledby="flake-calculator">
+      <h2 id="flake-calculator" class="toy-heading"><img src="flake-calculator.gif" alt="Flake calculator" width="640" height="204" class="toy-logo toy-logo-neon"></h2>
+      <p class="room-intro">Tick what you know about him and see whether he is actually coming round. The odds update as you go<span class="stop">.</span></p>
+
+      <form class="toy-form" id="flake-form" autocomplete="off">
+        <fieldset class="pick">
+          <legend>What he last said</legend>
+          <div class="pick-options">
+            <label class="pick-option"><input type="radio" name="said" value="shower"><span>just jumping in the shower</span></label>
+            <label class="pick-option"><input type="radio" name="said" value="onmyway"><span>on my way</span></label>
+            <label class="pick-option"><input type="radio" name="said" value="later" checked><span>free later / maybe tomorrow</span></label>
+            <label class="pick-option"><input type="radio" name="said" value="pic"><span>send one more pic</span></label>
+            <label class="pick-option"><input type="radio" name="said" value="host"><span>host?</span></label>
+            <label class="pick-option"><input type="radio" name="said" value="outside"><span>outside now</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="pick">
+          <legend>His profile</legend>
+          <div class="pick-options">
+            <label class="pick-option"><input type="radio" name="profile" value="blank"><span>blank</span></label>
+            <label class="pick-option"><input type="radio" name="profile" value="torso" checked><span>torso only</span></label>
+            <label class="pick-option"><input type="radio" name="profile" value="face"><span>face pic</span></label>
+            <label class="pick-option"><input type="radio" name="profile" value="notime"><span>&ldquo;no timewasters&rdquo; in bio</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="pick">
+          <legend>Distance</legend>
+          <div class="pick-options">
+            <label class="pick-option"><input type="radio" name="distance" value="under1"><span>under 1 km</span></label>
+            <label class="pick-option"><input type="radio" name="distance" value="1to5" checked><span>1&ndash;5 km</span></label>
+            <label class="pick-option"><input type="radio" name="distance" value="5to15"><span>5&ndash;15 km</span></label>
+            <label class="pick-option"><input type="radio" name="distance" value="stuck"><span>hasn&rsquo;t moved in 30 min</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="pick">
+          <legend>Time</legend>
+          <div class="pick-options">
+            <label class="pick-option"><input type="radio" name="time" value="day"><span>daytime</span></label>
+            <label class="pick-option"><input type="radio" name="time" value="evening" checked><span>evening</span></label>
+            <label class="pick-option"><input type="radio" name="time" value="midnight"><span>past midnight</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="pick">
+          <legend>Extra red flags</legend>
+          <div class="pick-options">
+            <label class="pick-option"><input type="checkbox" name="flag" value="read"><span>left on read</span></label>
+            <label class="pick-option"><input type="checkbox" name="flag" value="fantasy"><span>endless fantasy chat</span></label>
+            <label class="pick-option"><input type="checkbox" name="flag" value="rightnow"><span>online &ldquo;right now&rdquo;</span></label>
+            <label class="pick-option"><input type="checkbox" name="flag" value="okay"><span>replied &ldquo;okay&rdquo; to address</span></label>
+            <label class="pick-option"><input type="checkbox" name="flag" value="video"><span>asked for a video</span></label>
+            <label class="pick-option"><input type="checkbox" name="flag" value="asleep"><span>&ldquo;sorry, fell asleep&rdquo; before</span></label>
+          </div>
+        </fieldset>
+
+        <div class="handle-stage flake-stage">
+          <p class="handle-label" id="flake-label">Flake probability</p>
+          <p class="handle-output flake-score" id="flake-score" aria-labelledby="flake-label" aria-live="polite">65%</p>
+          <p class="flake-eta"><span class="flake-eta-label">ETA</span> <span id="flake-eta">next Thursday, maybe</span></p>
+          <p class="handle-caption" id="flake-verdict">&ldquo;Later&rdquo; is doing a lot of work in that sentence.</p>
+          <div class="handle-actions">
+            <button type="button" class="primary" id="flake-another">another verdict</button>
+            <button type="button" id="flake-copy">copy</button>
+          </div>
+          <p class="visually-hidden" id="flake-status" role="status"></p>
+        </div>
+
+        <noscript>
+          <p>The calculator needs JavaScript. Until then, assume he is in the shower.</p>
+        </noscript>
+      </form>
+
+      <p class="toy-note">Nothing you pick leaves this page<span class="stop">.</span></p>
+    </section>
+  </main>
+  <hr>
+  <footer class="site-footer">
+    <p><a href="/">loadmeup.now</a> · <a href="/feed.xml">RSS</a></p>
+    <p class="imprint">&copy; 2026 Adam Quire. The filth is mine; the code is MITNC-1.0.</p>
+  </footer>
+  </div>
+</body>
+</html>

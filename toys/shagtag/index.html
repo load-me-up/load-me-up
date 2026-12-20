@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="format-detection" content="email=no, telephone=no, address=no">
+  <meta name="author" content="Adam Quire">
+  <meta name="rating" content="adult">
+  <title>Shag tag</title>
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F2F1EC">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var saved = null;
+      try {
+        saved = sessionStorage.getItem("theme");
+      } catch (err) {}
+      var systemDark = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches;
+      var dark = saved === "dark" || (saved !== "light" && systemDark);
+      if (dark) {
+        root.setAttribute("data-theme", "dark");
+      } else {
+        root.removeAttribute("data-theme");
+      }
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) {
+        meta.setAttribute("content", dark ? "#111A2E" : "#F2F1EC");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/style.css?v=81">
+  <link rel="stylesheet" href="/toys/toys.css?v=2">
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+  <link rel="alternate" type="application/rss+xml" title="loadmeup" href="/feed.xml">
+  <script src="/theme.js?v=3"></script>
+  <script src="handle.js?v=1" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div class="site-frame">
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Sections">
+      <ul>
+        <li><a href="/">hosting</a></li>
+        <li><a href="/encounters/">encounters</a></li>
+        <li><a href="/trials/">trials</a></li>
+        <li><a href="/residue/">residue</a></li>
+        <li><a href="/toys/" aria-current="page">toys</a></li>
+        <li><a href="/cleanup.html">cleanup</a></li>
+      </ul>
+    </nav>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode"><span class="toggle-moon" aria-hidden="true">&#9790;&#65038;</span><span class="toggle-sun" aria-hidden="true">&#9788;&#65038;</span></button>
+    <p class="masthead"><a href="/" aria-label="loadmeup"><span class="load">load</span><span class="meup">meup</span><span class="strapline">Adam Quire</span></a></p>
+  </header>
+  <hr>
+  <main id="content" class="prose">
+    <h1 class="visually-hidden">Shag tag<span class="title-stop" aria-hidden="true">.</span></h1>
+    <p class="toy-back"><a href="/toys/">toys</a></p>
+
+    <section class="room toy" aria-labelledby="handle-generator">
+      <h2 id="handle-generator" class="toy-heading"><img src="shag-tag.gif" alt="Shag tag" width="641" height="537" class="toy-logo"></h2>
+      <p class="room-intro">A name for the apps, built from what you admit to. Pick your particulars, add a word of your own if you like, and see what the grid would call you<span class="stop">.</span></p>
+
+      <form class="toy-form" id="handle-form" autocomplete="off">
+        <fieldset class="pick">
+          <legend>Role</legend>
+          <div class="pick-options">
+            <label class="pick-option"><input type="radio" name="role" value="top"><span>top</span></label>
+            <label class="pick-option"><input type="radio" name="role" value="vers"><span>vers</span></label>
+            <label class="pick-option"><input type="radio" name="role" value="bottom" checked><span>bottom</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="pick">
+          <legend>Temperament</legend>
+          <div class="pick-options">
+            <label class="pick-option"><input type="radio" name="mood" value="slut" checked><span>slut</span></label>
+            <label class="pick-option"><input type="radio" name="mood" value="prude"><span>prude</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="pick">
+          <legend>Build</legend>
+          <div class="pick-options">
+            <label class="pick-option"><input type="radio" name="build" value="slim"><span>slim</span></label>
+            <label class="pick-option"><input type="radio" name="build" value="average" checked><span>average</span></label>
+            <label class="pick-option"><input type="radio" name="build" value="muscular"><span>muscular</span></label>
+            <label class="pick-option"><input type="radio" name="build" value="fat"><span>fat</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="pick">
+          <legend>Body hair</legend>
+          <div class="pick-options">
+            <label class="pick-option"><input type="radio" name="hair" value="hairy" checked><span>hairy</span></label>
+            <label class="pick-option"><input type="radio" name="hair" value="smooth"><span>smooth</span></label>
+          </div>
+        </fieldset>
+
+        <div class="word-field">
+          <label class="word-label" for="handle-word">Your word <span aria-hidden="true">&ndash;</span> optional</label>
+          <input type="text" id="handle-word" name="word" maxlength="24" placeholder="a word, kink or number" spellcheck="false" autocapitalize="off" enterkeyhint="go">
+        </div>
+
+        <div class="handle-stage">
+          <p class="handle-label" id="handle-label">Your handle</p>
+          <p class="handle-output" id="handle-output" aria-labelledby="handle-label" aria-live="polite">RawonlyHairyBttm</p>
+          <p class="handle-caption" id="handle-caption">An open invitation with the manners left out.</p>
+          <div class="handle-actions">
+            <button type="button" class="primary" id="handle-another">another</button>
+            <button type="button" id="handle-copy">copy</button>
+          </div>
+          <p class="visually-hidden" id="handle-status" role="status"></p>
+        </div>
+
+        <div class="earlier" id="handle-earlier" hidden>
+          <p class="earlier-label">Earlier <span aria-hidden="true">&ndash;</span> tap to copy</p>
+          <ul class="earlier-list" id="handle-history"></ul>
+        </div>
+
+        <noscript>
+          <p>The generator needs JavaScript. Until then, the handle above will do.</p>
+        </noscript>
+      </form>
+
+      <p class="toy-note">Nothing you pick or type leaves this page<span class="stop">.</span></p>
+    </section>
+  </main>
+  <hr>
+  <footer class="site-footer">
+    <p><a href="/">loadmeup.now</a> · <a href="/feed.xml">RSS</a></p>
+    <p class="imprint">&copy; 2026 Adam Quire. The filth is mine; the code is MITNC-1.0.</p>
+  </footer>
+  </div>
+</body>
+</html>
