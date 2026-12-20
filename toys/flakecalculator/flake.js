@@ -31,7 +31,7 @@
   var VERDICTS = {
     low: [
       "He said outside now and he is outside now. Enjoy it while the app is still loading.",
-      "A face, under a kilometre, and daylight. Statistically, a unicorn.",
+      "A face, under a mile, and daylight. Statistically, a unicorn.",
       "Actually turning up. Put the kettle on, or don’t, depending on the plan.",
       "Low odds of a flake. Tidy the bedside table anyway, out of habit.",
       "He is close, he has a face, and it is daytime. Something must be wrong, but it isn’t."
