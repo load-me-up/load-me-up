@@ -69,11 +69,11 @@
         "Respectable on paper, and paper is patient."
       ],
       vers: [
-        "Polite, flexible, and quietly hopeful.",
+        "Polite and flexible, hoping it goes further than coffee.",
         "Suggests a walk, perhaps, and see how it goes."
       ],
       bottom: [
-        "Discreet, decent, and waiting by the phone.",
+        "Discreet and decent, with the phone face up on the bedside table.",
         "Asks for respect, and would settle for a Tuesday.",
         "GSOH required. Patience, too."
       ]
