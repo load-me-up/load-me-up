@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="format-detection" content="email=no, telephone=no, address=no">
+  <meta name="author" content="Adam Quire">
+  <meta name="rating" content="adult">
+  <title>Quickies</title>
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F2F1EC">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var saved = null;
+      try {
+        saved = sessionStorage.getItem("theme");
+      } catch (err) {}
+      var systemDark = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches;
+      var dark = saved === "dark" || (saved !== "light" && systemDark);
+      if (dark) {
+        root.setAttribute("data-theme", "dark");
+      } else {
+        root.removeAttribute("data-theme");
+      }
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) {
+        meta.setAttribute("content", dark ? "#111A2E" : "#F2F1EC");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/style.css?v=81">
+  <link rel="stylesheet" href="/toys/toys.css?v=4">
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+  <link rel="alternate" type="application/rss+xml" title="loadmeup" href="/feed.xml">
+  <script src="/theme.js?v=3"></script>
+  <script src="quickies.js?v=1" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <div class="site-frame">
+  <header class="site-header">
+    <nav class="site-nav" aria-label="Sections">
+      <ul>
+        <li><a href="/">hosting</a></li>
+        <li><a href="/encounters/">encounters</a></li>
+        <li><a href="/trials/">trials</a></li>
+        <li><a href="/residue/">residue</a></li>
+        <li><a href="/toys/" aria-current="page">toys</a></li>
+        <li><a href="/cleanup.html">cleanup</a></li>
+      </ul>
+    </nav>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode"><span class="toggle-moon" aria-hidden="true">&#9790;&#65038;</span><span class="toggle-sun" aria-hidden="true">&#9788;&#65038;</span></button>
+    <p class="masthead"><a href="/" aria-label="loadmeup"><span class="load">load</span><span class="meup">meup</span><span class="strapline">Adam Quire</span></a></p>
+  </header>
+  <hr>
+  <main id="content" class="prose">
+    <h1 class="visually-hidden">Quickies<span class="title-stop" aria-hidden="true">.</span></h1>
+    <p class="toy-back"><a href="/toys/">toys</a></p>
+
+    <section class="room toy" aria-labelledby="quickies-title">
+      <h2 id="quickies-title" class="toy-heading quickies-title">Quickies</h2>
+      <p class="room-intro">On hookup apps you end up typing the same six or seven answers fifty times a week. Your iPhone can do it for you: type a few characters, hit space, and the whole reply appears<span class="stop">.</span></p>
+
+      <div class="quickies-text">
+        <p>Apple calls it Text Replacement, and it sits in the keyboard settings, so it works in any app. Each shortcut gets a short trigger that starts with <code>;;</code>, a pair of characters you&rsquo;d never type by accident. Type <code>;;into</code>, press space, and &ldquo;Bottom here &ndash; sucking and getting fucked bareback&hellip;&rdquo; lands in the chat, and you never leave the app.</p>
+      </div>
+    </section>
+
+    <section class="room" aria-labelledby="quickies-setup">
+      <h2 id="quickies-setup">setting it up</h2>
+
+      <div class="quickies-text">
+        <h3>on the iPhone</h3>
+        <ol class="quickies-steps">
+          <li>Open Settings &rarr; General &rarr; Keyboard &rarr; Text Replacement.</li>
+          <li>Tap <kbd>+</kbd>.</li>
+          <li>Paste the reply into <strong>Phrase</strong> and type the trigger, say <code>;;into</code>, into <strong>Shortcut</strong>.</li>
+          <li>Tap Save.</li>
+        </ol>
+
+        <h3>on the Mac</h3>
+        <p>Quicker if you&rsquo;re adding a whole batch, since you can paste with a proper keyboard. iCloud syncs them to your iPhone by itself.</p>
+        <ol class="quickies-steps">
+          <li>Open System Settings &rarr; Keyboard &rarr; Text Replacements.</li>
+          <li>Click <kbd>+</kbd>.</li>
+          <li>Type the trigger under <strong>Replace</strong> and paste the reply under <strong>With</strong>.</li>
+          <li>Click Add.</li>
+        </ol>
+
+        <figure class="quickies-figure">
+          <img src="quickies-text-replacements.png" width="914" height="882" alt="The macOS Text Replacements list in dark mode, with columns headed Replace and With. The Replace column holds triggers such as ;;bb, ;;chems, ;;into and ;;where, and the With column shows the start of each reply. The selected row reads omw, On my way!" loading="lazy" decoding="async">
+        </figure>
+
+        <p>Keep the <code>;;</code> at the start of every trigger, or it will fire in the middle of ordinary typing. And think twice before saving your full address or postcode as a shortcut: one slip of the thumb and a stranger has your front door.</p>
+      </div>
+    </section>
+
+    <section class="room" aria-labelledby="quickies-examples">
+      <h2 id="quickies-examples">my shortcuts</h2>
+      <p class="room-intro">Fifteen I use, ready to copy. Put your own handle in place of @yourhandle and your own area in place of [area]<span class="stop">.</span></p>
+
+      <ul class="quickie-list">
+        <li class="quickie">
+          <p class="quickie-trigger">;;into</p>
+          <p class="quickie-phrase">Bottom here &ndash; sucking and getting fucked bareback, quick NSA fun. What about you?</p>
+          <button type="button" class="quickie-copy" aria-label="Copy the reply for ;;into">copy</button>
+        </li>
+        <li class="quickie">
+          <p class="quickie-trigger">;;host</p>
+          <p class="quickie-phrase">Can host some daytimes, or happy to travel / meet outside.</p>
+          <button type="button" class="quickie-copy" aria-label="Copy the reply for ;;host">copy</button>
+        </li>
+        <li class="quickie">
+          <p class="quickie-trigger">;;free</p>
+          <p class="quickie-phrase">I don&rsquo;t really schedule meets in advance &ndash; best to message me when you&rsquo;re free right now.</p>
+          <button type="button" class="quickie-copy" aria-label="Copy the reply for ;;free">copy</button>
+        </li>
+        <li class="quickie">
+          <p class="quickie-trigger">;;prep</p>
+          <p class="quickie-phrase">On PrEP, DoxyPEP and jabbed, tested regularly. No drugs.</p>
+          <button type="button" class="quickie-copy" aria-label="Copy the reply for ;;prep">copy</button>
+        </li>
+        <li class="quickie">
+          <p class="quickie-trigger">;;tg</p>
+          <p class="quickie-phrase">I don&rsquo;t use WhatsApp for hookups &ndash; I&rsquo;m on Telegram @yourhandle if you want to chat there.</p>
+          <button type="button" class="quickie-copy" aria-label="Copy the reply for ;;tg">copy</button>
+        </li>
+        <li class="quickie">
+          <p class="quickie-trigger">;;pics</p>
+          <p class="quickie-phrase">Happy to swap &ndash; send one of yours and I&rsquo;ll send a few more.</p>
+          <button type="button" class="quickie-copy" aria-label="Copy the reply for ;;pics">copy</button>
+        </li>
+        <li class="quickie">
+          <p class="quickie-trigger">;;now</p>
+          <p class="quickie-phrase">I&rsquo;m free now and can host. How long will it take you to get here?</p>
+          <button type="button" class="quickie-copy" aria-label="Copy the reply for ;;now">copy</button>
+        </li>
+        <li class="quickie">
+          <p class="quickie-trigger">;;bb</p>
+          <p class="quickie-phrase">I only do bareback. Is that OK with you?</p>
+          <button type="button" class="quickie-copy" aria-label="Copy the reply for ;;bb">copy</button>
+        </li>
+        <li class="quickie">
+          <p class="quickie-trigger">;;outside</p>
+          <p class="quickie-phrase">Let&rsquo;s meet outside. I know a good spot near me once it&rsquo;s dark.</p>
+          <button type="button" class="quickie-copy" aria-label="Copy the reply for ;;outside">copy</button>
+        </li>
+        <li class="quickie">
+          <p class="quickie-trigger">;;where</p>
+          <p class="quickie-phrase">Whereabouts are you? I&rsquo;m in [area].</p>
+          <button type="button" class="quickie-copy" aria-label="Copy the reply for ;;where">copy</button>
+        </li>
+        <li class="quickie">
+          <p class="quickie-trigger">;;car</p>
+          <p class="quickie-phrase">Can you host or do you have a car?</p>
+          <button type="button" class="quickie-copy" aria-label="Copy the reply for ;;car">copy</button>
+        </li>
+        <li class="quickie">
+          <p class="quickie-trigger">;;ready</p>
+          <p class="quickie-phrase">Cleaned out and ready now if you&rsquo;re free.</p>
+          <button type="button" class="quickie-copy" aria-label="Copy the reply for ;;ready">copy</button>
+        </li>
+        <li class="quickie">
+          <p class="quickie-trigger">;;door</p>
+          <p class="quickie-phrase">Message me when you&rsquo;re outside and I&rsquo;ll let you in.</p>
+          <button type="button" class="quickie-copy" aria-label="Copy the reply for ;;door">copy</button>
+        </li>
+        <li class="quickie">
+          <p class="quickie-trigger">;;pass</p>
+          <p class="quickie-phrase">Thanks, not quite my match &ndash; good luck!</p>
+          <button type="button" class="quickie-copy" aria-label="Copy the reply for ;;pass">copy</button>
+        </li>
+        <li class="quickie">
+          <p class="quickie-trigger">;;chems</p>
+          <p class="quickie-phrase">Not into chems, sorry &ndash; sober fun only.</p>
+          <button type="button" class="quickie-copy" aria-label="Copy the reply for ;;chems">copy</button>
+        </li>
+      </ul>
+      <p class="visually-hidden" id="quickie-status" role="status"></p>
+    </section>
+  </main>
+  <hr>
+  <footer class="site-footer">
+    <p><a href="/">loadmeup.now</a> · <a href="/feed.xml">RSS</a></p>
+    <p class="imprint">&copy; 2026 Adam Quire. The filth is mine; the code is MITNC-1.0.</p>
+  </footer>
+  </div>
+</body>
+</html>
